@@ -92,7 +92,7 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
         console.error("Failed to load live reviews:", err);
       }
     }
-    loadReviews();
+    void loadReviews();
   }, []);
 
   const filteredItems = filterCategory === "All"

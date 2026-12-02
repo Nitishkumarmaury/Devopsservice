@@ -69,7 +69,7 @@ export function AdvisorProgress() {
 
         <div className="mt-5 min-w-0 rounded-xl border border-rose-100 bg-white/[0.72] p-4 font-mono text-xs leading-6 text-[var(--text-muted)]">
           <span className="text-rose-700">advisor</span>
-          <span className="text-rose-300">:</span> preparing concise implementation brief
+          <span className="text-rose-300">:</span> preparing concise implementation brief{" "}
           <span className="ml-1 inline-block h-3 w-1 animate-pulse bg-rose-400 align-middle" aria-hidden="true" />
         </div>
       </div>

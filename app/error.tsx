@@ -3,7 +3,7 @@
 import { RotateCcw } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/button";
 
-export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <section className="relative min-h-screen overflow-hidden px-5 py-32 sm:px-6 lg:px-8">
       <div className="pointer-events-none absolute inset-0 soft-grid opacity-30" />

@@ -967,7 +967,6 @@ textarea {
 }
 
 .hero-cloud-hub__core {
-  align-items: center;
   animation: hero-core-pulse 4.6s ease-in-out infinite;
   background:
     radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.42), transparent 28%),

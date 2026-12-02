@@ -198,7 +198,7 @@ export default function PricingPage() {
             <div className="border-b border-[var(--border)] px-5 py-4">
               <p className="cos-eyebrow">Complete starter price list</p>
             </div>
-            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Plan comparison table (scrolls sideways)">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Plan comparison table (scrolls sideways)"> {/* NOSONAR: a scrollable region must be keyboard-focusable (WCAG 2.1.1, axe scrollable-region-focusable) */}
               <table className="min-w-[900px] text-left text-sm">
                 <thead className="bg-[#0b0d12]/60 text-[var(--text-primary)]">
                   <tr>

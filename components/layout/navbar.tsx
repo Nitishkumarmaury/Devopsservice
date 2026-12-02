@@ -203,7 +203,7 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
                       className="absolute left-1/2 top-[calc(100%+0.9rem)] z-[80] flex h-[calc(100dvh-7.5rem)] max-h-[44rem] w-[640px] max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col overflow-hidden rounded-card border border-white/[0.14] bg-night-1 p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.1),0_34px_90px_-20px_rgb(0_0_0/0.7)]"
                     >
                       <p className="flex items-center gap-2 px-2 pb-2 pt-1 font-mono text-xs uppercase tracking-[0.04em] text-night-muted">
-                        <span aria-hidden="true" className="anim-breathe inline-block size-2 rounded-full bg-ok" />
+                        <span aria-hidden="true" className="anim-breathe inline-block size-2 rounded-full bg-ok" />{" "}
                         Services
                       </p>
                       <div className="min-h-0 flex-1 overflow-y-scroll overscroll-contain pr-1 [scrollbar-gutter:stable]">

@@ -149,10 +149,10 @@ export function WriteReviewModal({ isOpen, onClose, onSuccess }: Readonly<WriteR
                 )}
 
                 {/* Service Category Selection */}
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                <fieldset>
+                  <legend className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">
                     Select Service Provided *
-                  </label>
+                  </legend>
                   <div className="grid grid-cols-3 gap-2">
                     {(
                       [
@@ -164,6 +164,7 @@ export function WriteReviewModal({ isOpen, onClose, onSuccess }: Readonly<WriteR
                       <button
                         key={cat.id}
                         type="button"
+                        aria-pressed={serviceCategory === cat.id}
                         onClick={() => setServiceCategory(cat.id)}
                         className={[
                           "flex flex-col items-center justify-center rounded-xl border p-2.5 text-center transition-all",
@@ -177,18 +178,20 @@ export function WriteReviewModal({ isOpen, onClose, onSuccess }: Readonly<WriteR
                       </button>
                     ))}
                   </div>
-                </div>
+                </fieldset>
 
                 {/* Rating Select */}
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
+                <fieldset>
+                  <legend className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
                     Rating *
-                  </label>
+                  </legend>
                   <div className="flex items-center gap-1">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
                         key={star}
                         type="button"
+                        aria-label={`${star} star${star > 1 ? "s" : ""}`}
+                        aria-pressed={rating === star}
                         onClick={() => setRating(star)}
                         onMouseEnter={() => setHoverRating(star)}
                         onMouseLeave={() => setHoverRating(0)}
@@ -205,7 +208,7 @@ export function WriteReviewModal({ isOpen, onClose, onSuccess }: Readonly<WriteR
                     ))}
                     <span className="ml-2 font-mono text-sm text-[#ffcf72]">{rating}.0 / 5.0</span>
                   </div>
-                </div>
+                </fieldset>
 
                 {/* Grid Inputs */}
                 <div className="grid gap-3 sm:grid-cols-2">

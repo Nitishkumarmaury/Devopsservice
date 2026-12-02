@@ -69,10 +69,13 @@ async function readLimitedJson(request: NextRequest) {
 
 function extractJsonObject(rawOutput: string) {
   const trimmed = rawOutput.trim();
-  const withoutFence = trimmed
-    .replace(/^```(?:json)?\s*/i, "")
-    .replace(/\s*```$/i, "")
-    .trim();
+  let withoutFence = trimmed;
+  if (withoutFence.startsWith("```")) {
+    const firstNewline = withoutFence.indexOf("\n");
+    withoutFence = firstNewline === -1 ? "" : withoutFence.slice(firstNewline + 1);
+  }
+  if (withoutFence.endsWith("```")) withoutFence = withoutFence.slice(0, -3);
+  withoutFence = withoutFence.trim();
   const firstBrace = withoutFence.indexOf("{");
   const lastBrace = withoutFence.lastIndexOf("}");
 

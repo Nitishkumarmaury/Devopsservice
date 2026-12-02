@@ -77,8 +77,8 @@ function Frame({ project, featured = false }: Readonly<{ project: PortfolioProje
             ))}
           </ul>
           <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-medium text-brand-glow">
-            Visit live site
-            <span className="sr-only"> (opens in a new tab)</span>
+            Visit live site{" "}
+            <span className="sr-only">(opens in a new tab)</span>
             <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
           </span>
         </div>
