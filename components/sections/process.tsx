@@ -6,7 +6,7 @@ import { engagementProcess } from "@/data/landing";
 
 export function ProcessSection() {
   return (
-    <section className="border-y border-white/10 bg-[#090d14]/62 py-14 sm:py-20 lg:py-24">
+    <section className="border-y border-white/10 bg-[#090d14]/[0.62] py-14 sm:py-20 lg:py-24">
       <Container>
         <FadeIn>
           <SectionHeading title="A clear engagement process from first call to handover." eyebrow="Engagement">

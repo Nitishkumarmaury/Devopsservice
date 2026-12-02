@@ -1,7 +1,7 @@
 export const technologyStrip = [
   { name: "AWS", color: "#ffcf72" },
   { name: "DigitalOcean", color: "#7dd3fc" },
-  { name: "Google Cloud", color: "#4da3ff" },
+  { name: "Google Cloud", color: "#8f88ff" },
   { name: "Azure", color: "#7dd3fc" },
   { name: "Docker", color: "#7dd3fc" },
   { name: "Kubernetes", color: "#b8a5ff" },
@@ -13,17 +13,17 @@ export const technologyStrip = [
   { name: "Linux", color: "#ffcf72" },
   { name: "Next.js", color: "#f4f7fb" },
   { name: "React", color: "#7dd3fc" },
-  { name: "Node.js", color: "#4da3ff" },
+  { name: "Node.js", color: "#8f88ff" },
   { name: "NestJS", color: "#ff8a7a" },
-  { name: "MongoDB", color: "#4da3ff" },
+  { name: "MongoDB", color: "#8f88ff" },
   { name: "MySQL", color: "#7dd3fc" },
   { name: "Redis", color: "#ff8a7a" },
   { name: "Prometheus", color: "#ff8a7a" },
   { name: "Grafana", color: "#ffcf72" },
   { name: "Apache", color: "#ff8a7a" },
-  { name: "Nginx", color: "#4da3ff" },
+  { name: "Nginx", color: "#8f88ff" },
   { name: "Caddy", color: "#7dd3fc" },
-  { name: "PM2", color: "#4da3ff" },
+  { name: "PM2", color: "#8f88ff" },
 ] as const;
 
 export const capabilityGroups = [

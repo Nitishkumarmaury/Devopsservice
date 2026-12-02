@@ -6,7 +6,7 @@ export function TestimonialsSection() {
   if (testimonials.length === 0) return null;
 
   return (
-    <section className="border-y border-white/10 bg-[#090d14]/62 py-14 sm:py-20 lg:py-24">
+    <section className="border-y border-white/10 bg-[#090d14]/[0.62] py-14 sm:py-20 lg:py-24">
       <Container>
         <SectionHeading title="Client testimonials" eyebrow="Testimonials">
           <p>Client testimonials will be added after approval.</p>

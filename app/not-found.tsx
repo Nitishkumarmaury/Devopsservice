@@ -8,7 +8,7 @@ export default function NotFound() {
       <section className="relative overflow-hidden px-5 py-32 sm:px-6 lg:px-8">
         <div className="pointer-events-none absolute inset-0 soft-grid opacity-30" />
         <div className="relative mx-auto max-w-3xl text-center">
-          <p className="inline-flex rounded-lg border border-[#4da3ff]/18 bg-[#4da3ff]/8 px-3 py-1.5 font-mono text-xs font-semibold uppercase text-[#b9ddff]">
+          <p className="cos-eyebrow">
             Page not found
           </p>
           <h1 className="mt-6 text-4xl font-semibold leading-tight text-[var(--text-primary)] sm:text-6xl">

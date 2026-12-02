@@ -1,14 +1,15 @@
 export const globalMarkets = [
-  "India",
   "United States",
   "United Kingdom",
   "Canada",
   "Australia",
+  "Germany",
+  "Netherlands",
   "United Arab Emirates",
-  "Lebanon",
   "Saudi Arabia",
   "Singapore",
-  "Germany",
+  "India",
+  "Lebanon",
 ] as const;
 
 export const globalSeoKeywords = [

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ClipboardCheck, Compass, Rocket, SearchCheck } from "lucide-react";
+import { InfraModel3D } from "@/components/cos/infra-model-3d";
 import { SiteFrame } from "@/components/layout/site-frame";
 import { BreadcrumbJsonLd } from "@/components/ui/breadcrumb-json-ld";
 import { ButtonLink } from "@/components/ui/button";
@@ -72,6 +73,7 @@ export default function ProcessPage() {
       <PageHero
         eyebrow="Process"
         title="A production-first workflow from discovery to support."
+        visual={<InfraModel3D compact layers={[{ label: "Discover", detail: "Goals · access", Icon: Compass }, { label: "Audit", detail: "Risks · gaps", Icon: SearchCheck }, { label: "Implement", detail: "Infra · CI/CD", Icon: Rocket }, { label: "Validate", detail: "Checks · handover", Icon: ClipboardCheck }]} />}
         dark
         actions={
           <ButtonLink href="/contact?requestType=Production%20Audit">

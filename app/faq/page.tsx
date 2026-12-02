@@ -11,7 +11,7 @@ import { faqs } from "@/data/faqs";
 import { createPageMetadata } from "@/lib/route-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "DevOps FAQ for Deployment, AWS, CI/CD and Monitoring",
+  title: "DevOps FAQ: Deployment, AWS, CI/CD, Monitoring",
   description:
     "Answers to common questions about deployment, cloud setup, CI/CD pipelines, monitoring, pricing and working with a freelance DevOps consultant.",
   path: "/faq",
@@ -59,7 +59,7 @@ export default function FaqPage() {
         <Container>
           <StaggerReveal className="grid gap-4 lg:grid-cols-2">
             {faqs.map((item) => (
-              <article key={item.question} className="rounded-[22px] border border-[var(--border)] bg-[var(--background-soft)] p-6">
+              <article key={item.question} className="rounded-card border border-[var(--border)] bg-[var(--background-soft)] p-6">
                 <HelpCircle className="h-5 w-5 text-[var(--rose-dark)]" aria-hidden="true" />
                 <h2 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
                   {item.question}

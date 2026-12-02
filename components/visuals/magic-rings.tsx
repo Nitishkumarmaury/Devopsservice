@@ -139,8 +139,8 @@ function browserSupportsWebGl2() {
 }
 
 export default function MagicRings({
-  color = "#4DA3FF",
-  colorTwo = "#7DD3FC",
+  color = "#635bff",
+  colorTwo = "#8f88ff",
   speed = 0.6,
   ringCount = 5,
   attenuation = 12,

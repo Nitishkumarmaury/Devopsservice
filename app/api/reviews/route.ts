@@ -96,7 +96,7 @@ export async function POST(request: NextRequest) {
       project: project || "Cloud & Deployment Engagement",
       industry: industry || "Software & Technology",
       serviceCategory: validCategory,
-      verified: true,
+      verified: false,
       date: new Date().toLocaleDateString("en-US", { month: "short", year: "numeric" }),
     });
 
@@ -105,7 +105,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: true,
-        message: "Thank you! Your review has been submitted and published live.",
+        message: "Thank you! Your review has been published. It shows as a client-submitted review until we confirm the engagement.",
         review: created,
         reviews: allReviews,
       },

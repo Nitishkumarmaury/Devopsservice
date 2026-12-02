@@ -9,12 +9,12 @@ import { GradientText } from "@/components/ui/gradient-text";
 import { StatusBadge } from "@/components/ui/status-badge";
 
 const networkNodes = [
-  { label: "Git", Icon: GitBranch, className: "left-[9%] top-[24%] text-violet-700 border-violet-200 bg-white/78" },
-  { label: "CI/CD", Icon: Workflow, className: "left-[39%] top-[12%] text-blue-700 border-blue-200 bg-white/78" },
-  { label: "Security", Icon: LockKeyhole, className: "right-[8%] top-[28%] text-amber-700 border-amber-200 bg-white/78" },
-  { label: "Docker", Icon: ContainerIcon, className: "left-[18%] bottom-[18%] text-cyan-700 border-cyan-200 bg-white/78" },
-  { label: "Cloud", Icon: Cloud, className: "left-[50%] bottom-[8%] text-fuchsia-700 border-fuchsia-200 bg-white/78" },
-  { label: "Monitor", Icon: Activity, className: "right-[11%] bottom-[20%] text-emerald-700 border-emerald-200 bg-white/78" },
+  { label: "Git", Icon: GitBranch, className: "left-[9%] top-[24%] text-violet-700 border-violet-200 bg-white/[0.78]" },
+  { label: "CI/CD", Icon: Workflow, className: "left-[39%] top-[12%] text-blue-700 border-blue-200 bg-white/[0.78]" },
+  { label: "Security", Icon: LockKeyhole, className: "right-[8%] top-[28%] text-amber-700 border-amber-200 bg-white/[0.78]" },
+  { label: "Docker", Icon: ContainerIcon, className: "left-[18%] bottom-[18%] text-cyan-700 border-cyan-200 bg-white/[0.78]" },
+  { label: "Cloud", Icon: Cloud, className: "left-[50%] bottom-[8%] text-fuchsia-700 border-fuchsia-200 bg-white/[0.78]" },
+  { label: "Monitor", Icon: Activity, className: "right-[11%] bottom-[20%] text-emerald-700 border-emerald-200 bg-white/[0.78]" },
 ] as const;
 
 function HeroVisual() {
@@ -54,11 +54,11 @@ function HeroVisual() {
             {label}
           </div>
         ))}
-        <div className="absolute left-[34%] top-[42%] rounded-2xl border border-rose-200/70 bg-white/82 px-4 py-3 shadow-[0_20px_60px_rgba(15,34,48,0.14)]">
+        <div className="absolute left-[34%] top-[42%] rounded-2xl border border-rose-200/70 bg-white/[0.82] px-4 py-3 shadow-[0_20px_60px_rgba(15,34,48,0.14)]">
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-rose-700">Release health</p>
           <p className="mt-1 text-sm font-semibold text-[var(--text-primary)]">Pipeline stable</p>
         </div>
-        <div className="absolute bottom-8 right-12 rounded-2xl border border-emerald-200/80 bg-white/82 px-4 py-3 shadow-[0_20px_60px_rgba(21,155,113,0.12)]">
+        <div className="absolute bottom-8 right-12 rounded-2xl border border-emerald-200/80 bg-white/[0.82] px-4 py-3 shadow-[0_20px_60px_rgba(21,155,113,0.12)]">
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-700">Response</p>
           <p className="mt-1 text-sm font-semibold text-[var(--text-primary)]">142 ms</p>
         </div>
@@ -74,7 +74,7 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,250,253,0.98)_0%,rgba(255,247,251,0.94)_43%,rgba(255,247,251,0.62)_72%,rgba(255,255,255,0.9)_100%)]" />
       <Container className="relative z-10">
         <div className="max-w-[840px] pb-14 pt-8 sm:pb-20 sm:pt-12 lg:pb-20 lg:pt-14">
-          <p className="inline-flex items-center gap-2 rounded-full border border-rose-200/80 bg-white/72 px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-rose-700 shadow-[0_14px_34px_rgba(77,163,255,0.1)]">
+          <p className="inline-flex items-center gap-2 rounded-full border border-rose-200/80 bg-white/[0.72] px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-rose-700 shadow-[0_14px_34px_rgba(99,91,255,0.1)]">
             <CloudCog className="h-4 w-4" aria-hidden="true" />
             DevOps and Cloud Engineering
           </p>

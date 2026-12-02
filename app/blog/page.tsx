@@ -8,7 +8,7 @@ import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
 import { StaggerReveal } from "@/components/ui/stagger-reveal";
 import { TechnologyTag } from "@/components/ui/technology-tag";
-import { seoArticles } from "@/data/seo-articles";
+import { readingTimeOf, seoArticles } from "@/data/seo-articles";
 import { createPageMetadata } from "@/lib/route-metadata";
 
 const resourceCategories = [
@@ -84,7 +84,7 @@ export default function BlogPage() {
         production reliability before starting implementation work.
       </PageHero>
 
-      <section className="border-b border-[var(--border)] bg-[linear-gradient(180deg,rgba(77,163,255,0.04),rgba(77,163,255,0.01))] py-12 sm:py-16">
+      <section className="border-b border-[var(--border)] bg-[linear-gradient(180deg,rgba(99,91,255,0.04),rgba(99,91,255,0.01))] py-12 sm:py-16">
         <Container>
           <div className="flex flex-wrap gap-2">
             {resourceCategories.map((category) => (
@@ -98,7 +98,7 @@ export default function BlogPage() {
         <Container>
           <div className="mb-10 flex items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--rose-dark)]">Guides</p>
+              <p className="cos-eyebrow">Guides</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl">
                 Practical guides for production teams
               </h2>
@@ -116,7 +116,7 @@ export default function BlogPage() {
                 <div className="flex items-start justify-between gap-4">
                   <BookOpen className="h-5 w-5 shrink-0 text-[var(--rose-dark)]" aria-hidden="true" />
                   <p className="text-right font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--rose-dark)]">
-                    {article.eyebrow} • {article.readingTime}
+                    {article.eyebrow} • {readingTimeOf(article)}
                   </p>
                 </div>
                 <h3 className="mt-5 text-2xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">{article.h1}</h3>
@@ -135,7 +135,7 @@ export default function BlogPage() {
                 </ButtonLink>
                 <div className="mt-auto pt-5">
                   <div className="border-t border-[var(--border)] pt-4">
-                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--rose-dark)]">Related implementation</p>
+                    <p className="cos-eyebrow">Related implementation</p>
                     <div className="mt-3 flex flex-wrap gap-3">
                       {article.relatedLinks.slice(0, 2).map((link) => (
                         <ButtonLink key={link.href} href={link.href} variant="ghost" className="min-h-0 px-0 py-1 text-xs">
@@ -153,12 +153,12 @@ export default function BlogPage() {
 
       <section className="py-16 sm:py-24">
         <Container>
-          <div className="rounded-[28px] border border-[var(--border)] bg-[linear-gradient(180deg,rgba(77,163,255,0.06),rgba(255,255,255,0.6))] p-6 shadow-[var(--shadow-soft)] sm:p-8">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--rose-dark)]">FAQ</p>
+          <div className="rounded-[28px] border border-[var(--border)] bg-[linear-gradient(180deg,rgba(99,91,255,0.06),rgba(255,255,255,0.6))] p-6 shadow-[var(--shadow-soft)] sm:p-8">
+            <p className="cos-eyebrow">FAQ</p>
             <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-4xl">Frequently asked questions</h2>
             <div className="mt-6 grid gap-4 lg:grid-cols-3">
               {faqItems.map((item) => (
-                <div key={item.question} className="rounded-[22px] border border-[var(--border)] bg-white/80 p-5">
+                <div key={item.question} className="rounded-card border border-[var(--border)] bg-white/80 p-5">
                   <p className="text-base font-semibold tracking-[-0.02em] text-[var(--text-primary)]">{item.question}</p>
                   <p className="mt-2 text-sm leading-7 text-[var(--text-secondary)]">{item.answer}</p>
                 </div>

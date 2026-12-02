@@ -80,7 +80,7 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
             <ScrollReveal as="aside" className="h-fit rounded-[28px] border border-[var(--border)] bg-[var(--background-soft)] p-6 lg:sticky lg:top-24">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--rose-dark)]">Technologies</p>
+              <p className="cos-eyebrow">Technologies</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {study.technologies.map((tag) => (
                   <TechnologyTag key={tag}>{tag}</TechnologyTag>
@@ -91,8 +91,8 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
                   {relatedService.shortTitle}
                 </ButtonLink>
               ) : null}
-              <div className="mt-6 rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/42 p-4">
-                <p className="font-mono text-xs font-semibold uppercase text-[#b9ddff]">Evidence note</p>
+              <div className="mt-6 rounded-xl border border-[#ffffff]/[0.12] bg-[#0b0d12]/[0.42] p-4">
+                <p className="cos-eyebrow">Evidence note</p>
                 <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
                   This case study is anonymized. No customer names, private domains, IP addresses, credentials, or
                   unsupported metrics are shown.
@@ -107,6 +107,18 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
                   <p className="mt-3 text-base leading-8 text-[var(--text-secondary)]">{text}</p>
                 </article>
               ))}
+              {study.walkthrough?.map((part) => (
+                <article key={part.heading} className="rounded-[26px] border border-[var(--border)] bg-[var(--background-soft)] p-6">
+                  <h2 className="text-2xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">{part.heading}</h2>
+                  <p className="mt-3 text-base leading-8 text-[var(--text-secondary)]">{part.body}</p>
+                </article>
+              ))}
+              {study.lessons.length ? (
+                <article className="rounded-[26px] border border-[var(--border)] bg-[var(--background-soft)] p-6">
+                  <h2 className="text-2xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">Lesson</h2>
+                  <p className="mt-3 text-base leading-8 text-[var(--text-secondary)]">{study.lessons.join(" ")}</p>
+                </article>
+              ) : null}
               {study.metrics && study.metrics.length > 0 ? (
                 <article className="rounded-[26px] border border-rose-200 bg-rose-50 p-6">
                   <FileCheck2 className="h-5 w-5 text-[var(--rose-dark)]" aria-hidden="true" />

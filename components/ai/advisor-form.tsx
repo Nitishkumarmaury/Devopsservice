@@ -1,19 +1,15 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, Check, Loader2, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useForm, useWatch, type Path } from "react-hook-form";
-import { AdvisorPrivacyNotice } from "@/components/ai/advisor-privacy-notice";
 import { Button } from "@/components/ui/button";
-import MagicRings from "@/components/visuals/magic-rings";
 import {
   advisorRequestSchema,
   applicationTypeOptions,
   challengePromptOptions,
   cloudPlatformOptions,
-  environmentOptions,
   requirementOptions,
   type AdvisorRequest,
 } from "@/lib/ai/advisor-schema";
@@ -25,94 +21,94 @@ type AdvisorFormProps = {
   onSubmit: (values: AdvisorRequest) => void;
 };
 
-type Step = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+type Step = 0 | 1 | 2;
 
 const steps = [
-  "Application",
-  "Infrastructure",
-  "Traffic / Scale",
-  "Reliability",
-  "Security",
-  "Current Problems",
-  "Recommendations",
+  { title: "Your app", hint: "Tap what fits. Rough answers are fine." },
+  { title: "What you need", hint: "Pick the outcomes that matter most." },
+  { title: "Your biggest problem", hint: "One or two sentences is enough." },
 ] as const;
-const stepAccentClass = [
-  "border-[#4da3ff]/28 bg-[#4da3ff]/10 text-[#b9ddff] shadow-[0_14px_34px_rgba(77,163,255,0.1)]",
-  "border-[#7dd3fc]/24 bg-[#7dd3fc]/10 text-[#7dd3fc] shadow-[0_14px_34px_rgba(125,211,252,0.08)]",
-  "border-[#b8a5ff]/24 bg-[#b8a5ff]/10 text-[#d7ceff] shadow-[0_14px_34px_rgba(184,165,255,0.08)]",
-  "border-[#ff8a7a]/24 bg-[#ff8a7a]/10 text-[#ffb8ae] shadow-[0_14px_34px_rgba(255,138,122,0.08)]",
-  "border-[#ffcf72]/24 bg-[#ffcf72]/10 text-[#ffe0a3] shadow-[0_14px_34px_rgba(255,207,114,0.08)]",
-  "border-[#7dd3fc]/24 bg-[#7dd3fc]/10 text-[#7dd3fc] shadow-[0_14px_34px_rgba(125,211,252,0.08)]",
-  "border-[#4da3ff]/28 bg-[#4da3ff]/10 text-[#b9ddff] shadow-[0_14px_34px_rgba(77,163,255,0.1)]",
+
+const stackChoices = ["Next.js", "React", "Node.js", "NestJS", "Laravel / PHP", "Django / Python", "WordPress", "Mobile app backend"];
+const databaseChoices = ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Not sure yet"];
+const hostingChoices = ["No hosting yet", "AWS", "DigitalOcean", "Google Cloud", "Azure", "Shared hosting", "Another VPS"];
+
+// Monthly users, with a matching rough concurrency figure the advisor also needs.
+const scaleChoices = [
+  { label: "Under 1k", monthly: "Under 1,000 monthly users", concurrent: "Under 20 concurrent users" },
+  { label: "1k – 10k", monthly: "1,000 to 10,000 monthly users", concurrent: "20 to 200 concurrent users" },
+  { label: "10k – 100k", monthly: "10,000 to 100,000 monthly users", concurrent: "200 to 2,000 concurrent users" },
+  { label: "100k – 1M", monthly: "100,000 to 1 million monthly users", concurrent: "2,000 to 20,000 concurrent users" },
+  { label: "1M+", monthly: "Over 1 million monthly users", concurrent: "Over 20,000 concurrent users" },
 ] as const;
 
 const defaultValues: AdvisorRequest = {
-  projectName: "",
+  projectName: "My application",
   applicationType: "SaaS Platform",
   technologyStack: "",
-  database: "",
-  currentHostingProvider: "",
-  expectedMonthlyUsers: "",
-  expectedConcurrentUsers: "",
-  currentServerConfiguration: "",
+  database: "Not sure yet",
+  currentHostingProvider: "No hosting yet",
+  expectedMonthlyUsers: scaleChoices[1].monthly,
+  expectedConcurrentUsers: scaleChoices[1].concurrent,
+  currentServerConfiguration: "Not specified yet",
   preferredCloudPlatform: "No preference",
   environments: "Development, staging, and production",
-  requirements: ["CI/CD automation", "Docker containerization", "Monitoring and alerts", "Automatic backups"],
+  requirements: ["CI/CD automation", "Monitoring and alerts", "Automatic backups"],
   challenges: "",
   privacyAccepted: false,
   website: "",
 };
 
 const stepFields: Record<Step, Path<AdvisorRequest>[]> = {
-  0: ["projectName", "applicationType", "technologyStack", "database"],
-  1: ["currentHostingProvider", "currentServerConfiguration", "preferredCloudPlatform", "environments"],
-  2: ["expectedMonthlyUsers", "expectedConcurrentUsers"],
-  3: ["requirements"],
-  4: ["requirements"],
-  5: ["challenges"],
-  6: ["privacyAccepted"],
+  0: ["applicationType", "technologyStack", "database", "currentHostingProvider", "expectedMonthlyUsers"],
+  1: ["requirements", "preferredCloudPlatform"],
+  2: ["challenges", "privacyAccepted"],
 };
 
 const inputClass =
-  "premium-focus mt-2 block w-full min-w-0 rounded-xl border border-[#d6ebff]/16 !bg-[#06111f]/82 px-4 py-3.5 text-sm text-[var(--text-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_32px_rgba(0,0,0,0.18)] outline-none transition placeholder:text-[var(--text-muted)]";
-
-const labelClass = "block text-sm font-medium text-[var(--text-primary)]";
+  "mt-2 block w-full min-w-0 rounded-xl border border-white/[0.16] !bg-[#0b0d12]/[0.82] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-night-muted focus:border-[#635bff]/60 focus:ring-2 focus:ring-[#635bff]/30";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="mt-2 text-sm text-amber-700">
+    <p id={id} className="mt-2 text-sm text-amber-300">
       {message}
     </p>
   );
 }
 
-function StepHeader({ step }: { step: Step }) {
+/** A one-tap choice. */
+function Chip({ selected, onClick, children }: Readonly<{ selected: boolean; onClick: () => void; children: React.ReactNode }>) {
   return (
-    <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div className="min-w-0">
-        <p className="font-mono text-xs uppercase leading-6 tracking-normal text-[#b9ddff]">Step {step + 1} of 7</p>
-        <h3 className="mt-2 text-xl font-semibold text-[var(--text-primary)]">{steps[step]}</h3>
-      </div>
-      <div className="grid w-full grid-cols-7 gap-2 sm:w-auto" aria-label="Advisor progress">
-        {steps.map((label, index) => (
-          <span
-            key={label}
-            className={cn(
-              "h-2.5 min-w-0 rounded-full transition sm:w-10",
-              index <= step ? "bg-[#4da3ff] shadow-[0_0_18px_rgba(77,163,255,0.18)]" : "bg-[#d6ebff]/10",
-            )}
-          />
-        ))}
-      </div>
-    </div>
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={onClick}
+      className={cn(
+        "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-left text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#635bff]",
+        selected
+          ? "border-[#635bff]/60 bg-[#635bff]/20 text-white shadow-[0_8px_24px_-8px_rgb(99_91_255/0.6)]"
+          : "border-white/[0.12] bg-[#13161f]/80 text-white/75 hover:border-white/25 hover:text-white",
+      )}
+    >
+      {selected ? <Check className="h-4 w-4 text-[#a5a0ff]" aria-hidden="true" /> : null}
+      {children}
+    </button>
+  );
+}
+
+function Group({ label, children, error }: Readonly<{ label: string; children: React.ReactNode; error?: React.ReactNode }>) {
+  return (
+    <fieldset className="min-w-0">
+      <legend className="text-sm font-semibold text-white">{label}</legend>
+      <div className="mt-3 flex flex-wrap gap-2">{children}</div>
+      {error}
+    </fieldset>
   );
 }
 
 export function AdvisorForm({ initialValues, isSubmitting, onSubmit }: Readonly<AdvisorFormProps>) {
   const [step, setStep] = useState<Step>(0);
-  const [direction, setDirection] = useState(1);
-  const reduceMotion = useReducedMotion();
   const formDefaults = useMemo(() => initialValues ?? defaultValues, [initialValues]);
 
   const {
@@ -128,389 +124,186 @@ export function AdvisorForm({ initialValues, isSubmitting, onSubmit }: Readonly<
     mode: "onBlur",
   });
 
-  const requirements = useWatch({ control, name: "requirements" }) ?? [];
-  const challenges = useWatch({ control, name: "challenges" }) ?? "";
+  const values = useWatch({ control });
+  const stack = (values.technologyStack ?? "").split(", ").filter(Boolean);
+  const requirements = values.requirements ?? [];
+  const challenges = values.challenges ?? "";
 
-  const goToStep = async (targetStep: Step) => {
-    if (targetStep <= step) {
-      setDirection(-1);
-      setStep(targetStep);
-      return;
-    }
+  const set = <K extends Path<AdvisorRequest>>(name: K, value: AdvisorRequest[K & keyof AdvisorRequest]) =>
+    setValue(name, value as never, { shouldDirty: true, shouldValidate: true });
 
-    const valid = await trigger(stepFields[step], { shouldFocus: true });
-    if (!valid) return;
+  const toggleStack = (item: string) =>
+    set("technologyStack", (stack.includes(item) ? stack.filter((s) => s !== item) : [...stack, item]).join(", "));
 
-    setDirection(1);
-    setStep(targetStep);
-  };
+  const toggleRequirement = (item: (typeof requirementOptions)[number]) =>
+    set("requirements", requirements.includes(item) ? requirements.filter((r) => r !== item) : [...requirements, item]);
 
-  const nextStep = async () => {
-    if (step === 6) return;
-    await goToStep((step + 1) as Step);
-  };
-
-  const previousStep = () => {
-    if (step === 0) return;
-    setDirection(-1);
-    setStep((step - 1) as Step);
-  };
-
-  const toggleRequirement = (requirement: (typeof requirementOptions)[number]) => {
-    const selected = requirements.includes(requirement);
-    setValue(
-      "requirements",
-      selected ? requirements.filter((item) => item !== requirement) : [...requirements, requirement],
-      { shouldDirty: true, shouldValidate: true },
+  const togglePrompt = (prompt: string) =>
+    set(
+      "challenges",
+      challenges.includes(prompt)
+        ? challenges.replace(prompt, "").replace(/\s+/g, " ").trim()
+        : challenges.trim()
+          ? `${challenges.trim()} ${prompt}`
+          : prompt,
     );
-  };
 
-  const addPrompt = (prompt: string) => {
-    const nextValue = challenges.trim() ? `${challenges.trim()}\n${prompt}` : prompt;
-    setValue("challenges", nextValue, { shouldDirty: true, shouldValidate: true });
+  const next = async () => {
+    if (!(await trigger(stepFields[step], { shouldFocus: true }))) return;
+    setStep((s) => Math.min(2, s + 1) as Step);
   };
+  const back = () => setStep((s) => Math.max(0, s - 1) as Step);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="relative min-w-0" noValidate>
       <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" {...register("website")} />
 
-      <div className="min-w-0 rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/58 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-        <div role="tablist" aria-label="Advisor steps" className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
-          {steps.map((label, index) => (
-            <button
-              key={label}
-              type="button"
-              role="tab"
-              aria-selected={step === index}
-              aria-controls={`advisor-step-${index}`}
-              onClick={() => goToStep(index as Step)}
-              className={cn(
-                "min-h-11 min-w-0 rounded-xl border px-3 py-2 text-sm font-semibold leading-tight transition [overflow-wrap:anywhere] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4da3ff]",
-                step === index
-                  ? stepAccentClass[index]
-                  : "border-[#d6ebff]/10 bg-[#0d2338]/62 text-[var(--text-muted)] hover:bg-[#12304b] hover:text-[var(--text-primary)]",
-              )}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
+      {/* Progress */}
+      <ol className="grid grid-cols-3 gap-2" aria-label="Advisor progress">
+        {steps.map((s, i) => (
+          <li key={s.title} aria-current={i === step ? "step" : undefined}>
+            <span className={cn("block h-1.5 rounded-full transition-colors", i <= step ? "bg-[#635bff]" : "bg-white/10")} />
+            <span className={cn("mt-2 block text-xs font-medium", i === step ? "text-white" : "text-night-muted")}>
+              {i + 1}. {s.title}
+            </span>
+          </li>
+        ))}
+      </ol>
 
-      <div className="relative mt-5 min-h-[360px] min-w-0 overflow-hidden rounded-xl border border-[#d6ebff]/12 bg-[#0d2338]/74 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:min-h-[430px] sm:p-6">
-        <div className="pointer-events-none absolute -right-36 -top-36 h-[26rem] w-[34rem] opacity-70 sm:-right-44 sm:-top-44 sm:h-[34rem] sm:w-[44rem]" aria-hidden="true">
-          <MagicRings
-            color="#4DA3FF"
-            colorTwo="#FF8A7A"
-            ringCount={5}
-            speed={0.48}
-            attenuation={13}
-            lineThickness={1.55}
-            baseRadius={0.2}
-            radiusStep={0.075}
-            scaleRate={0.13}
-            opacity={0.4}
-            noiseAmount={0.01}
-            rotation={-10}
-            ringGap={1.42}
-            fadeIn={0.72}
-            fadeOut={0.48}
-            parallax={0.025}
-          />
-        </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0d2338]/20 via-[#0d2338]/60 to-[#06111f]/92" aria-hidden="true" />
-        <div className="relative">
-          <StepHeader step={step} />
+      <div className="mt-6 min-w-0 rounded-2xl border border-white/[0.12] bg-[#13161f]/[0.74] p-5 sm:p-7">
+        <h3 className="text-xl font-semibold text-white">{steps[step].title}</h3>
+        <p className="mt-1 text-sm text-night-muted">{steps[step].hint}</p>
 
-          <AnimatePresence mode="wait" custom={direction} initial={false}>
-            <motion.div
-              key={step}
-              id={`advisor-step-${step}`}
-              role="tabpanel"
-              custom={direction}
-              initial={reduceMotion ? false : { opacity: 0, x: direction > 0 ? 24 : -24 }}
-              animate={reduceMotion ? undefined : { opacity: 1, x: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, x: direction > 0 ? -24 : 24 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 min-w-0"
-            >
-            {step === 0 ? (
-              <div className="grid min-w-0 gap-5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="advisor-project-name" className={labelClass}>
-                    Project or application name
-                  </label>
-                  <input
-                    id="advisor-project-name"
-                    className={inputClass}
-                    aria-describedby="advisor-project-name-error"
-                    {...register("projectName")}
-                  />
-                  <FieldError id="advisor-project-name-error" message={errors.projectName?.message} />
-                </div>
-                <div>
-                  <label htmlFor="advisor-application-type" className={labelClass}>
-                    Application type
-                  </label>
-                  <select id="advisor-application-type" className={inputClass} {...register("applicationType")}>
-                    {applicationTypeOptions.map((option) => (
-                      <option key={option}>{option}</option>
-                    ))}
-                  </select>
-                  <FieldError id="advisor-application-type-error" message={errors.applicationType?.message} />
-                </div>
-                <div>
-                  <label htmlFor="advisor-stack" className={labelClass}>
-                    Technology stack
-                  </label>
-                  <input
-                    id="advisor-stack"
-                    className={inputClass}
-                    placeholder="Next.js, Node, Laravel, Django, React Native..."
-                    aria-describedby="advisor-stack-error"
-                    {...register("technologyStack")}
-                  />
-                  <FieldError id="advisor-stack-error" message={errors.technologyStack?.message} />
-                </div>
-                <div>
-                  <label htmlFor="advisor-database" className={labelClass}>
-                    Database
-                  </label>
-                  <input
-                    id="advisor-database"
-                    className={inputClass}
-                    placeholder="PostgreSQL, MySQL, MongoDB, Redis..."
-                    aria-describedby="advisor-database-error"
-                    {...register("database")}
-                  />
-                  <FieldError id="advisor-database-error" message={errors.database?.message} />
-                </div>
-              </div>
-            ) : null}
-
-            {step === 1 ? (
-              <div className="grid min-w-0 gap-5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="advisor-hosting" className={labelClass}>
-                    Current hosting provider
-                  </label>
-                  <input
-                    id="advisor-hosting"
-                    className={inputClass}
-                    placeholder="AWS, DigitalOcean, shared hosting, on-prem, no hosting yet..."
-                    aria-describedby="advisor-hosting-error"
-                    {...register("currentHostingProvider")}
-                  />
-                  <FieldError id="advisor-hosting-error" message={errors.currentHostingProvider?.message} />
-                </div>
-                <div>
-                  <label htmlFor="advisor-cloud" className={labelClass}>
-                    Preferred cloud platform
-                  </label>
-                  <select id="advisor-cloud" className={inputClass} {...register("preferredCloudPlatform")}>
-                    {cloudPlatformOptions.map((option) => (
-                      <option key={option}>{option}</option>
-                    ))}
-                  </select>
-                  <FieldError id="advisor-cloud-error" message={errors.preferredCloudPlatform?.message} />
-                </div>
-                <div className="sm:col-span-2">
-                  <label htmlFor="advisor-server" className={labelClass}>
-                    Current server configuration
-                  </label>
-                  <textarea
-                    id="advisor-server"
-                    rows={3}
-                    className={inputClass}
-                    placeholder="One Ubuntu VM, Nginx, PM2, managed database, manual deploys..."
-                    aria-describedby="advisor-server-error"
-                    {...register("currentServerConfiguration")}
-                  />
-                  <FieldError id="advisor-server-error" message={errors.currentServerConfiguration?.message} />
-                </div>
-                <div>
-                  <label htmlFor="advisor-environments" className={labelClass}>
-                    Number of environments
-                  </label>
-                  <select id="advisor-environments" className={inputClass} {...register("environments")}>
-                    {environmentOptions.map((option) => (
-                      <option key={option}>{option}</option>
-                    ))}
-                  </select>
-                  <FieldError id="advisor-environments-error" message={errors.environments?.message} />
-                </div>
-              </div>
-            ) : null}
-
-            {step === 2 ? (
-              <div className="grid min-w-0 gap-5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="advisor-monthly-users" className={labelClass}>
-                    Expected monthly users
-                  </label>
-                  <input
-                    id="advisor-monthly-users"
-                    className={inputClass}
-                    placeholder="10k now, 100k in six months"
-                    aria-describedby="advisor-monthly-users-error"
-                    {...register("expectedMonthlyUsers")}
-                  />
-                  <FieldError id="advisor-monthly-users-error" message={errors.expectedMonthlyUsers?.message} />
-                </div>
-                <div>
-                  <label htmlFor="advisor-concurrent-users" className={labelClass}>
-                    Expected concurrent users
-                  </label>
-                  <input
-                    id="advisor-concurrent-users"
-                    className={inputClass}
-                    placeholder="200 peak users"
-                    aria-describedby="advisor-concurrent-users-error"
-                    {...register("expectedConcurrentUsers")}
-                  />
-                  <FieldError id="advisor-concurrent-users-error" message={errors.expectedConcurrentUsers?.message} />
-                </div>
-                <div className="rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/42 p-4 sm:col-span-2">
-                  <p className="font-mono text-xs font-semibold uppercase text-[#b9ddff]">Scale context</p>
-                  <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
-                    Rough traffic numbers are enough. The goal is to identify whether the architecture needs simple
-                    vertical sizing, separate services, caching, managed data stores, or load distribution.
-                  </p>
-                </div>
-              </div>
-            ) : null}
-
-            {step === 3 ? (
-              <div>
-                <div className="grid min-w-0 gap-3 sm:grid-cols-2">
-                  {requirementOptions.map((requirement) => {
-                    const selected = requirements.includes(requirement);
-                    return (
-                      <button
-                        key={requirement}
-                        type="button"
-                        aria-pressed={selected}
-                        onClick={() => toggleRequirement(requirement)}
-                        className={cn(
-                          "flex min-h-12 min-w-0 items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm leading-6 transition [overflow-wrap:anywhere] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4da3ff]",
-                          selected
-                            ? "border-[#4da3ff]/24 bg-[#4da3ff]/10 text-[#b9ddff] shadow-[0_14px_34px_rgba(77,163,255,0.1)]"
-                            : "border-[#d6ebff]/10 bg-[#0d2338]/62 text-[var(--text-muted)] hover:bg-[#12304b] hover:text-[var(--text-primary)]",
-                        )}
-                      >
-                        <span
-                          className={cn(
-                            "flex h-5 w-5 shrink-0 items-center justify-center rounded border",
-                            selected ? "border-[#4da3ff]/40 bg-[#4da3ff]/20 text-[#b9ddff]" : "border-[#d6ebff]/20 bg-[#06111f]",
-                          )}
-                          aria-hidden="true"
-                        >
-                          {selected ? <Check className="h-3.5 w-3.5" /> : null}
-                        </span>
-                        {requirement}
-                      </button>
-                    );
-                  })}
-                </div>
-                <FieldError id="advisor-requirements-error" message={errors.requirements?.message} />
-              </div>
-            ) : null}
-
-            {step === 4 ? (
-              <div className="grid gap-4 sm:grid-cols-2">
-                {[
-                  "Secrets should stay out of source control and public forms.",
-                  "Production access should be scoped and auditable before implementation.",
-                  "Backups, TLS, firewalls, and dependency updates need validation.",
-                  "Final security controls require technical review against the real environment.",
-                ].map((item) => (
-                  <div key={item} className="rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/42 p-4 text-sm leading-6 text-[var(--text-secondary)]">
-                    {item}
-                  </div>
+        <div className="mt-6 grid gap-7">
+          {step === 0 ? (
+            <>
+              <Group label="What are you building?">
+                {applicationTypeOptions.map((o) => (
+                  <Chip key={o} selected={values.applicationType === o} onClick={() => set("applicationType", o)}>
+                    {o}
+                  </Chip>
                 ))}
-                <div className="rounded-xl border border-[#ff8a7a]/18 bg-[#ff8a7a]/8 p-4 text-sm leading-6 text-[var(--text-secondary)] sm:col-span-2">
-                  Do not paste credentials, tokens, private IP addresses, customer data, or production secrets into this
-                  advisor.
-                </div>
+              </Group>
+              <Group
+                label="Built with (pick any)"
+                error={<FieldError id="advisor-stack-error" message={errors.technologyStack ? "Pick at least one." : undefined} />}
+              >
+                {stackChoices.map((o) => (
+                  <Chip key={o} selected={stack.includes(o)} onClick={() => toggleStack(o)}>
+                    {o}
+                  </Chip>
+                ))}
+              </Group>
+              <div className="grid gap-7 lg:grid-cols-2">
+                <Group label="Database">
+                  {databaseChoices.map((o) => (
+                    <Chip key={o} selected={values.database === o} onClick={() => set("database", o)}>
+                      {o}
+                    </Chip>
+                  ))}
+                </Group>
+                <Group label="Hosted on today">
+                  {hostingChoices.map((o) => (
+                    <Chip key={o} selected={values.currentHostingProvider === o} onClick={() => set("currentHostingProvider", o)}>
+                      {o}
+                    </Chip>
+                  ))}
+                </Group>
               </div>
-            ) : null}
+              <Group label="Users per month (rough)">
+                {scaleChoices.map((o) => (
+                  <Chip
+                    key={o.label}
+                    selected={values.expectedMonthlyUsers === o.monthly}
+                    onClick={() => {
+                      set("expectedMonthlyUsers", o.monthly);
+                      set("expectedConcurrentUsers", o.concurrent);
+                    }}
+                  >
+                    {o.label}
+                  </Chip>
+                ))}
+              </Group>
+            </>
+          ) : null}
 
-            {step === 5 ? (
-              <div className="space-y-5">
-                <div>
-                  <label htmlFor="advisor-challenges" className={labelClass}>
-                    What infrastructure or deployment problems are you trying to solve?
-                  </label>
-                  <textarea
-                    id="advisor-challenges"
-                    rows={5}
-                    className={inputClass}
-                    aria-describedby="advisor-challenges-error"
-                    {...register("challenges")}
-                  />
-                  <FieldError id="advisor-challenges-error" message={errors.challenges?.message} />
-                </div>
+          {step === 1 ? (
+            <>
+              <Group
+                label="What do you need? (pick any)"
+                error={<FieldError id="advisor-requirements-error" message={errors.requirements?.message} />}
+              >
+                {requirementOptions.map((o) => (
+                  <Chip key={o} selected={requirements.includes(o)} onClick={() => toggleRequirement(o)}>
+                    {o}
+                  </Chip>
+                ))}
+              </Group>
+              <Group label="Preferred cloud">
+                {cloudPlatformOptions.map((o) => (
+                  <Chip key={o} selected={values.preferredCloudPlatform === o} onClick={() => set("preferredCloudPlatform", o)}>
+                    {o}
+                  </Chip>
+                ))}
+              </Group>
+            </>
+          ) : null}
 
-                <div>
-                  <p className="text-sm font-medium text-[var(--text-primary)]">Suggested prompts</p>
-                  <div className="mt-3 flex min-w-0 flex-wrap gap-2">
-                    {challengePromptOptions.map((prompt) => (
-                      <button
-                        key={prompt}
-                        type="button"
-                        onClick={() => addPrompt(prompt)}
-                        className="max-w-full rounded-lg border border-[#d6ebff]/12 bg-[#0d2338]/72 px-3 py-2 text-left text-xs leading-5 text-[var(--text-secondary)] transition [overflow-wrap:anywhere] hover:border-[#4da3ff]/30 hover:bg-[#12304b] hover:text-[var(--text-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4da3ff]"
-                      >
-                        {prompt}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ) : null}
-
-            {step === 6 ? (
-              <div className="space-y-5">
-                <AdvisorPrivacyNotice />
-                <div className="rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/42 p-4 text-sm leading-6 text-[var(--text-secondary)]">
-                  The output will include suggested architecture, deployment model, CI/CD recommendation, monitoring
-                  recommendation, security considerations, scaling strategy, and potential risks. Treat it as a
-                  preliminary blueprint for review.
-                </div>
-                <label className="flex min-w-0 gap-3 rounded-lg border border-[#d6ebff]/12 bg-[#0d2338]/72 p-4 text-sm leading-6 text-[var(--text-secondary)]">
-                  <input
-                    type="checkbox"
-                    className="mt-1 h-4 w-4 shrink-0 rounded border-[#d6ebff]/20 bg-[#06111f] text-[#4da3ff] focus:ring-[#4da3ff]"
-                    {...register("privacyAccepted")}
-                  />
-                  <span>
-                    I understand that this tool provides preliminary recommendations and I will not submit confidential
-                    credentials or sensitive data.
-                  </span>
+          {step === 2 ? (
+            <>
+              <div>
+                <label htmlFor="advisor-challenges" className="text-sm font-semibold text-white">
+                  What is not working today?
                 </label>
-                <FieldError id="advisor-privacy-error" message={errors.privacyAccepted?.message} />
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {challengePromptOptions.map((prompt) => (
+                    <Chip key={prompt} selected={challenges.includes(prompt)} onClick={() => togglePrompt(prompt)}>
+                      {prompt}
+                    </Chip>
+                  ))}
+                </div>
+                <textarea
+                  id="advisor-challenges"
+                  rows={4}
+                  className={inputClass}
+                  placeholder="Tap a suggestion above, or describe it in your own words."
+                  aria-describedby="advisor-challenges-error"
+                  {...register("challenges")}
+                />
+                <FieldError id="advisor-challenges-error" message={errors.challenges?.message} />
               </div>
-            ) : null}
-            </motion.div>
-          </AnimatePresence>
+              <label className="flex min-w-0 gap-3 rounded-xl border border-white/[0.12] bg-[#0b0d12]/60 p-4 text-sm leading-6 text-white/80">
+                <input
+                  type="checkbox"
+                  className="mt-1 h-4 w-4 shrink-0 rounded border-white/20 bg-[#0b0d12] text-[#a5a0ff] focus:ring-[#635bff]"
+                  aria-describedby="advisor-privacy-error"
+                  {...register("privacyAccepted")}
+                />
+                <span>
+                  I understand this is a preliminary plan, and I won&apos;t paste passwords, keys, private IPs or customer
+                  data.
+                </span>
+              </label>
+              <FieldError id="advisor-privacy-error" message={errors.privacyAccepted?.message} />
+            </>
+          ) : null}
         </div>
       </div>
 
       <div className="mt-5 flex min-w-0 flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Button type="button" variant="ghost" onClick={previousStep} disabled={step === 0 || isSubmitting}>
+        <Button type="button" variant="ghost" onClick={back} disabled={step === 0 || isSubmitting}>
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back
         </Button>
-
-        {step < 6 ? (
-          <Button type="button" onClick={nextStep} disabled={isSubmitting}>
-            Continue
+        {step < 2 ? (
+          <Button type="button" onClick={next} disabled={isSubmitting}>
+            Next
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         ) : (
           <Button type="submit" disabled={isSubmitting}>
             {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Sparkles className="h-4 w-4" aria-hidden="true" />}
-            {isSubmitting ? "Generating Blueprint" : "Start Your Blueprint"}
+            {isSubmitting ? "Creating your plan…" : "Get my free plan"}
           </Button>
         )}
       </div>

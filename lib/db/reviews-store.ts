@@ -76,7 +76,7 @@ export async function getUserReviews(): Promise<StoredReview[]> {
         project: doc.project,
         industry: doc.industry,
         serviceCategory: doc.serviceCategory,
-        verified: doc.verified ?? true,
+        verified: doc.verified ?? false,
         date: doc.date,
         createdAt: doc.createdAt ?? new Date().toISOString(),
         isUserSubmitted: true,

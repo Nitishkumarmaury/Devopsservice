@@ -5,7 +5,7 @@ export function GlassCard({ className, children, ...props }: Readonly<HTMLAttrib
   return (
     <article
       className={cn(
-        "relative min-w-0 overflow-hidden rounded-[24px] border border-white/16 bg-white/[0.075] p-5 shadow-[0_28px_90px_rgba(3,12,26,0.28)] backdrop-blur-xl [overflow-wrap:anywhere] sm:p-7",
+        "relative min-w-0 overflow-hidden rounded-[24px] border border-white/[0.16] bg-white/[0.075] p-5 shadow-[0_28px_90px_rgba(3,12,26,0.28)] backdrop-blur-xl [overflow-wrap:anywhere] sm:p-7",
         className,
       )}
       {...props}

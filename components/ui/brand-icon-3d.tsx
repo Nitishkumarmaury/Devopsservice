@@ -148,7 +148,7 @@ export function BrandIcon3D({
   const brand = key ? brandMap[key] : undefined;
   const Icon = brand?.icon;
   const displayLabel = label ?? brand?.shortLabel ?? brand?.label ?? name;
-  const color = brand?.color ?? "#4da3ff";
+  const color = brand?.color ?? "#635bff";
   const glow = brand?.glow ?? "rgba(15,127,145,0.18)";
   const mergedStyle = { "--brand-color": color, "--brand-glow": glow, ...style } as CSSProperties;
   const hasPositionClass =
@@ -157,7 +157,7 @@ export function BrandIcon3D({
   return (
     <span
       className={cn(
-        "brand-icon-3d inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/92 px-3 py-2 text-sm font-semibold text-[var(--text-primary)] shadow-[0_14px_34px_rgba(15,34,48,0.1)]",
+        "brand-icon-3d inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/[0.92] px-3 py-2 text-sm font-semibold text-[var(--text-primary)] shadow-[0_14px_34px_rgba(15,34,48,0.1)]",
         !hasPositionClass && "relative",
         compact && "gap-1.5 rounded-xl px-2.5 py-1.5 text-xs",
         iconOnly && "brand-icon-3d--icon-only h-12 w-12 justify-center gap-0 rounded-full p-0",

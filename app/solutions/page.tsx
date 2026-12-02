@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Layers, LifeBuoy, Rocket, TrendingUp } from "lucide-react";
+import { InfraModel3D } from "@/components/cos/infra-model-3d";
 import { SiteFrame } from "@/components/layout/site-frame";
 import { BreadcrumbJsonLd } from "@/components/ui/breadcrumb-json-ld";
 import { ButtonLink } from "@/components/ui/button";
@@ -34,6 +35,7 @@ export default function SolutionsPage() {
       <PageHero
         eyebrow="Solutions"
         title="Infrastructure support for the stage your product is in."
+        visual={<InfraModel3D compact layers={[{ label: "Startups", detail: "MVP to production", Icon: Rocket }, { label: "SaaS", detail: "Scale safely", Icon: TrendingUp }, { label: "Agencies", detail: "Many client apps", Icon: Layers }, { label: "Support", detail: "Ongoing care", Icon: LifeBuoy }]} />}
         actions={
           <ButtonLink href="/services">
             Match services to your need

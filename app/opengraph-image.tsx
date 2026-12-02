@@ -19,7 +19,7 @@ export default function Image() {
         padding: 64,
       }}
     >
-      <div style={{ fontSize: 28, letterSpacing: 6, textTransform: "uppercase", color: "#7dd3fc" }}>
+      <div style={{ fontSize: 28, letterSpacing: 6, textTransform: "uppercase", color: "#8f88ff" }}>
         {siteConfig.name}
       </div>
       <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.05, maxWidth: 900 }}>

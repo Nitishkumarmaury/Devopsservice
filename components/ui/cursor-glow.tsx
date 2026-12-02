@@ -17,7 +17,7 @@ export function CursorGlow() {
     const updateGlow = () => {
       frame = 0;
       if (glowRef.current) {
-        glowRef.current.style.background = `radial-gradient(520px circle at ${x}px ${y}px, rgba(77, 163, 255, 0.07), rgba(125, 211, 252, 0.035) 22%, transparent 45%)`;
+        glowRef.current.style.background = `radial-gradient(520px circle at ${x}px ${y}px, rgba(99,91,255, 0.07), rgba(143,136,255, 0.035) 22%, transparent 45%)`;
       }
     };
 
@@ -44,7 +44,7 @@ export function CursorGlow() {
       className="pointer-events-none fixed inset-0 z-0 hidden lg:block"
       style={{
         background:
-          "radial-gradient(520px circle at 50% 20%, rgba(77, 163, 255, 0.07), rgba(125, 211, 252, 0.035) 22%, transparent 45%)",
+          "radial-gradient(520px circle at 50% 20%, rgba(99,91,255, 0.07), rgba(143,136,255, 0.035) 22%, transparent 45%)",
         willChange: "background",
       }}
     />

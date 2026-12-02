@@ -1,26 +1,10 @@
-import {
-  Activity,
-  ArrowRight,
-  Boxes,
-  CheckCircle2,
-  CloudCog,
-  Code2,
-  GitBranch,
-  LockKeyhole,
-  MonitorCheck,
-  ShieldCheck,
-} from "lucide-react";
-import { AnimatedShinyButton } from "@/components/eldoraui/animated-shiny-button";
-import { ButtonLink } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
+/* eslint-disable @next/next/no-img-element -- decorative layers moved by LandingMotion need plain <img>/<picture> */
+import Link from "next/link";
+import { Activity, ArrowRight, Boxes, CheckCircle2, CloudCog, Code2, GitBranch, LockKeyhole, MonitorCheck, ShieldCheck } from "lucide-react";
+import { Breathe, ctaGlass, ctaPrimary, Stars, Word } from "@/components/cos/bits";
 import { consultationHref } from "@/lib/constants";
 
-const heroSignals = [
-  "SLO-aware releases",
-  "Rollback paths documented",
-  "Signals before handover",
-  "Handover runbooks included",
-] as const;
+const heroSignals = ["SLO-aware releases", "Rollback paths documented", "Handover runbooks included"] as const;
 
 const pipelineNodes = [
   { label: "Code", caption: "Repository", Icon: Code2 },
@@ -39,123 +23,220 @@ const statusCards = [
 
 const trustStack = ["AWS", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "Prometheus", "Grafana"] as const;
 
+function ArrowBubble({ light = true }: Readonly<{ light?: boolean }>) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex size-7 items-center justify-center rounded-full transition-transform duration-200 group-hover:translate-x-[3px] ${
+        light ? "bg-white text-brand" : "bg-night-2 text-white"
+      }`}
+    >
+      <ArrowRight className="size-4" />
+    </span>
+  );
+}
+
 export function LandingHero() {
   return (
     <section
       id="hero"
-      className="landing-hero relative isolate overflow-hidden border-b border-[#d6ebff]/10 bg-[linear-gradient(135deg,#06111f_0%,#081a2e_55%,#0d2338_100%)] pt-28 text-white sm:pt-32"
+      aria-labelledby="hero-title"
+      data-surface="night"
+      className="relative bg-night pt-32 text-white md:pt-40"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(77,163,255,0.052)_1px,transparent_1px),linear-gradient(90deg,rgba(77,163,255,0.036)_1px,transparent_1px),radial-gradient(circle_at_16%_12%,rgba(77,163,255,0.12),transparent_32%),radial-gradient(circle_at_82%_16%,rgba(125,211,252,0.08),transparent_30%)] bg-[size:64px_64px,64px_64px,auto,auto]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#4da3ff]/50 to-transparent" />
-
-      <Container className="relative z-10">
-        <div className="grid min-w-0 gap-12 pb-16 pt-8 sm:pb-20 lg:min-h-[720px] lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-12 lg:pb-24 lg:pt-6">
-          <div className="min-w-0">
-            <p className="inline-flex items-center gap-2 rounded-lg border border-[#4da3ff]/18 bg-[#4da3ff]/8 px-3.5 py-2 font-mono text-xs font-semibold uppercase leading-5 tracking-normal text-[#b9ddff] shadow-[0_18px_46px_rgba(0,0,0,0.22)] backdrop-blur">
-              <CloudCog className="h-4 w-4" aria-hidden="true" />
-              Cloud and DevOps Engineering
-            </p>
-            <h1 className="mt-6 max-w-5xl break-normal text-4xl font-semibold leading-[1.04] tracking-normal text-[#f4f7fb] [overflow-wrap:normal] sm:text-6xl lg:text-[64px] xl:text-[68px]">
-              DevOps consulting and cloud infrastructure{" "}
-              <span className="text-[#4da3ff]">your team can operate.</span>
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-[#c7d5e6] sm:text-lg">
-              CloudOpsync deploys, automates, and monitors AWS and containerized stacks — then signs over runbooks,
-              rollback paths, and alert routes your engineers can operate without a call back. Scoped DevOps for
-              startups, SaaS teams, and agencies, with clear handover from day one.
-            </p>
-            <div className="mt-8 flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <AnimatedShinyButton url={consultationHref}>Book a 15-Minute Scoping Call</AnimatedShinyButton>
-              <ButtonLink href="/services" variant="secondary" className="border-[#d6ebff]/14 bg-[#0d2338]/82 text-white shadow-[0_16px_44px_rgba(0,0,0,0.2)] hover:border-[#4da3ff]/36 hover:bg-[#12304b] hover:text-white">
-                Explore Services
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </ButtonLink>
-            </div>
-            <div className="mt-7 flex max-w-2xl flex-wrap gap-3 text-sm text-[#c7d5e6]">
-              {heroSignals.map((item) => (
-                <span
-                  key={item}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#d6ebff]/12 bg-[#0d2338]/72 px-3 py-2 font-semibold shadow-[0_16px_40px_rgba(0,0,0,0.18)] backdrop-blur"
-                >
-                  <ShieldCheck className="h-4 w-4 text-[#4da3ff]" aria-hidden="true" />
-                  {item}
-                </span>
-              ))}
-            </div>
-            <p className="mt-6 max-w-2xl font-mono text-xs leading-6 text-[#8294aa]">
-              {trustStack.join("  /  ")}
-            </p>
-          </div>
-
-          <HeroInfrastructureVisual />
+      {/* Dawn sky: a starry violet sky, dawn-lit clouds in the top corners and a sea of clouds on the horizon.
+          The clouds part as the page opens and drift with the scroll (pure CSS: see "Hero sky motion" in globals.css). Each moving layer is a wrapper
+          (moved by the scroll) holding an image (moved by the opening and the idle drift). */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[min(1180px,125vh)] overflow-hidden">
+        <div className="hero-par-sky absolute inset-0">
+          <picture className="hero-sky block size-full">
+            <source media="(max-width: 767px)" srcSet="/landing/hero-sky-portrait.webp" width={1400} height={2000} />
+            <img
+              src="/landing/hero-sky.webp"
+              alt=""
+              width={3000}
+              height={2000}
+              fetchPriority="high"
+              className="size-full object-cover object-[50%_45%]"
+            />
+          </picture>
         </div>
-      </Container>
-    </section>
-  );
-}
+        <Stars />
+        <div className="absolute inset-0 bg-gradient-to-b from-night/85 via-night/20 to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_48%_38%_at_50%_42%,rgb(11_13_18/0.55),transparent_75%)]" />
+        <div className="hero-par-left absolute -left-[22%] -top-[4%] w-[80%] md:-left-[12%] md:w-[46%]">
+          <img
+            src="/landing/hero-cloud-left.webp"
+            srcSet="/landing/hero-cloud-left-1200.webp 1200w, /landing/hero-cloud-left.webp 1800w"
+            sizes="(max-width: 767px) 80vw, 46vw"
+            alt=""
+            width={1800}
+            height={1309}
+            decoding="async"
+            className="hero-cloud-left w-full"
+          />
+        </div>
+        <div className="hero-par-right absolute -right-[22%] -top-[4%] w-[80%] md:-right-[12%] md:w-[46%]">
+          <img
+            src="/landing/hero-cloud-right.webp"
+            srcSet="/landing/hero-cloud-right-1200.webp 1200w, /landing/hero-cloud-right.webp 1800w"
+            sizes="(max-width: 767px) 80vw, 46vw"
+            alt=""
+            width={1800}
+            height={1309}
+            decoding="async"
+            className="hero-cloud-right w-full"
+          />
+        </div>
+        <div className="hero-par-floor absolute -bottom-[16%] -left-[6%] w-[112%] md:-bottom-[18%]">
+          <img
+            src="/landing/hero-cloud-floor.webp"
+            srcSet="/landing/hero-cloud-floor-1440.webp 1440w, /landing/hero-cloud-floor.webp 2880w"
+            sizes="112vw"
+            alt=""
+            width={2880}
+            height={1152}
+            decoding="async"
+            className="hero-cloud-floor w-full"
+          />
+        </div>
+        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent to-night" />
+      </div>
 
-function HeroInfrastructureVisual() {
-  return (
-    <div className="relative min-w-0">
-      <div className="hero-command-center relative min-h-[520px] overflow-hidden rounded-[22px] border border-[#d6ebff]/12 bg-[#0d2338]/76 p-4 shadow-[0_34px_120px_rgba(0,0,0,0.36)] backdrop-blur-xl sm:p-6 lg:min-h-[620px]">
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(77,163,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(77,163,255,0.034)_1px,transparent_1px),radial-gradient(circle_at_50%_26%,rgba(77,163,255,0.12),transparent_34%),radial-gradient(circle_at_82%_76%,rgba(125,211,252,0.08),transparent_34%)] bg-[size:44px_44px,44px_44px,auto,auto]" />
+      <div className="relative z-10 mx-auto flex max-w-[1200px] flex-col items-center px-6 text-center">
+        <p className="glass-dark mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5">
+          <Breathe />
+          <span className="font-mono text-xs uppercase tracking-[0.04em]">Cloud and DevOps Engineering</span>
+        </p>
 
-        <div className="relative z-10 rounded-[18px] border border-[#d6ebff]/10 bg-[#06111f]/68 p-4 sm:p-6 lg:absolute lg:inset-x-8 lg:top-1/2 lg:-translate-y-1/2">
-          <div className="mb-5 flex min-w-0 items-center justify-between gap-4">
-            <div className="min-w-0">
-              <p className="font-mono text-xs font-semibold uppercase leading-5 tracking-normal text-[#b9ddff]">
-                Infrastructure flow
-              </p>
-              <p className="mt-1 text-sm text-[#8294aa]">Code -&gt; CI/CD -&gt; Docker -&gt; Cloud -&gt; Monitoring</p>
+        <h1
+          id="hero-title"
+          className="hero-title mb-6 max-w-5xl text-balance font-display text-[42px] font-semibold leading-[46px] tracking-[-1px] sm:text-[56px] sm:leading-[60px] md:text-[88px] md:leading-[90px] md:tracking-[-2px]"
+        >
+          <Word>DevOps</Word> <Word>and</Word> <Word>cloud</Word>{" "}
+          <span data-pop className="relative mx-1 inline-flex size-12 items-center justify-center align-middle md:mx-2 md:size-[96px]">
+            <span aria-hidden="true" className="absolute -inset-10 rounded-full bg-brand/35 blur-[100px]" />
+            <span aria-hidden="true" className="anim-shield-pulse absolute inset-0 rounded-[16px] border-2 border-brand md:rounded-card" />
+            <img
+              src="/landing/shield-tile.webp"
+              alt=""
+              width={232}
+              height={232}
+              className="anim-float relative size-12 -rotate-6 rounded-[16px] border-2 border-brand/80 object-cover shadow-[0_0_40px_rgb(99_91_255/0.65)] md:size-[96px] md:rounded-card"
+            />
+          </span>{" "}
+          <Word className="bg-gradient-to-r from-[#8a84ff] to-white bg-clip-text text-transparent">infrastructure</Word>{" "}
+          <Word>your</Word> <Word>team</Word> <Word>can</Word> <Word>operate</Word>
+        </h1>
+
+        <p className="mb-8 max-w-2xl text-pretty text-base text-white/85 [text-shadow:0_1px_14px_rgb(11_13_18/0.9)] md:text-lg md:leading-7">
+          CloudOpsync deploys, automates, and monitors AWS and containerized stacks — then signs over runbooks, rollback
+          paths, and alert routes your engineers can operate without a call back. Scoped DevOps for startups, SaaS
+          teams, and agencies, with clear handover from day one.
+        </p>
+
+        <div className="relative mb-6 flex w-full flex-col items-stretch justify-center gap-4 sm:w-auto sm:flex-row sm:items-center">
+          <div aria-hidden="true" className="pointer-events-none absolute -inset-4 rounded-full bg-brand/30 blur-2xl" />
+          <Link href={consultationHref} className={`${ctaPrimary} relative`}>
+            Book a 15-Minute Scoping Call
+            <ArrowBubble />
+          </Link>
+          <Link href="/services" className={`${ctaGlass} relative`}>
+            Explore Services
+            <ArrowBubble light={false} />
+          </Link>
+        </div>
+
+        <ul className="mb-12 flex flex-wrap items-center justify-center gap-3">
+          {heroSignals.map((t) => (
+            <li key={t} className="glass-dark inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium">
+              <ShieldCheck className="size-4 text-brand-glow" aria-hidden="true" />
+              {t}
+            </li>
+          ))}
+        </ul>
+
+        {/* Release scan preview */}
+        <div className="mb-10 w-full max-w-[760px] text-left">
+          <div className="hairline-card brackets relative overflow-hidden rounded-card p-6">
+            <div aria-hidden="true" className="anim-scan-beam pointer-events-none absolute inset-0 z-10">
+              <div className="h-8 border-b border-brand/70 bg-gradient-to-b from-transparent via-brand/25 to-transparent" />
             </div>
-            <span className="rounded-lg border border-[#4da3ff]/20 bg-[#4da3ff]/10 px-3 py-1.5 font-mono text-xs font-semibold text-[#b9ddff]">
-              Live-ready
-            </span>
+            <div className="mb-3 flex items-center justify-between gap-3 border-b border-night-line pb-2">
+              <span className="flex items-center gap-2 font-mono text-xs uppercase text-night-muted">
+                <Breathe />
+                Release · production
+              </span>
+              <span className="font-mono text-xs uppercase text-night-muted">Example flow</span>
+            </div>
+            <div className="flex flex-col gap-1 font-mono text-xs leading-relaxed text-night-muted">
+              <div>pipeline: code → ci/cd → docker → cloud → monitor</div>
+              <div className="hidden sm:block">&nbsp;&nbsp;checks: build, tests, image scan, health probe</div>
+              <div className="text-ok-glow">&nbsp;&nbsp;✓ deployment healthy · routes and SSL verified</div>
+              <div className="hidden sm:block">&nbsp;&nbsp;rollback: previous release kept warm, runbook linked</div>
+              <div>stack: {trustStack.join(" · ")}</div>
+            </div>
           </div>
+        </div>
 
-          <div className="hero-flow relative grid gap-3 sm:grid-cols-5">
-            <div className="hero-flow-track hidden sm:block" />
-            {pipelineNodes.map(({ label, caption, Icon }, index) => (
-              <div
-                key={label}
-                className="hero-flow-node relative z-10 min-w-0 rounded-[14px] border border-[#d6ebff]/10 bg-[#0d2338]/88 p-4 text-center shadow-[0_18px_54px_rgba(0,0,0,0.22)] backdrop-blur"
-                style={{ animationDelay: `${index * 140}ms` }}
-              >
-                <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl border border-[#4da3ff]/20 bg-[#4da3ff]/10 text-[#4da3ff] shadow-[0_0_26px_rgba(77,163,255,0.12)]">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span className="mt-3 block text-sm font-semibold leading-5 text-white">{label}</span>
-                <span className="mt-1 block font-mono text-xs font-medium leading-5 text-[#8294aa]">{caption}</span>
+        {/* Product frame, breaking into the next section */}
+        <div
+          className="reveal hairline-card relative z-20 hidden w-full max-w-[1120px] rounded-card p-4 shadow-[0_32px_80px_-20px_rgb(0_0_0/0.65)] md:-mb-40 md:block"
+        >
+          <div className="overflow-hidden rounded-card border border-night-line bg-night-1">
+            <div className="flex items-center justify-between border-b border-night-line bg-night-2/60 px-6 py-3">
+              <span aria-hidden="true" className="flex gap-2">
+                <span className="size-3 rounded-full bg-night-line" />
+                <span className="size-3 rounded-full bg-night-line" />
+                <span className="size-3 rounded-full bg-night-line" />
+              </span>
+              <span className="rounded-full border border-night-line bg-night px-4 py-1 font-mono text-xs text-night-muted">
+                infrastructure flow · production
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-chip bg-ok/15 px-2 py-1 text-xs font-medium">
+                <Breathe />
+                Live-ready
+              </span>
+            </div>
+            <div className="flex flex-col gap-6 p-8 text-left">
+              <div className="grid grid-cols-5 gap-4">
+                {pipelineNodes.map(({ label, caption, Icon }) => (
+                  <div key={label} className="rounded-card border border-night-line bg-night-2 p-4">
+                    <span className="grid size-10 place-items-center rounded-chip bg-gradient-to-br from-[#b9b4ff] via-[#8f88ff] to-[#6c63ff] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.5)]">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <p className="mt-3 text-sm font-semibold text-white">{label}</p>
+                    <p className="font-mono text-xs text-night-muted">{caption}</p>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="relative z-10 mt-4 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:block">
-          {statusCards.map(({ title, detail, Icon }, index) => (
-            <div
-              key={title}
-              className={[
-                "rounded-[14px] border border-[#d6ebff]/10 bg-[#0d2338]/82 p-4 shadow-[0_20px_64px_rgba(0,0,0,0.26)] backdrop-blur lg:absolute lg:w-48",
-                index === 0 ? "lg:left-4 lg:top-8" : "",
-                index === 1 ? "lg:right-4 lg:top-16" : "",
-                index === 2 ? "lg:left-12 lg:bottom-14" : "",
-                index === 3 ? "lg:right-12 lg:bottom-8" : "",
-              ].join(" ")}
-            >
-              <div className="flex items-start gap-3">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#4da3ff]/18 bg-[#4da3ff]/10 text-[#4da3ff]">
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold leading-5 text-white">{title}</p>
-                  <p className="mt-1 text-xs leading-5 text-[#8294aa]">{detail}</p>
+              <div className="grid grid-cols-4 gap-4">
+                {statusCards.map(({ title, detail, Icon }) => (
+                  <div key={title} className="flex items-start gap-3 rounded-card border border-night-line bg-night-2 p-4">
+                    <Icon className="mt-0.5 size-5 shrink-0 text-ok-glow" aria-hidden="true" />
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-white">{title}</p>
+                      <p className="text-xs leading-5 text-night-muted">{detail}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="rounded-card border border-night-line bg-night-2 p-6">
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="text-[13px] font-medium">Release health</span>
+                  <span className="font-mono text-xs text-night-muted">build · deploy · observe · hand over</span>
+                </div>
+                <div className="flex h-3 w-full overflow-hidden rounded-full bg-night-line">
+                  <div className="h-full w-1/4 bg-brand" />
+                  <div className="h-full w-1/4 bg-[#8f88ff]" />
+                  <div className="h-full w-1/4 bg-[#b9b4ff]" />
+                  <div className="h-full flex-1 bg-ok" />
                 </div>
               </div>
             </div>
-          ))}
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

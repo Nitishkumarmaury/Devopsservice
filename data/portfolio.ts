@@ -65,14 +65,14 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "jeeta-klb",
-    name: "Jeeta KLB",
-    tagline: "Digital Gaming & Rewards Platform",
+    name: "Jeetak",
+    tagline: "Village Food & Grocery Delivery App",
     liveUrl: "https://jeetaklb.com/",
-    industry: "Gaming Platform DevOps",
+    industry: "Delivery Platform DevOps",
     description:
-      "Cloud deployment and production operations support for a digital gaming platform with secure runtime, SSL, process management, and release automation.",
+      "Cloud deployment and production operations support for a delivery app that brings food, groceries and anything else from nearby shops to customers across 24 villages, on iPhone and Android.",
     overview:
-      "CloudOpsync supported Jeeta KLB with production infrastructure and deployment practices for a live gaming and rewards platform. The work centered on server configuration, secure web access, app process stability, CI/CD release flow, and operational checks after deployment.",
+      "CloudOpsync supported Jeetak with production infrastructure and deployment practices for a live on-demand delivery platform that connects customers with nearby restaurants, grocery shops, and drivers. The work centered on server configuration, secure web access, app process stability, CI/CD release flow, and operational checks after deployment.",
     technologies: ["Next.js", "Node.js", "MongoDB", "AWS EC2", "Nginx", "PM2", "GitHub Actions", "SSL"],
     features: [
       "Configured AWS EC2 production environment for the application stack",
@@ -83,7 +83,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Documented restart, deployment, and maintenance steps for handover",
     ],
     clientIndustry: "AWS Deployment & Release Automation",
-    screenshot: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop",
+    screenshot: "/images/portfolio/jeetak-delivery.webp",
     gradient: "from-emerald-500/20 via-green-500/10 to-teal-500/20",
     accentColor: "#10b981",
   },

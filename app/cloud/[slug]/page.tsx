@@ -74,8 +74,8 @@ export default async function CloudProviderPage({ params }: CloudPageProps) {
           </>
         }
         visual={
-          <div className="rounded-[28px] border border-[var(--border)] bg-white p-6 shadow-[var(--shadow-medium)]">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--rose-dark)]">
+          <div className="hairline-card rounded-[28px] p-6 text-white">
+            <p className="cos-eyebrow">
               {page.name} stack
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -98,14 +98,14 @@ export default async function CloudProviderPage({ params }: CloudPageProps) {
       <section className="bg-[var(--background-soft)] py-16 sm:py-24">
         <Container>
           <div className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[var(--rose-dark)]">Engagements</p>
+            <p className="cos-eyebrow">Engagements</p>
             <h2 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[var(--text-primary)]">
               Common {page.name} engagements.
             </h2>
           </div>
           <StaggerReveal className="mt-10 grid gap-4 lg:grid-cols-2">
             {page.engagements.map((engagement) => (
-              <div key={engagement} className="flex min-h-0 gap-3 rounded-[22px] border border-[var(--border)] bg-white p-5 text-sm leading-6 text-[var(--text-secondary)]">
+              <div key={engagement} className="flex min-h-0 gap-3 rounded-card border border-[var(--border)] bg-white p-5 text-sm leading-6 text-[var(--text-secondary)]">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--rose)]" aria-hidden="true" />
                 <span className="min-w-0">{engagement}</span>
               </div>
@@ -117,7 +117,7 @@ export default async function CloudProviderPage({ params }: CloudPageProps) {
       <section className="bg-white py-16 sm:py-24">
         <Container>
           <div className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[var(--rose-dark)]">Related services</p>
+            <p className="cos-eyebrow">Related services</p>
             <h2 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[var(--text-primary)]">
               Services that support your {page.name} stack.
             </h2>

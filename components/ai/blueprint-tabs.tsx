@@ -31,7 +31,7 @@ export function BlueprintTabs({ blueprint }: Readonly<BlueprintTabsProps>) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="min-w-0 rounded-2xl border border-rose-100 bg-white/74 p-4 [overflow-wrap:anywhere] sm:p-5">
+    <div className="min-w-0 rounded-2xl border border-rose-100 bg-white/[0.74] p-4 [overflow-wrap:anywhere] sm:p-5">
       <div
         role="tablist"
         aria-label="Blueprint recommendations"
@@ -49,8 +49,8 @@ export function BlueprintTabs({ blueprint }: Readonly<BlueprintTabsProps>) {
             className={cn(
               "min-h-10 min-w-0 rounded-xl border px-3 py-2 text-sm font-semibold leading-tight transition [overflow-wrap:anywhere] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-400",
               active === tab
-                ? "border-rose-200 bg-rose-50 text-rose-800 shadow-[0_14px_34px_rgba(77,163,255,0.1)]"
-                : "border-rose-100 bg-white/72 text-[var(--text-muted)] hover:bg-rose-50 hover:text-[var(--text-primary)]",
+                ? "border-rose-200 bg-rose-50 text-rose-800 shadow-[0_14px_34px_rgba(99,91,255,0.1)]"
+                : "border-rose-100 bg-white/[0.72] text-[var(--text-muted)] hover:bg-rose-50 hover:text-[var(--text-primary)]",
             )}
           >
             {tab}
@@ -69,7 +69,7 @@ export function BlueprintTabs({ blueprint }: Readonly<BlueprintTabsProps>) {
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-5 min-w-0 rounded-2xl border border-rose-100 bg-white/72 p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-400"
+          className="mt-5 min-w-0 rounded-2xl border border-rose-100 bg-white/[0.72] p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-400"
         >
           {active === "Architecture" ? (
             <div className="space-y-5">
@@ -115,7 +115,7 @@ export function BlueprintTabs({ blueprint }: Readonly<BlueprintTabsProps>) {
           {active === "Implementation" ? (
             <div className="space-y-4">
               {blueprint.implementationPhases.map((phase) => (
-                <div key={`${phase.phase}-${phase.title}`} className="min-w-0 rounded-xl border border-rose-100 bg-white/76 p-4">
+                <div key={`${phase.phase}-${phase.title}`} className="min-w-0 rounded-xl border border-rose-100 bg-white/[0.76] p-4">
                   <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <p className="font-mono text-[11px] uppercase leading-5 tracking-[0.12em] text-rose-700 sm:tracking-[0.16em]">{phase.phase}</p>
                     <span className="w-fit max-w-full rounded-lg border border-rose-100 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-800">

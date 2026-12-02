@@ -102,7 +102,7 @@ export function WriteReviewModal({ isOpen, onClose, onSuccess }: Readonly<WriteR
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#06111f]/90 backdrop-blur-lg"
+            className="fixed inset-0 bg-[#0b0d12]/90 backdrop-blur-lg"
           />
 
           {/* Centering wrapper — scrolls when content exceeds the viewport */}
@@ -113,19 +113,19 @@ export function WriteReviewModal({ isOpen, onClose, onSuccess }: Readonly<WriteR
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="relative z-10 w-full max-w-xl max-h-[88vh] overflow-y-auto rounded-[28px] border border-[#d6ebff]/14 bg-[#0d2338] p-6 shadow-[0_32px_120px_rgba(0,0,0,0.7)] sm:p-8"
+              className="relative z-10 w-full max-w-xl max-h-[88vh] overflow-y-auto rounded-[28px] border border-[#ffffff]/[0.14] bg-[#13161f] p-6 shadow-[0_32px_120px_rgba(0,0,0,0.7)] sm:p-8"
             >
             {/* Close button */}
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/60 text-white/70 hover:bg-[#12304b] hover:text-white"
+              className="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-xl border border-[#ffffff]/[0.12] bg-[#0b0d12]/60 text-white/70 hover:bg-[#1b1f2b] hover:text-white"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
 
             <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-xl border border-[#4da3ff]/20 bg-[#4da3ff]/10 text-[#4da3ff]">
+              <span className="grid h-10 w-10 place-items-center rounded-xl border border-[#635bff]/20 bg-[#635bff]/10 text-[#a5a0ff]">
                 <MessageSquarePlus className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
@@ -168,11 +168,11 @@ export function WriteReviewModal({ isOpen, onClose, onSuccess }: Readonly<WriteR
                         className={[
                           "flex flex-col items-center justify-center rounded-xl border p-2.5 text-center transition-all",
                           serviceCategory === cat.id
-                            ? "border-[#4da3ff] bg-[#4da3ff]/15 text-white shadow-[0_0_16px_rgba(77,163,255,0.2)]"
-                            : "border-[#d6ebff]/12 bg-[#06111f]/60 text-[var(--text-secondary)] hover:border-[#4da3ff]/30 hover:text-white",
+                            ? "border-[#635bff] bg-[#635bff]/15 text-white shadow-[0_0_16px_rgba(99,91,255,0.2)]"
+                            : "border-[#ffffff]/[0.12] bg-[#0b0d12]/60 text-[var(--text-secondary)] hover:border-[#635bff]/30 hover:text-white",
                         ].join(" ")}
                       >
-                        <cat.Icon className={`h-4 w-4 mb-1 ${serviceCategory === cat.id ? "text-[#4da3ff]" : "text-gray-400"}`} />
+                        <cat.Icon className={`h-4 w-4 mb-1 ${serviceCategory === cat.id ? "text-[#a5a0ff]" : "text-gray-400"}`} />
                         <span className="text-xs font-semibold">{cat.label}</span>
                       </button>
                     ))}
@@ -198,7 +198,7 @@ export function WriteReviewModal({ isOpen, onClose, onSuccess }: Readonly<WriteR
                           className={`h-7 w-7 ${
                             star <= (hoverRating || rating)
                               ? "fill-[#ffcf72] text-[#ffcf72]"
-                              : "fill-[#06111f] text-gray-600"
+                              : "fill-[#0b0d12] text-gray-600"
                           }`}
                         />
                       </button>
@@ -220,7 +220,7 @@ export function WriteReviewModal({ isOpen, onClose, onSuccess }: Readonly<WriteR
                       placeholder="e.g. Alex Morgan"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/80 px-3.5 py-2 text-sm text-white placeholder-gray-500 focus:border-[#4da3ff] focus:outline-none"
+                      className="w-full rounded-xl border border-[#ffffff]/[0.12] bg-[#0b0d12]/80 px-3.5 py-2 text-sm text-white placeholder-gray-500 focus:border-[#635bff] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -233,7 +233,7 @@ export function WriteReviewModal({ isOpen, onClose, onSuccess }: Readonly<WriteR
                       placeholder="e.g. CTO / Engineering Lead"
                       value={position}
                       onChange={(e) => setPosition(e.target.value)}
-                      className="w-full rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/80 px-3.5 py-2 text-sm text-white placeholder-gray-500 focus:border-[#4da3ff] focus:outline-none"
+                      className="w-full rounded-xl border border-[#ffffff]/[0.12] bg-[#0b0d12]/80 px-3.5 py-2 text-sm text-white placeholder-gray-500 focus:border-[#635bff] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -250,7 +250,7 @@ export function WriteReviewModal({ isOpen, onClose, onSuccess }: Readonly<WriteR
                       placeholder="e.g. TechCorp"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      className="w-full rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/80 px-3.5 py-2 text-sm text-white placeholder-gray-500 focus:border-[#4da3ff] focus:outline-none"
+                      className="w-full rounded-xl border border-[#ffffff]/[0.12] bg-[#0b0d12]/80 px-3.5 py-2 text-sm text-white placeholder-gray-500 focus:border-[#635bff] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -263,7 +263,7 @@ export function WriteReviewModal({ isOpen, onClose, onSuccess }: Readonly<WriteR
                       placeholder="e.g. AWS Migration & CI/CD Pipeline"
                       value={project}
                       onChange={(e) => setProject(e.target.value)}
-                      className="w-full rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/80 px-3.5 py-2 text-sm text-white placeholder-gray-500 focus:border-[#4da3ff] focus:outline-none"
+                      className="w-full rounded-xl border border-[#ffffff]/[0.12] bg-[#0b0d12]/80 px-3.5 py-2 text-sm text-white placeholder-gray-500 focus:border-[#635bff] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -280,7 +280,7 @@ export function WriteReviewModal({ isOpen, onClose, onSuccess }: Readonly<WriteR
                     placeholder="Describe how CloudOpsync executed your cloud architecture, server deployment, CI/CD pipeline, monitoring, or production support..."
                     value={quote}
                     onChange={(e) => setQuote(e.target.value)}
-                    className="w-full rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/80 px-3.5 py-2 text-sm text-white placeholder-gray-500 focus:border-[#4da3ff] focus:outline-none resize-none"
+                    className="w-full rounded-xl border border-[#ffffff]/[0.12] bg-[#0b0d12]/80 px-3.5 py-2 text-sm text-white placeholder-gray-500 focus:border-[#635bff] focus:outline-none resize-none"
                   />
                 </div>
 
@@ -289,14 +289,14 @@ export function WriteReviewModal({ isOpen, onClose, onSuccess }: Readonly<WriteR
                   <button
                     type="button"
                     onClick={onClose}
-                    className="rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/60 px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#12304b]"
+                    className="rounded-xl border border-[#ffffff]/[0.12] bg-[#0b0d12]/60 px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1b1f2b]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={loading}
-                    className="rounded-xl border border-[#4da3ff]/50 bg-[#4da3ff] px-5 py-2.5 text-xs font-semibold text-[#06111f] shadow-[0_12px_32px_rgba(77,163,255,0.25)] transition hover:bg-[#b9ddff] disabled:opacity-50"
+                    className="rounded-xl border border-[#635bff]/50 bg-[#635bff] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_12px_32px_rgba(99,91,255,0.25)] transition hover:bg-[#5149e6] disabled:opacity-50"
                   >
                     {loading ? "Formatting & Submitting..." : "Submit Review"}
                   </button>

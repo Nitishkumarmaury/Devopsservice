@@ -17,7 +17,7 @@ const accents = [
 export function CaseStudiesSection() {
   return (
     <section id="case-studies" className="aurora-section border-y border-rose-100 bg-[linear-gradient(180deg,#f6f8fa_0%,#fff_100%)] section-rhythm">
-      <SectionGlow className="bg-[radial-gradient(ellipse_at_35%_0%,rgba(77,163,255,0.12),transparent_62%)]" />
+      <SectionGlow className="bg-[radial-gradient(ellipse_at_35%_0%,rgba(99,91,255,0.12),transparent_62%)]" />
       <Container className="relative z-10">
         <FadeIn>
           <SectionHeading title="Project patterns built for measurable production improvement." eyebrow="Project Examples">
@@ -32,7 +32,7 @@ export function CaseStudiesSection() {
             <FadeIn key={item.category} delay={index * 0.04}>
               <article
                 className={cn(
-                  "aurora-panel group relative h-full overflow-hidden rounded-[22px] p-6 transition duration-200 hover:-translate-y-1 hover:border-rose-300/50",
+                  "aurora-panel group relative h-full overflow-hidden rounded-card p-6 transition duration-200 hover:-translate-y-1 hover:border-rose-300/50",
                   index === 0 && "lg:col-span-2",
                 )}
               >
@@ -40,7 +40,7 @@ export function CaseStudiesSection() {
                 <p className="relative font-mono text-xs uppercase tracking-[0.18em] text-rose-700">Project category</p>
                 <h3 className="mt-3 text-xl font-semibold text-[var(--text-primary)]">{item.category}</h3>
                 <div className="mt-5 grid gap-4 sm:grid-cols-[0.8fr_1.2fr]">
-                  <div className="min-h-36 rounded-2xl border border-rose-100 bg-white/68 p-4 soft-grid">
+                  <div className="min-h-36 rounded-2xl border border-rose-100 bg-white/[0.68] p-4 soft-grid">
                     <div className="flex h-full flex-col justify-between">
                       <div className="flex items-center gap-2">
                         {Array.from({ length: 3 }).map((_, nodeIndex) => (

@@ -13,6 +13,8 @@ import { TechnologyTag } from "@/components/ui/technology-tag";
 import { ServiceIcon } from "@/components/services/service-icon";
 import { getCaseStudyBySlug } from "@/data/case-studies";
 import { getServiceBySlug, services } from "@/data/services";
+import { seoArticles } from "@/data/seo-articles";
+import Link from "next/link";
 import { siteConfig } from "@/lib/constants";
 import { createPageMetadata } from "@/lib/route-metadata";
 import { buildServiceJsonLd } from "@/lib/schema-utils";
@@ -44,6 +46,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   if (!service) notFound();
 
   const relatedCaseStudy = getCaseStudyBySlug(service.relatedCaseStudySlug);
+  const relatedGuides = seoArticles.filter((a) => a.relatedLinks.some((l) => l.href === `/services/${service.slug}`)).slice(0, 6);
   const contactHref = `/contact?requestType=Book%20Consultation&projectType=${encodeURIComponent(service.title)}&currentInfrastructure=${encodeURIComponent(
     `Interested in ${service.title}.`,
   )}`;
@@ -82,11 +85,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </>
         }
         visual={
-          <div className="rounded-[28px] border border-[var(--border)] bg-white p-6 shadow-[var(--shadow-medium)]">
-            <div className="grid h-16 w-16 place-items-center rounded-2xl bg-rose-100 text-rose-700">
+          <div className="hairline-card rounded-[28px] p-6 text-white">
+            <div className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-[#b9b4ff] via-[#8f88ff] to-[#6c63ff] text-white">
               <ServiceIcon icon={service.icon} />
             </div>
-            <p className="mt-6 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--rose-dark)]">
+            <p className="mt-6 cos-eyebrow">
               Technical stack
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -118,7 +121,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[var(--rose-dark)]">Delivery approach</p>
+              <p className="cos-eyebrow">Delivery approach</p>
               <h2 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[var(--text-primary)]">
                 Practical implementation with clear handover.
               </h2>
@@ -129,7 +132,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </div>
             <StaggerReveal className="grid gap-4">
               {service.approach.map((step, index) => (
-                <div key={step} className="rounded-[22px] border border-[var(--border)] bg-white p-5 shadow-[var(--shadow-soft)]">
+                <div key={step} className="rounded-card border border-[var(--border)] bg-white p-5 shadow-[var(--shadow-soft)]">
                   <span className="font-mono text-xs font-semibold text-[var(--rose-dark)]">0{index + 1}</span>
                   <p className="mt-2 font-semibold text-[var(--text-primary)]">{step}</p>
                 </div>
@@ -161,7 +164,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </div>
             {relatedCaseStudy ? (
               <div className="rounded-[28px] border border-[var(--border)] bg-white p-6 shadow-[var(--shadow-soft)]">
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--rose-dark)]">
+                <p className="cos-eyebrow">
                   Related case study
                 </p>
                 <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
@@ -177,6 +180,34 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </StaggerReveal>
         </Container>
       </section>
+
+      {relatedGuides.length ? (
+        <section aria-labelledby="service-guides" className="bg-[var(--background-soft)] py-16 sm:py-20">
+          <Container>
+            <p className="cos-eyebrow">Free guides</p>
+            <h2 id="service-guides" className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
+              Guides for this service
+            </h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedGuides.map((guide) => (
+                <li key={guide.slug}>
+                  <Link
+                    href={`/${guide.slug}`}
+                    className="group flex h-full flex-col rounded-card border border-[var(--border)] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#635bff]/40"
+                  >
+                    <span className="font-semibold leading-6 text-[var(--text-primary)]">{guide.h1}</span>
+                    <span className="mt-2 line-clamp-2 text-sm leading-6 text-[var(--text-secondary)]">{guide.metaDescription}</span>
+                    <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-[#635bff]">
+                      Read guide
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      ) : null}
 
       <FaqSection title="Common questions." items={service.faq} />
 

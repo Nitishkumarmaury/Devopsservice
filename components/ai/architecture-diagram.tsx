@@ -93,7 +93,7 @@ export function ArchitectureDiagram({ blueprint }: Readonly<ArchitectureDiagramP
           {approvedNodes.map(({ label, detail, Icon }, index) => (
             <div
               key={label}
-              className="advisor-node-glow relative min-w-0 rounded-2xl border border-rose-100 bg-white/72 p-3 shadow-[0_18px_55px_rgba(15,34,48,0.08)]"
+              className="advisor-node-glow relative min-w-0 rounded-2xl border border-rose-100 bg-white/[0.72] p-3 shadow-[0_18px_55px_rgba(15,34,48,0.08)]"
               style={{ animationDelay: `${index * 160}ms` }}
             >
               <div className="flex items-start gap-3 lg:block">
@@ -109,7 +109,7 @@ export function ArchitectureDiagram({ blueprint }: Readonly<ArchitectureDiagramP
           ))}
         </div>
 
-        <div className="mt-4 min-w-0 rounded-xl border border-rose-100 bg-white/72 p-3">
+        <div className="mt-4 min-w-0 rounded-xl border border-rose-100 bg-white/[0.72] p-3">
           <p className="text-xs leading-5 text-[var(--text-secondary)]">
             Component signal: <span className="text-rose-700">{componentPreview}</span>
           </p>

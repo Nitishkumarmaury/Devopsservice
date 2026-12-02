@@ -1,118 +1,107 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { CalendarCheck, MessageCircle, Users, X } from "lucide-react";
-import { consultationHref, siteConfig } from "@/lib/constants";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { CalendarCheck, MessageCircle, Users } from "lucide-react";
+import { consultationHref, siteConfig } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
+/**
+ * Floating contact actions. They appear once the visitor scrolls past the first screen, so they never cover the
+ * hero's own calls to action. Phones get one slim dock at the bottom; larger screens a compact pill set.
+ * CSS transitions only.
+ */
 export function StickyActions() {
-  const [visible, setVisible] = useState(false);
-  const [tooltipDismissed, setTooltipDismissed] = useState(false);
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setVisible(true), 2000);
-    return () => clearTimeout(timer);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setShown(window.scrollY > window.innerHeight * 0.6);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
-  useEffect(() => {
-    const timer = setTimeout(() => setTooltipDismissed(true), 15000);
-    return () => clearTimeout(timer);
-  }, []);
+  const state = shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0";
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 40 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-6 right-6 z-[60] flex flex-col items-end gap-3"
+    <>
+      {/* Phones: one slim dock */}
+      <div
+        className={cn(
+          "glass-dark fixed inset-x-3 bottom-3 z-[60] flex items-center gap-2 rounded-full p-1.5 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.2,0,0,1)] sm:hidden",
+          state,
+        )}
+        aria-hidden={!shown}
+      >
+        <Link
+          href={consultationHref}
+          tabIndex={shown ? 0 : -1}
+          className="btn-sheen inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-brand text-sm font-medium text-white"
         >
-          {/* Tooltip */}
-          <AnimatePresence>
-            {!tooltipDismissed && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9, y: 8 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 8 }}
-                className="flex flex-col gap-2 rounded-2xl border border-[#d6ebff]/14 bg-[#0d2338]/95 p-3.5 text-sm font-medium text-[var(--text-primary)] shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-md max-w-xs"
-              >
-                <div className="flex items-center justify-between gap-2 border-b border-[#d6ebff]/10 pb-2">
-                  <span className="text-xs font-semibold text-[#b9ddff]">Direct DevOps Support</span>
-                  <button
-                    type="button"
-                    onClick={() => setTooltipDismissed(true)}
-                    aria-label="Dismiss tooltip"
-                    className="grid h-5 w-5 place-items-center rounded text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                  >
-                    <X className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Chat directly with our team or join our WhatsApp engineering group!
-                </p>
-                <div className="flex items-center gap-2 pt-1">
-                  <a
-                    href={siteConfig.whatsappGroupUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#25D366]/40 bg-[#25D366]/15 px-2.5 py-1.5 text-xs font-semibold text-[#25D366] transition hover:bg-[#25D366] hover:text-white"
-                  >
-                    <Users className="h-3.5 w-3.5" />
-                    Join Group
-                  </a>
-                  <a
-                    href={siteConfig.whatsappContactUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#4da3ff]/40 bg-[#4da3ff]/15 px-2.5 py-1.5 text-xs font-semibold text-[#b9ddff] transition hover:bg-[#4da3ff] hover:text-[#06111f]"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    Chat Now
-                  </a>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <CalendarCheck className="size-4" aria-hidden="true" />
+          Book a free consultation
+        </Link>
+        <a
+          href={siteConfig.whatsappContactUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={shown ? 0 : -1}
+          aria-label={`Chat on WhatsApp (${siteConfig.phone})`}
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-[#25D366] text-white"
+        >
+          <MessageCircle className="size-5" aria-hidden="true" />
+        </a>
+      </div>
 
-          {/* Consultation Button */}
-          <Link
-            href={consultationHref}
-            className="group flex items-center gap-2 rounded-xl border border-[#4da3ff]/50 bg-[#4da3ff] px-4 py-3 text-sm font-semibold text-[#06111f] shadow-[0_16px_44px_rgba(77,163,255,0.3)] transition hover:-translate-y-0.5 hover:bg-[#b9ddff] hover:shadow-[0_20px_50px_rgba(77,163,255,0.35)]"
-          >
-            <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-            Free Consultation
-          </Link>
-
-          {/* WhatsApp Direct & Group Action Stack */}
-          <div className="flex items-center gap-2">
-            <a
-              href={siteConfig.whatsappGroupUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Join WhatsApp Group"
-              aria-label="Join WhatsApp Group"
-              className="group flex items-center gap-2 rounded-full border border-[#25D366]/40 bg-[#0d2338]/90 px-3.5 py-2.5 text-xs font-semibold text-[#25D366] shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-[#25D366] hover:text-white"
-            >
-              <Users className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden sm:inline">WhatsApp Group</span>
-            </a>
-
-            <a
-              href={siteConfig.whatsappContactUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Chat on WhatsApp (+91 9555179269)"
-              aria-label="Chat on WhatsApp (+91 9555179269)"
-              className="group grid h-14 w-14 place-items-center rounded-full bg-[#25D366] shadow-[0_8px_32px_rgba(37,211,102,0.4)] transition hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(37,211,102,0.5)]"
-            >
-              <MessageCircle className="h-6 w-6 text-white transition-transform group-hover:scale-110" aria-hidden="true" />
-            </a>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      {/* Larger screens: compact pill set in the corner */}
+      <div
+        className={cn(
+          "fixed bottom-6 right-6 z-[60] hidden items-center gap-2 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.2,0,0,1)] sm:flex",
+          state,
+        )}
+        aria-hidden={!shown}
+      >
+        <a
+          href={siteConfig.whatsappGroupUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={shown ? 0 : -1}
+          title="Join WhatsApp Group"
+          aria-label="Join WhatsApp Group"
+          className="glass-dark grid size-12 place-items-center rounded-full text-[#25D366] transition hover:bg-night-2"
+        >
+          <Users className="size-5" aria-hidden="true" />
+        </a>
+        <Link
+          href={consultationHref}
+          tabIndex={shown ? 0 : -1}
+          className="btn-sheen inline-flex h-12 items-center gap-2 rounded-full bg-brand px-5 text-sm font-medium text-white shadow-[0_8px_24px_rgb(99_91_255/0.5)] transition-colors hover:bg-brand-hover"
+        >
+          <CalendarCheck className="size-4" aria-hidden="true" />
+          Free consultation
+        </Link>
+        <a
+          href={siteConfig.whatsappContactUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={shown ? 0 : -1}
+          title={`Chat on WhatsApp (${siteConfig.phone})`}
+          aria-label={`Chat on WhatsApp (${siteConfig.phone})`}
+          className="grid size-12 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.4)] transition hover:-translate-y-0.5"
+        >
+          <MessageCircle className="size-5" aria-hidden="true" />
+        </a>
+      </div>
+    </>
   );
 }

@@ -22,7 +22,7 @@ export const cloudPages: CloudPage[] = [
     name: "AWS",
     title: "AWS Consulting and Infrastructure Services",
     metaDescription:
-      "Expert AWS consulting for EC2, VPC, RDS, ECS, and cost optimization. Practical infrastructure guidance for startups and SaaS teams.",
+      "Practical AWS consulting for EC2, VPC, RDS, ECS, and cost optimization. Practical infrastructure guidance for startups and SaaS teams.",
     intro:
       "CloudOpsync provides hands-on AWS consulting for teams that need reliable infrastructure without the overhead of a dedicated platform team. We design, build, and optimize AWS environments aligned with real workload demands.",
     eyebrow: "AWS",
@@ -369,7 +369,7 @@ export const cloudPages: CloudPage[] = [
     name: "Google Cloud",
     title: "Google Cloud Consulting and Infrastructure Services",
     metaDescription:
-      "Expert Google Cloud consulting for GKE, Compute Engine, Cloud Run, and VPC design. Practical infrastructure for startup and SaaS teams.",
+      "Practical Google Cloud consulting for GKE, Compute Engine, Cloud Run, and VPC design. Practical infrastructure for startup and SaaS teams.",
     intro:
       "CloudOpsync provides hands-on Google Cloud consulting for teams that need production-grade infrastructure without excessive platform complexity. We design, implement, and optimize GCP environments tailored to your workload requirements and operational capacity.",
     eyebrow: "Google Cloud",

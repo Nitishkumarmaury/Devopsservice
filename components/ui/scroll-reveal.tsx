@@ -1,7 +1,4 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 type ScrollRevealProps = {
@@ -11,20 +8,14 @@ type ScrollRevealProps = {
   as?: "div" | "section" | "article" | "aside" | "li";
 };
 
-export function ScrollReveal({ children, className, delay = 0, as = "div" }: Readonly<ScrollRevealProps>) {
-  const Component = motion[as];
-  const reduceMotion = useReducedMotion();
-
+/**
+ * Rises into view with a CSS scroll-driven animation (`.reveal` in globals.css): no JavaScript, and the content is
+ * visible from the first paint, so nothing waits for hydration. Browsers without scroll timelines just show it.
+ */
+export function ScrollReveal({ children, className, as: Tag = "div" }: Readonly<ScrollRevealProps>) {
   return (
-    <Component
-      initial={reduceMotion ? false : { opacity: 0, y: 28, scale: 0.96 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.16, margin: "0px 0px -88px 0px" }}
-      transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1], delay }}
-      style={reduceMotion ? undefined : { transformOrigin: "center bottom" }}
-      className={cn(className)}
-    >
+    <Tag className={cn("reveal", className)}>
       {children}
-    </Component>
+    </Tag>
   );
 }

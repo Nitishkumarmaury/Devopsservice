@@ -13,7 +13,7 @@ export function AboutSection() {
         <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
           <FadeIn>
             <div className="relative mx-auto flex aspect-[4/5] w-full max-w-sm items-center justify-center rounded-lg border border-white/10 bg-white/[0.035] shadow-glow">
-              <div className="absolute inset-4 rounded-lg border border-dashed border-white/12" />
+              <div className="absolute inset-4 rounded-lg border border-dashed border-white/[0.12]" />
               <div className="text-center">
                 <div className="mx-auto grid place-items-center">
                   <Image

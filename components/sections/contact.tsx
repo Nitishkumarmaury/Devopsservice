@@ -209,8 +209,8 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="aurora-section border-t border-[#d6ebff]/10 bg-[linear-gradient(180deg,#06111f_0%,#081a2e_100%)] section-rhythm">
-      <SectionGlow className="h-[560px] bg-[radial-gradient(ellipse_at_45%_0%,rgba(77,163,255,0.12),transparent_60%)]" />
+    <section id="contact" className="aurora-section border-t border-[#ffffff]/10 bg-[linear-gradient(180deg,#0b0d12_0%,#0f1219_100%)] section-rhythm">
+      <SectionGlow className="h-[560px] bg-[radial-gradient(ellipse_at_45%_0%,rgba(99,91,255,0.12),transparent_60%)]" />
       <Container className="relative z-10">
         <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
           <FadeIn className="min-w-0">
@@ -239,7 +239,7 @@ export function ContactSection() {
                   <a
                     key={email}
                     href={`mailto:${email}`}
-                    className="inline-flex items-center gap-3 rounded-lg border border-rose-200 bg-white/72 px-4 py-3 text-sm font-semibold text-rose-700 transition hover:border-rose-300 hover:bg-rose-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-400"
+                    className="inline-flex items-center gap-3 rounded-lg border border-rose-200 bg-white/[0.72] px-4 py-3 text-sm font-semibold text-rose-700 transition hover:border-rose-300 hover:bg-rose-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-400"
                   >
                     <Mail className="h-4 w-4" aria-hidden="true" />
                     {email}

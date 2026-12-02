@@ -4,6 +4,7 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { StaggerReveal } from "@/components/ui/stagger-reveal";
 import { TechnologyTag } from "@/components/ui/technology-tag";
+import { SwipeHint } from "@/components/cos/bits";
 import type { caseStudies, caseStudyCategories } from "@/data/case-studies";
 
 type CaseStudyShowcaseProps = {
@@ -22,8 +23,8 @@ export function CaseStudyShowcase({
   const [featured, ...supporting] = studies;
 
   return (
-    <section className="relative overflow-hidden border-y border-[#d6ebff]/10 bg-[linear-gradient(180deg,#06111f_0%,#081a2e_100%)] py-16 sm:py-24 lg:py-32">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_16%_12%,rgba(77,163,255,0.08),transparent_30%),radial-gradient(circle_at_84%_18%,rgba(125,211,252,0.06),transparent_28%)]" />
+    <section data-surface="night" className="relative overflow-hidden bg-night py-20 text-white md:py-32">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_16%_12%,rgba(99,91,255,0.08),transparent_30%),radial-gradient(circle_at_84%_18%,rgba(143,136,255,0.06),transparent_28%)]" />
       <Container className="relative">
         <div className="flex min-w-0 flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeader eyebrow="Featured case studies" title={title}>
@@ -44,11 +45,12 @@ export function CaseStudyShowcase({
               <CaseStudyCard study={featured} featured />
             </ScrollReveal>
           ) : null}
-          <StaggerReveal className="grid gap-5 lg:grid-cols-3">
+          <StaggerReveal className="snap-row grid gap-5 lg:grid-cols-3">
             {supporting.map((study) => (
               <CaseStudyCard key={study.slug} study={study} />
             ))}
           </StaggerReveal>
+          <SwipeHint />
         </div>
       </Container>
     </section>

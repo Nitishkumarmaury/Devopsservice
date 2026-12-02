@@ -9,12 +9,12 @@ export function FaqSection({ title, items }: Readonly<{ title: string; items: re
     <section className="bg-[var(--background-soft)] py-16 sm:py-24">
       <Container>
         <div className="max-w-3xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[var(--rose-dark)]">FAQ</p>
+          <p className="cos-eyebrow">FAQ</p>
           <h2 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[var(--text-primary)]">{title}</h2>
         </div>
         <StaggerReveal className="mt-8 grid gap-4 lg:grid-cols-2">
           {items.map((item) => (
-            <article key={item.question} className="flex h-full flex-col rounded-[22px] border border-[var(--border)] bg-white p-6">
+            <article key={item.question} className="flex h-full flex-col rounded-card border border-[var(--border)] bg-white p-6">
               <HelpCircle className="h-5 w-5 text-[var(--rose-dark)]" aria-hidden="true" />
               <h3 className="mt-4 font-semibold text-[var(--text-primary)]">{item.question}</h3>
               <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">{item.answer}</p>
@@ -37,7 +37,7 @@ export function BulletCardGrid({ title, eyebrow, items }: Readonly<{ title: stri
     <section className="bg-white py-16 sm:py-24">
       <Container>
         <div className="max-w-3xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[var(--rose-dark)]">{eyebrow}</p>
+          <p className="cos-eyebrow">{eyebrow}</p>
           <h2 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-[var(--text-primary)]">{title}</h2>
         </div>
         <StaggerReveal className="mt-10 grid items-stretch gap-6 lg:grid-cols-2">

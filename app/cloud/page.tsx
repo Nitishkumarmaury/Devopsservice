@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowRight, Cloud } from "lucide-react";
+import { ArrowRight, Cloud, CloudCog, CloudUpload, Server } from "lucide-react";
+import { InfraModel3D } from "@/components/cos/infra-model-3d";
 import { SiteFrame } from "@/components/layout/site-frame";
 import { BreadcrumbJsonLd } from "@/components/ui/breadcrumb-json-ld";
 import { ButtonLink } from "@/components/ui/button";
@@ -11,9 +12,9 @@ import { cloudPages } from "@/data/cloud-pages";
 import { createPageMetadata } from "@/lib/route-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Cloud Infrastructure Consulting | AWS, Azure, Google Cloud",
+  title: "AWS, Azure & Google Cloud Infrastructure Consulting",
   description:
-    "Cloud engineering consulting for AWS, Azure, and Google Cloud. Practical infrastructure, migration, cost optimization, and production reliability for startups and SaaS teams.",
+    "AWS, Azure and Google Cloud consulting: practical infrastructure, migration, cost optimization and production reliability for startups and SaaS teams.",
   path: "/cloud",
 });
 
@@ -24,6 +25,7 @@ export default function CloudIndexPage() {
       <PageHero
         eyebrow="Cloud"
         title="Cloud infrastructure you can actually operate."
+        visual={<InfraModel3D compact layers={[{ label: "DigitalOcean", detail: "Droplets · Spaces", Icon: Server }, { label: "Google Cloud", detail: "GKE · Cloud Run", Icon: Cloud }, { label: "Azure", detail: "AKS · App Service", Icon: CloudUpload }, { label: "AWS", detail: "EC2 · ECS · RDS", Icon: CloudCog }]} />}
         actions={
           <ButtonLink href="/services">
             Explore Cloud Services

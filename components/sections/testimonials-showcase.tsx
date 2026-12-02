@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/container";
 import { WriteReviewModal } from "@/components/sections/write-review-modal";
 import { ViewReviewModal } from "@/components/sections/view-review-modal";
 import type { Testimonial } from "@/data/testimonials";
+import { Eyebrow, Headline } from "@/components/cos/bits";
 
 type TestimonialsShowcaseProps = {
   testimonials: Testimonial[];
@@ -14,13 +15,13 @@ type TestimonialsShowcaseProps = {
 
 function StarRating({ rating }: { rating: number }) {
   return (
-    <div className="flex gap-0.5" aria-label={`${rating} out of 5 stars`}>
+    <div className="flex gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, i) => (
         <Star
           key={i}
           className={[
             "h-4 w-4",
-            i < rating ? "fill-[#ffcf72] text-[#ffcf72]" : "fill-[#0d2338] text-[#8294aa]/40",
+            i < rating ? "fill-[#ffcf72] text-[#ffcf72]" : "fill-[#13161f] text-[#94a3b8]/40",
           ].join(" ")}
           aria-hidden="true"
         />
@@ -35,9 +36,9 @@ function CategoryBadge({ category }: { category?: string }) {
   const isDeployment = category === "Deployment Services";
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#4da3ff]/20 bg-[#4da3ff]/10 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#b9ddff]">
-      {isCloud && <Cloud className="h-3 w-3 text-[#4da3ff]" />}
-      {isDeployment && <Cpu className="h-3 w-3 text-[#7dd3fc]" />}
+    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#635bff]/20 bg-[#635bff]/10 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#c9c5ff]">
+      {isCloud && <Cloud className="h-3 w-3 text-[#a5a0ff]" />}
+      {isDeployment && <Cpu className="h-3 w-3 text-[#8f88ff]" />}
       {!isCloud && !isDeployment && <Layers className="h-3 w-3 text-[#ffcf72]" />}
       {category}
     </span>
@@ -46,10 +47,10 @@ function CategoryBadge({ category }: { category?: string }) {
 
 function AvatarCircle({ initials, index }: { initials: string; index: number }) {
   const colors = [
-    "from-[#4da3ff] to-[#7dd3fc]",
+    "from-[#635bff] to-[#8f88ff]",
     "from-[#ff8a7a] to-[#ffcf72]",
-    "from-[#b8a5ff] to-[#7dd3fc]",
-    "from-[#10b981] to-[#4da3ff]",
+    "from-[#b8a5ff] to-[#8f88ff]",
+    "from-[#10b981] to-[#635bff]",
     "from-[#f59e0b] to-[#ff8a7a]",
     "from-[#3b82f6] to-[#b8a5ff]",
   ];
@@ -135,25 +136,25 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden border-y border-[#d6ebff]/10 bg-[linear-gradient(135deg,#06111f_0%,#0d2338_100%)] py-16 sm:py-24 lg:py-32"
+      aria-labelledby="testimonials-title"
+      data-surface="night"
+      className="relative overflow-hidden bg-night py-20 text-white md:py-32"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,207,114,0.06),transparent_30%),radial-gradient(circle_at_80%_80%,rgba(77,163,255,0.08),transparent_34%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(99,91,255,0.10),transparent_30%),radial-gradient(circle_at_80%_80%,rgba(99,91,255,0.08),transparent_34%)]" />
       <div className="pointer-events-none absolute inset-0 soft-grid opacity-20" />
 
       <Container className="relative">
         <div className="flex flex-col items-center text-center">
-          <p className="inline-flex rounded-lg border border-[#ffcf72]/18 bg-[#ffcf72]/8 px-3 py-1.5 font-mono text-xs font-semibold uppercase leading-5 tracking-normal text-[#ffcf72]">
-            Client Testimonials & Case Reviews
-          </p>
-          <h2 className="mt-5 text-3xl font-semibold tracking-normal text-[var(--text-primary)] sm:text-5xl">
-            Cloud Infrastructure & Deployment Reviews.
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-[var(--text-secondary)]">
+          <Eyebrow n="07">Client reviews</Eyebrow>
+          <Headline id="testimonials-title" className="mb-4">
+            Cloud infrastructure &amp; deployment reviews
+          </Headline>
+          <p className="mx-auto max-w-2xl text-pretty text-night-muted md:text-lg md:leading-7">
             Verified feedback from engineering leaders and founders who entrusted CloudOpsync with AWS cloud setup, CI/CD pipeline automation, Docker & Kubernetes deployment, and production support.
           </p>
 
           {/* Filter Pills & Write Review CTA */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+          <div className="mt-8 -mx-6 flex max-w-[calc(100%+3rem)] items-center gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] sm:mx-0 sm:max-w-none sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
             {[
               { id: "All", label: "All Reviews" },
               { id: "Cloud Infrastructure", label: "Cloud Services" },
@@ -169,10 +170,10 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
                   resetInterval();
                 }}
                 className={[
-                  "rounded-xl px-3.5 py-2 text-xs font-semibold transition-all",
+                  "shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-all",
                   filterCategory === cat.id
-                    ? "border border-[#4da3ff]/40 bg-[#4da3ff]/15 text-[#e5f2ff] shadow-[0_0_20px_rgba(77,163,255,0.2)]"
-                    : "border border-[#d6ebff]/10 bg-[#0d2338]/60 text-[var(--text-secondary)] hover:border-[#4da3ff]/20 hover:text-white",
+                    ? "border border-[#635bff]/40 bg-[#635bff]/15 text-[#efeeff] shadow-[0_0_20px_rgba(99,91,255,0.2)]"
+                    : "border border-[#ffffff]/10 bg-[#13161f]/60 text-[var(--text-secondary)] hover:border-[#635bff]/20 hover:text-white",
                 ].join(" ")}
               >
                 {cat.label}
@@ -182,7 +183,7 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
             <button
               type="button"
               onClick={() => setIsWriteModalOpen(true)}
-              className="ml-0 sm:ml-2 inline-flex items-center gap-2 rounded-xl border border-[#ffcf72]/40 bg-[#ffcf72]/12 px-4 py-2 text-xs font-semibold text-[#ffcf72] shadow-[0_0_20px_rgba(255,207,114,0.15)] transition hover:bg-[#ffcf72] hover:text-[#06111f]"
+              className="btn-sheen ml-2 hidden shrink-0 items-center gap-2 rounded-full bg-brand px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-hover sm:inline-flex"
             >
               <MessageSquarePlus className="h-3.5 w-3.5" aria-hidden="true" />
               Write a Review
@@ -195,31 +196,37 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
           <AnimatePresence mode="wait">
             <motion.div
               key={`${current.name}-${activeIndex}`}
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ x: 40 }}
+              animate={{ x: 0 }}
               exit={{ opacity: 0, x: -40 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-[24px] border border-[#d6ebff]/12 bg-[#0d2338]/88 p-6 shadow-[0_34px_80px_rgba(0,0,0,0.32)] sm:p-8"
+              className="hairline-card rounded-card p-5 sm:p-8"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d6ebff]/10 pb-4 mb-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ffffff]/10 pb-4 mb-5">
                 <div className="flex items-center gap-3">
                   <StarRating rating={current.rating} />
                   <CategoryBadge category={current.serviceCategory} />
                 </div>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  Verified Review
-                </span>
+                {current.verified ? (
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    Verified client
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-semibold text-night-muted">
+                    Client-submitted
+                  </span>
+                )}
               </div>
 
               <div className="flex items-start gap-4">
-                <Quote className="mt-1 h-8 w-8 shrink-0 text-[#4da3ff]/40" aria-hidden="true" />
+                <Quote className="mt-1 hidden h-8 w-8 shrink-0 sm:block text-[#a5a0ff]/40" aria-hidden="true" />
                 <div className="min-w-0 flex-1">
-                  <blockquote className="line-clamp-4 text-base leading-8 text-[var(--text-primary)] sm:text-lg sm:leading-8">
+                  <blockquote className="line-clamp-5 text-base leading-7 text-[var(--text-primary)] sm:text-lg sm:leading-8">
                     &ldquo;{current.quote}&rdquo;
                   </blockquote>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#d6ebff]/10 pt-5">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#ffffff]/10 pt-5">
                     <div className="flex items-center gap-4">
                       <AvatarCircle initials={current.avatar} index={activeIndex} />
                       <div className="min-w-0">
@@ -227,14 +234,14 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
                         <p className="mt-0.5 text-sm text-[var(--text-muted)]">
                           {current.position}, <span className="text-white font-medium">{current.company}</span>
                         </p>
-                        <p className="mt-0.5 text-xs text-[#4da3ff] font-mono">{current.project}</p>
+                        <p className="mt-0.5 text-xs text-[#a5a0ff] font-mono">{current.project}</p>
                       </div>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => setViewingReviewIndex(activeIndex)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#4da3ff]/30 bg-[#4da3ff]/10 px-3.5 py-2 text-xs font-semibold text-[#b9ddff] hover:bg-[#4da3ff]/20 transition"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#635bff]/30 bg-[#635bff]/10 px-3.5 py-2 text-xs font-semibold text-[#c9c5ff] hover:bg-[#635bff]/20 transition"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       Read Full Review
@@ -260,8 +267,8 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
                   className={[
                     "h-2 rounded-full transition-all duration-300",
                     activeIndex === index
-                      ? "w-8 bg-[#4da3ff] shadow-[0_0_12px_rgba(77,163,255,0.4)]"
-                      : "w-2 bg-[#d6ebff]/20 hover:bg-[#d6ebff]/40",
+                      ? "w-8 bg-[#635bff] shadow-[0_0_12px_rgba(99,91,255,0.4)]"
+                      : "w-2 bg-[#ffffff]/20 hover:bg-[#ffffff]/40",
                   ].join(" ")}
                 />
               ))}
@@ -274,7 +281,7 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
                   resetInterval();
                 }}
                 aria-label="Previous testimonial"
-                className="grid h-10 w-10 place-items-center rounded-lg border border-[#d6ebff]/14 bg-[#0d2338]/82 text-[var(--text-secondary)] transition hover:border-[#4da3ff]/36 hover:text-[var(--text-primary)]"
+                className="grid h-10 w-10 place-items-center rounded-full border border-[#ffffff]/[0.14] bg-[#13161f]/[0.82] text-[var(--text-secondary)] transition hover:border-[#635bff]/[0.36] hover:text-[var(--text-primary)]"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -285,7 +292,7 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
                   resetInterval();
                 }}
                 aria-label="Next testimonial"
-                className="grid h-10 w-10 place-items-center rounded-lg border border-[#d6ebff]/14 bg-[#0d2338]/82 text-[var(--text-secondary)] transition hover:border-[#4da3ff]/36 hover:text-[var(--text-primary)]"
+                className="grid h-10 w-10 place-items-center rounded-full border border-[#ffffff]/[0.14] bg-[#13161f]/[0.82] text-[var(--text-secondary)] transition hover:border-[#635bff]/[0.36] hover:text-[var(--text-primary)]"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -293,17 +300,29 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
           </div>
         </div>
 
-        {/* All Testimonials Grid */}
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Phones: a full-width write-a-review button under the carousel */}
+        <div className="mx-auto mt-8 max-w-4xl sm:hidden">
+          <button
+            type="button"
+            onClick={() => setIsWriteModalOpen(true)}
+            className="glass-dark inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15px] font-medium text-white transition-colors hover:bg-night-2"
+          >
+            <MessageSquarePlus className="size-4 text-brand-glow" aria-hidden="true" />
+            Write a review
+          </button>
+        </div>
+
+        {/* All Testimonials Grid (larger screens; phones use the carousel above) */}
+        <div className="mt-12 hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3">
           {activeList.map((testimonial, index) => (
             <button
               key={`${testimonial.name}-${testimonial.company}-${index}`}
               type="button"
               className={[
-                "group flex cursor-pointer flex-col justify-between rounded-[20px] border p-5 text-left transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#4da3ff]/70 focus:ring-offset-2 focus:ring-offset-[#0d2338]",
+                "group flex cursor-pointer flex-col justify-between rounded-card border p-5 text-left transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#635bff]/70 focus:ring-offset-2 focus:ring-offset-[#13161f]",
                 activeIndex === index
-                  ? "border-[#4da3ff]/40 bg-[#0d2338] shadow-[0_0_32px_rgba(77,163,255,0.12)]"
-                  : "border-[#d6ebff]/10 bg-[#0d2338]/60 hover:border-[#4da3ff]/30 hover:bg-[#12304b]",
+                  ? "border-[#635bff]/40 bg-[#13161f] shadow-[0_0_32px_rgba(99,91,255,0.12)]"
+                  : "border-[#ffffff]/10 bg-[#13161f]/60 hover:border-[#635bff]/30 hover:bg-[#1b1f2b]",
               ].join(" ")}
               onClick={() => {
                 setActiveIndex(index);
@@ -319,13 +338,13 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
                 <p className="line-clamp-3 text-sm leading-6 text-[var(--text-secondary)]">
                   &ldquo;{testimonial.quote}&rdquo;
                 </p>
-                <span className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-[#4da3ff] opacity-80 group-hover:opacity-100 group-hover:underline">
+                <span className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-[#a5a0ff] opacity-80 group-hover:opacity-100 group-hover:underline">
                   <Eye className="h-3 w-3" />
                   Click to read full comment
                 </span>
               </div>
 
-              <div className="mt-4 flex items-center gap-3 border-t border-[#d6ebff]/8 pt-3">
+              <div className="mt-4 flex items-center gap-3 border-t border-[#ffffff]/[0.08] pt-3">
                 <AvatarCircle initials={testimonial.avatar} index={index} />
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-[var(--text-primary)]">{testimonial.name}</p>

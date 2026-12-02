@@ -1,16 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CalendarCheck, ChevronDown, Menu, X } from "lucide-react";
 import { LogoutButton } from "@/components/auth/logout-button";
-import { AnimatedShinyButton } from "@/components/eldoraui/animated-shiny-button";
+import { Logo } from "@/components/cos/bits";
 import { ServiceIcon } from "@/components/services/service-icon";
 import { services } from "@/data/services";
-import { consultationHref, navItems, siteConfig } from "@/lib/constants";
+import { consultationHref, navItems } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { useIsTouchDevice, usePrefersReducedMotion } from "@/lib/hooks/use-interaction-capabilities";
 
@@ -136,45 +135,31 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        scrolled
-          ? "border-[#d6ebff]/14 bg-[#06111f]/88 shadow-[0_18px_50px_rgba(0,0,0,0.34)] backdrop-blur-xl"
-          : "border-[#d6ebff]/8 bg-[#06111f]/58 backdrop-blur-md",
-      )}
-    >
-      <div className="absolute inset-x-0 bottom-0 h-px bg-[#d6ebff]/8">
-        <div ref={progressRef} className="h-px origin-left scale-x-0 bg-gradient-to-r from-[#4da3ff] via-[#7dd3fc] to-[#ff8a7a] will-change-transform" />
-      </div>
-      <div className="mx-auto flex min-h-[5.25rem] max-w-7xl items-center justify-between gap-5 px-5 py-3 sm:min-h-[6rem] sm:px-6 sm:py-4 lg:px-8">
+    <header className="fixed inset-x-0 top-3 z-50 px-4 sm:top-4">
+      <div
+        className={cn(
+          "glass-dark relative mx-auto flex w-full max-w-[1120px] items-center justify-between gap-3 rounded-full py-2 pl-3 pr-2 transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.2,0,0,1)]",
+          scrolled ? "scale-[0.97] shadow-[0_12px_32px_-16px_rgb(0_0_0/0.55)]" : "",
+        )}
+      >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-6 bottom-0 h-px overflow-hidden rounded-full">
+          <div ref={progressRef} className="h-px origin-left scale-x-0 bg-gradient-to-r from-transparent via-[#a5a0ff] to-transparent will-change-transform" />
+        </div>
         <Link
           href="/"
-          aria-label="CloudOpsync"
+          aria-label="CloudOpsync home"
           onClick={() => {
             closeMobileMenu();
             if (pathname === "/") {
               window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
             }
           }}
-          className="inline-flex min-h-[4.75rem] min-w-[7.25rem] shrink-0 flex-col items-start justify-center rounded-lg border border-transparent bg-transparent px-0 py-1 transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4da3ff] sm:min-h-[5rem] sm:min-w-[7.7rem] xl:mr-4"
+          className="flex shrink-0 items-center rounded-full px-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a5a0ff]"
         >
-          <Image
-            src={siteConfig.logoFull}
-            alt="CloudOpsync"
-            width={siteConfig.logoWidth}
-            height={siteConfig.logoHeight}
-            className="h-12 w-auto object-contain sm:h-14"
-            style={{ filter: "brightness(0) invert(1)" }}
-            priority
-            
-          />
-          <span className="sr-only">
-            {siteConfig.name}
-          </span>
+          <Logo className="max-sm:gap-2 max-sm:[&>span:last-child]:text-[17px]" />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 rounded-xl border border-[#d6ebff]/12 bg-[#0d2338]/72 p-1 text-sm text-[var(--text-secondary)] shadow-[0_16px_44px_rgba(0,0,0,0.22)] xl:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-0.5 xl:flex">
           {navItems.map((item) =>
             item.label === "Services" ? (
               <div
@@ -194,14 +179,12 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
                   onFocus={() => setServicesOpen(true)}
                   onClick={() => setServicesOpen((value) => !value)}
                   className={cn(
-                    "relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 transition hover:text-[var(--text-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4da3ff]",
-                    servicesActive
-                      ? "bg-[#4da3ff]/12 text-[#e5f2ff] shadow-[0_0_26px_rgba(77,163,255,0.12)]"
-                      : "text-[var(--text-secondary)]",
+                    "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a5a0ff]",
+                    servicesActive ? "bg-white/[0.08] text-white" : "text-night-muted",
                   )}
                 >
                   Services
-                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", servicesOpen ? "rotate-180" : "")} aria-hidden="true" />
                 </button>
                 <AnimatePresence>
                   {servicesOpen ? (
@@ -216,9 +199,13 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
                       initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                       animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                       exit={reduceMotion ? undefined : { opacity: 0, y: 8 }}
-                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute left-0 top-[calc(100%+0.75rem)] z-[80] flex h-[calc(100dvh-7.5rem)] max-h-[44rem] w-[620px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[18px] border border-[#d6ebff]/14 bg-[#0d2338] p-3 shadow-[0_34px_90px_rgba(0,0,0,0.42)] ring-1 ring-white/5"
+                      transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
+                      className="absolute left-1/2 top-[calc(100%+0.9rem)] z-[80] flex h-[calc(100dvh-7.5rem)] max-h-[44rem] w-[640px] max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col overflow-hidden rounded-card border border-white/[0.14] bg-night-1 p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.1),0_34px_90px_-20px_rgb(0_0_0/0.7)]"
                     >
+                      <p className="flex items-center gap-2 px-2 pb-2 pt-1 font-mono text-xs uppercase tracking-[0.04em] text-night-muted">
+                        <span aria-hidden="true" className="anim-breathe inline-block size-2 rounded-full bg-ok" />
+                        Services
+                      </p>
                       <div className="min-h-0 flex-1 overflow-y-scroll overscroll-contain pr-1 [scrollbar-gutter:stable]">
                         <div className="grid gap-2 sm:grid-cols-2">
                           {serviceLinks.map((service) => (
@@ -227,14 +214,14 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
                               role="menuitem"
                               href={service.href}
                               onClick={() => setServicesOpen(false)}
-                              className="group grid min-w-0 grid-cols-[2.25rem_1fr] gap-3 rounded-xl border border-transparent bg-[#081a2e]/70 px-3 py-2.5 transition hover:border-[#4da3ff]/20 hover:bg-[#12304b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4da3ff]"
+                              className="spotlight group grid min-w-0 grid-cols-[2.25rem_1fr] gap-3 rounded-chip border border-night-line bg-night-2/60 px-3 py-2.5 transition hover:border-[#635bff]/40 hover:bg-night-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a5a0ff]"
                             >
-                              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#4da3ff]/16 bg-[#4da3ff]/10 text-[#4da3ff]">
+                              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-chip bg-gradient-to-br from-[#b9b4ff] via-[#8f88ff] to-[#6c63ff] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.5)]">
                                 <ServiceIcon icon={service.icon} />
                               </span>
                               <span className="min-w-0">
-                                <span className="block truncate text-sm font-semibold text-[var(--text-primary)]">{service.title}</span>
-                                <span className="mt-0.5 block truncate text-xs leading-5 text-[var(--text-muted)]">{service.description}</span>
+                                <span className="block truncate text-sm font-semibold text-white">{service.title}</span>
+                                <span className="mt-0.5 block truncate text-xs leading-5 text-night-muted">{service.description}</span>
                               </span>
                             </Link>
                           ))}
@@ -244,7 +231,7 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
                         href="/services"
                         role="menuitem"
                         onClick={() => setServicesOpen(false)}
-                        className="mt-2 flex shrink-0 items-center justify-center rounded-xl border border-[#4da3ff]/14 bg-[#4da3ff]/10 px-4 py-3 text-sm font-semibold text-[#e5f2ff] transition hover:bg-[#4da3ff]/14 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4da3ff]"
+                        className="btn-sheen mt-2 flex shrink-0 items-center justify-center rounded-full bg-brand px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a5a0ff]"
                       >
                         View all services
                       </Link>
@@ -258,10 +245,8 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
                 href={item.href}
                 onClick={() => setServicesOpen(false)}
                 className={cn(
-                  "relative whitespace-nowrap rounded-lg px-3 py-2 transition hover:text-[var(--text-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4da3ff]",
-                  isActivePath(pathname, item.href)
-                    ? "bg-[#4da3ff]/12 text-[#e5f2ff] shadow-[0_0_26px_rgba(77,163,255,0.12)]"
-                    : "text-[var(--text-secondary)]",
+                  "whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a5a0ff]",
+                  isActivePath(pathname, item.href) ? "bg-white/[0.08] text-white" : "text-night-muted",
                 )}
               >
                 {item.label}
@@ -270,12 +255,15 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
           )}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-1.5 xl:flex">
+        <div className="hidden shrink-0 items-center gap-1 xl:flex">
           {isAuthenticated && <LogoutButton />}
-          <AnimatedShinyButton url={consultationHref} showArrow={false} className="nav-header-button shrink-0 px-3.5">
+          <Link
+            href={consultationHref}
+            className="btn-sheen inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-4 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-brand-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a5a0ff]"
+          >
             <CalendarCheck className="h-4 w-4" aria-hidden="true" />
             Consultation
-          </AnimatedShinyButton>
+          </Link>
         </div>
 
         <button
@@ -289,7 +277,7 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
               return !value;
             })
           }
-          className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#d6ebff]/14 bg-[#0d2338]/80 text-[var(--text-primary)] transition hover:bg-[#12304b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4da3ff] xl:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.06] text-white transition hover:bg-white/[0.12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a5a0ff] xl:hidden"
         >
           {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
@@ -303,18 +291,18 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
             initial={reduceMotion ? false : { opacity: 0, y: -12 }}
             animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             exit={reduceMotion ? undefined : { opacity: 0, y: -12 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="mobile-navigation-panel overflow-y-auto overscroll-contain touch-pan-y border-t border-[#d6ebff]/14 bg-[#06111f]/96 px-5 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.34)] backdrop-blur-xl xl:hidden"
+            transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
+            className="mobile-navigation-panel glass-dark mx-auto mt-3 max-w-[1120px] overflow-y-auto overscroll-contain touch-pan-y rounded-card px-4 py-4 xl:hidden"
           >
-            <div className="mx-auto flex max-w-7xl flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               {navItems.map((item) =>
                 item.label === "Services" ? (
-                  <div key={item.href} className="rounded-xl border border-[#d6ebff]/14 bg-[#0d2338]/82">
+                  <div key={item.href} className="rounded-chip border border-night-line bg-night-2/60">
                     <button
                       type="button"
                       aria-expanded={mobileServicesOpen}
                       onClick={() => setMobileServicesOpen((value) => !value)}
-                      className="flex min-h-11 w-full items-center justify-between px-3 py-3 text-left text-base font-medium text-[var(--text-primary)]"
+                      className="flex min-h-11 w-full items-center justify-between px-3 py-3 text-left text-base font-medium text-white"
                     >
                       Services
                       <ChevronDown className={cn("h-4 w-4 transition", mobileServicesOpen ? "rotate-180" : "")} aria-hidden="true" />
@@ -325,7 +313,7 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
                           initial={reduceMotion ? false : { height: 0, opacity: 0 }}
                           animate={reduceMotion ? undefined : { height: "auto", opacity: 1 }}
                           exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
-                          transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                          transition={{ duration: 0.26, ease: [0.2, 0, 0, 1] }}
                           className="overflow-hidden"
                         >
                           <div className="max-h-[50dvh] overflow-y-auto overscroll-contain touch-pan-y px-2 pb-2">
@@ -333,7 +321,7 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
                               <Link
                                 href="/services"
                                 onClick={closeMobileMenu}
-                                className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold text-[#e5f2ff] hover:bg-[#12304b]"
+                                className="flex min-h-11 items-center rounded-chip px-3 py-2 text-sm font-semibold text-[#a5a0ff] hover:bg-white/[0.06]"
                               >
                                 View all services
                               </Link>
@@ -342,7 +330,7 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
                                   key={service.href}
                                   href={service.href}
                                   onClick={closeMobileMenu}
-                                  className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm text-[var(--text-secondary)] hover:bg-[#12304b] hover:text-[var(--text-primary)]"
+                                  className="flex min-h-11 items-center rounded-chip px-3 py-2 text-sm text-night-muted hover:bg-white/[0.06] hover:text-white"
                                 >
                                   {service.title}
                                 </Link>
@@ -359,18 +347,22 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
                     href={item.href}
                     onClick={closeMobileMenu}
                     className={cn(
-                      "flex min-h-11 items-center rounded-xl px-3 py-3 text-base font-medium transition hover:bg-[#12304b] hover:text-[var(--text-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4da3ff]",
-                      isActivePath(pathname, item.href) ? "bg-[#4da3ff]/12 text-[#e5f2ff]" : "text-[var(--text-secondary)]",
+                      "flex min-h-11 items-center rounded-chip px-3 py-3 text-base font-medium transition hover:bg-white/[0.06] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a5a0ff]",
+                      isActivePath(pathname, item.href) ? "bg-white/[0.08] text-white" : "text-night-muted",
                     )}
                   >
                     {item.label}
                   </Link>
                 ),
               )}
-              <AnimatedShinyButton url={consultationHref} onClick={closeMobileMenu} className="mt-3 w-full">
+              <Link
+                href={consultationHref}
+                onClick={closeMobileMenu}
+                className="btn-sheen mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand text-[15px] font-medium text-white shadow-[0_8px_24px_rgb(99_91_255/0.45)] hover:bg-brand-hover"
+              >
                 <CalendarCheck className="h-4 w-4" aria-hidden="true" />
                 Book a Consultation
-              </AnimatedShinyButton>
+              </Link>
               {isAuthenticated && <LogoutButton className="mt-2 w-full" />}
             </div>
           </motion.nav>

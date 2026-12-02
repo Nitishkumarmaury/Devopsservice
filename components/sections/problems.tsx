@@ -26,7 +26,7 @@ export function ProblemsSection() {
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <div className="rounded-lg border border-white/10 bg-[#05070b]/84 shadow-glow">
+            <div className="rounded-lg border border-white/10 bg-[#05070b]/[0.84] shadow-glow">
               <div className="flex items-center gap-2 border-b border-white/10 px-5 py-4">
                 <span className="h-3 w-3 rounded-full bg-[#ff7a9a]" />
                 <span className="h-3 w-3 rounded-full bg-[#ffb454]" />

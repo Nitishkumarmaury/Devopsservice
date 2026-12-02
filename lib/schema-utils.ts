@@ -21,7 +21,7 @@ export function buildServiceJsonLd(input: ServiceJsonLdInput) {
       email: siteConfig.email,
       telephone: siteConfig.phone,
     },
-    areaServed: "International" as const,
+    areaServed: { "@type": "Place" as const, name: "Worldwide" },
     serviceType: input.serviceType,
     url: input.url,
   };

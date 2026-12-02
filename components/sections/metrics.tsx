@@ -7,7 +7,7 @@ export function MetricsSection() {
   if (!showMetricsSection) return null;
 
   return (
-    <section aria-label="Editable business metrics" className="border-y border-white/10 bg-[#090d14]/62 py-12">
+    <section aria-label="Editable business metrics" className="border-y border-white/10 bg-[#090d14]/[0.62] py-12">
       <Container>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {metrics.map((metric, index) => (

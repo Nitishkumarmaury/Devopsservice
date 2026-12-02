@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowRight, CheckCircle2, CreditCard, FileCheck2, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, CreditCard, FileCheck2, GitBranch, LifeBuoy, Rocket, ShieldCheck, Wrench } from "lucide-react";
+import { InfraModel3D } from "@/components/cos/infra-model-3d";
 import { SiteFrame } from "@/components/layout/site-frame";
 import { BreadcrumbJsonLd } from "@/components/ui/breadcrumb-json-ld";
 import { ButtonLink } from "@/components/ui/button";
@@ -20,7 +21,7 @@ import { createPageMetadata } from "@/lib/route-metadata";
 export const metadata: Metadata = createPageMetadata({
   title: "DevOps Pricing and Launch Packages",
   description:
-    "Honest CloudOpsync starter pricing in USD for production fixes, reliability audits, app deployment, CI/CD, Docker, monitoring, cloud foundation, migration, and DevOps Care.",
+    "Published starter prices in USD for production fixes, audits, app deployment, CI/CD, Docker, monitoring, cloud setup, migration and ongoing support.",
   path: "/pricing",
 });
 
@@ -46,6 +47,7 @@ export default function PricingPage() {
       <PageHero
         eyebrow="Launch Pricing"
         title="Honest starter prices for focused production DevOps work."
+        visual={<InfraModel3D compact layers={[{ label: "Fix", detail: "Production issues", Icon: Wrench }, { label: "Deploy", detail: "Apps · SSL", Icon: Rocket }, { label: "Automate", detail: "CI/CD · Docker", Icon: GitBranch }, { label: "Care", detail: "Ongoing support", Icon: LifeBuoy }]} />}
         actions={
           <ButtonLink href="/contact?requestType=Pricing%20Request">
             Request Scope
@@ -59,10 +61,10 @@ export default function PricingPage() {
 
       <section className="bg-[var(--background-soft)] py-16 sm:py-24">
         <Container>
-          <ScrollReveal className="rounded-[24px] border border-[var(--border)] bg-[#0d2338]/82 p-6 shadow-[var(--shadow-soft)] lg:p-8">
+          <ScrollReveal className="rounded-[24px] border border-[var(--border)] bg-[#13161f]/[0.82] p-6 shadow-[var(--shadow-soft)] lg:p-8">
             <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
               <div>
-                <p className="font-mono text-xs font-semibold uppercase tracking-normal text-[var(--rose-dark)]">
+                <p className="cos-eyebrow">
                   Clear assumption
                 </p>
                 <h2 className="mt-3 text-3xl font-semibold leading-tight text-[var(--text-primary)]">
@@ -73,9 +75,9 @@ export default function PricingPage() {
                 {pricingAssumptionItems.map((item) => (
                   <div
                     key={item}
-                    className="rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/56 p-4 text-sm font-semibold text-[var(--text-primary)]"
+                    className="rounded-xl border border-[#ffffff]/[0.12] bg-[#0b0d12]/[0.56] p-4 text-sm font-semibold text-[var(--text-primary)]"
                   >
-                    <CheckCircle2 className="mb-3 h-4 w-4 text-[#4da3ff]" aria-hidden="true" />
+                    <CheckCircle2 className="mb-3 h-4 w-4 text-[#a5a0ff]" aria-hidden="true" />
                     {item}
                   </div>
                 ))}
@@ -88,7 +90,7 @@ export default function PricingPage() {
       <section className="bg-[var(--background)] py-16 sm:py-24">
         <Container>
           <div className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-normal text-[var(--rose-dark)]">Fixed-price work</p>
+            <p className="cos-eyebrow">Fixed-price work</p>
             <h2 className="mt-4 text-4xl font-semibold text-[var(--text-primary)]">Starter packages for practical outcomes.</h2>
             <p className="mt-4 text-base leading-8 text-[var(--text-secondary)]">
               Each package has a defined client price and a narrow operational promise. Wider scope, extra environments,
@@ -103,16 +105,16 @@ export default function PricingPage() {
                 <article
                   key={item.service}
                   className={[
-                    "relative flex min-w-0 flex-col rounded-[22px] border bg-[#0d2338]/82 p-5 shadow-[var(--shadow-soft)] [overflow-wrap:anywhere] sm:p-6",
-                    featured ? "border-[#4da3ff]/36 ring-1 ring-[#4da3ff]/16" : "border-[var(--border)]",
+                    "relative flex min-w-0 flex-col rounded-card border bg-[#13161f]/[0.82] p-5 shadow-[var(--shadow-soft)] [overflow-wrap:anywhere] sm:p-6",
+                    featured ? "border-[#635bff]/[0.36] ring-1 ring-[#635bff]/[0.16]" : "border-[var(--border)]",
                   ].join(" ")}
                 >
                   {featured ? (
-                    <span className="absolute right-4 top-4 rounded-lg border border-[#4da3ff]/24 bg-[#4da3ff]/10 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase text-[#b9ddff]">
+                    <span className="absolute right-4 top-4 rounded-lg border border-[#635bff]/[0.24] bg-[#635bff]/10 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase text-[#c9c5ff]">
                       Common
                     </span>
                   ) : null}
-                  <p className="font-mono text-xs font-semibold uppercase tracking-normal text-[var(--rose-dark)]">{item.category}</p>
+                  <p className="cos-eyebrow">{item.category}</p>
                   <h3
                     className={[
                       "mt-4 text-xl font-semibold text-[var(--text-primary)]",
@@ -136,15 +138,15 @@ export default function PricingPage() {
       <section className="bg-[var(--background-soft)] py-16 sm:py-24">
         <Container>
           <div className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-normal text-[var(--rose-dark)]">Monthly care</p>
+            <p className="cos-eyebrow">Monthly care</p>
             <h2 className="mt-4 text-4xl font-semibold text-[var(--text-primary)]">Retainers for teams that need release support.</h2>
           </div>
           <StaggerReveal className="mt-10 grid gap-5 lg:grid-cols-2">
             {monthlyPackages.map((item) => (
-              <article key={item.service} className="rounded-[24px] border border-[var(--border)] bg-[#0d2338]/82 p-6 shadow-[var(--shadow-soft)] lg:p-8">
+              <article key={item.service} className="rounded-[24px] border border-[var(--border)] bg-[#13161f]/[0.82] p-6 shadow-[var(--shadow-soft)] lg:p-8">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <p className="font-mono text-xs font-semibold uppercase tracking-normal text-[var(--rose-dark)]">{item.category}</p>
+                    <p className="cos-eyebrow">{item.category}</p>
                     <h3 className="mt-4 text-2xl font-semibold text-[var(--text-primary)]">{item.service}</h3>
                   </div>
                   <p className="text-4xl font-semibold text-[var(--text-primary)]">{item.fixedPrice}</p>
@@ -162,25 +164,25 @@ export default function PricingPage() {
       <section className="bg-[var(--background)] py-16 sm:py-24">
         <Container>
           <div className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr]">
-            <ScrollReveal className="rounded-[24px] border border-[var(--border)] bg-[#0d2338]/82 p-6 shadow-[var(--shadow-soft)] lg:p-8">
-              <CreditCard className="h-5 w-5 text-[#4da3ff]" aria-hidden="true" />
+            <ScrollReveal className="rounded-[24px] border border-[var(--border)] bg-[#13161f]/[0.82] p-6 shadow-[var(--shadow-soft)] lg:p-8">
+              <CreditCard className="h-5 w-5 text-[#a5a0ff]" aria-hidden="true" />
               <h2 className="mt-4 text-3xl font-semibold text-[var(--text-primary)]">Trust rules</h2>
               <p className="mt-4 text-sm leading-7 text-[var(--text-secondary)]">
                 These rules protect both sides: the client knows what is included, and CloudOpsync only expands scope
                 after written approval.
               </p>
-              <div className="mt-6 rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/56 p-4 text-sm leading-7 text-[var(--text-secondary)]">
+              <div className="mt-6 rounded-xl border border-[#ffffff]/[0.12] bg-[#0b0d12]/[0.56] p-4 text-sm leading-7 text-[var(--text-secondary)]">
                 Extra approved work: <strong className="text-[var(--text-primary)]">{extraWorkRate}</strong>
               </div>
             </ScrollReveal>
 
             <StaggerReveal className="grid gap-4 sm:grid-cols-2">
               {pricingRules.map((rule, index) => (
-                <article key={rule} className="rounded-[18px] border border-[var(--border)] bg-[#0d2338]/82 p-5 shadow-[var(--shadow-soft)]">
+                <article key={rule} className="rounded-card border border-[var(--border)] bg-[#13161f]/[0.82] p-5 shadow-[var(--shadow-soft)]">
                   {index < 3 ? (
-                    <ShieldCheck className="h-4 w-4 text-[#4da3ff]" aria-hidden="true" />
+                    <ShieldCheck className="h-4 w-4 text-[#a5a0ff]" aria-hidden="true" />
                   ) : (
-                    <FileCheck2 className="h-4 w-4 text-[#7dd3fc]" aria-hidden="true" />
+                    <FileCheck2 className="h-4 w-4 text-[#8f88ff]" aria-hidden="true" />
                   )}
                   <p className="mt-3 text-sm leading-7 text-[var(--text-secondary)]">{rule}</p>
                 </article>
@@ -192,13 +194,13 @@ export default function PricingPage() {
 
       <section className="bg-[var(--background-soft)] py-16 sm:py-24">
         <Container>
-          <ScrollReveal className="overflow-hidden rounded-[24px] border border-[var(--border)] bg-[#0d2338]/82 shadow-[var(--shadow-soft)]">
+          <ScrollReveal className="overflow-hidden rounded-[24px] border border-[var(--border)] bg-[#13161f]/[0.82] shadow-[var(--shadow-soft)]">
             <div className="border-b border-[var(--border)] px-5 py-4">
-              <p className="font-mono text-xs font-semibold uppercase tracking-normal text-[var(--rose-dark)]">Complete starter price list</p>
+              <p className="cos-eyebrow">Complete starter price list</p>
             </div>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Plan comparison table (scrolls sideways)">
               <table className="min-w-[900px] text-left text-sm">
-                <thead className="bg-[#06111f]/60 text-[var(--text-primary)]">
+                <thead className="bg-[#0b0d12]/60 text-[var(--text-primary)]">
                   <tr>
                     <th className="px-5 py-4 font-semibold">Service</th>
                     <th className="px-5 py-4 font-semibold">Fixed client price</th>

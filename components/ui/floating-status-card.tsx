@@ -13,7 +13,7 @@ export function FloatingStatusCard({ title, detail, Icon, className }: Readonly<
   return (
     <div
       className={cn(
-        "hero-floating-card inline-flex min-w-0 items-center gap-3 rounded-2xl border border-white/14 bg-white/[0.09] px-4 py-3 text-white shadow-[0_20px_64px_rgba(0,0,0,0.28)] backdrop-blur-xl",
+        "hero-floating-card inline-flex min-w-0 items-center gap-3 rounded-2xl border border-white/[0.14] bg-white/[0.09] px-4 py-3 text-white shadow-[0_20px_64px_rgba(0,0,0,0.28)] backdrop-blur-xl",
         className,
       )}
     >
@@ -22,7 +22,7 @@ export function FloatingStatusCard({ title, detail, Icon, className }: Readonly<
       </span>
       <span className="min-w-0">
         <span className="block text-sm font-semibold leading-5">{title}</span>
-        {detail ? <span className="mt-0.5 block text-xs leading-5 text-white/58">{detail}</span> : null}
+        {detail ? <span className="mt-0.5 block text-xs leading-5 text-white/[0.58]">{detail}</span> : null}
       </span>
     </div>
   );

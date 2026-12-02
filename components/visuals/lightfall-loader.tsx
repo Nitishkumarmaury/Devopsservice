@@ -52,7 +52,7 @@ export default function LightfallLoader(props: LightfallProps) {
   if (!show) {
     return (
       <div aria-hidden="true" className="pointer-events-none flex h-full w-full items-center justify-center opacity-50">
-        <CloudCog className="h-10 w-10 text-[#4da3ff]" aria-hidden="true" />
+        <CloudCog className="h-10 w-10 text-[#a5a0ff]" aria-hidden="true" />
       </div>
     );
   }

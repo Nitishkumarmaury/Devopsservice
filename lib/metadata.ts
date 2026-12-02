@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import { services } from "@/data/services";
-import { globalMarkets, globalSeoKeywords } from "@/data/seo-strategy";
+import { globalMarkets } from "@/data/seo-strategy";
 import { siteConfig } from "./constants";
 
 const knowsAbout = [
-  "Cloud consulting and migration",
-  "DevOps and platform engineering",
-  "Kubernetes and cloud native",
-  "Infrastructure automation",
-  "Observability and SRE",
-  "Cloud security and compliance readiness",
-  "FinOps and resilience",
-  "AI infrastructure and MLOps",
+  "DevOps consulting",
+  "Cloud infrastructure on AWS, DigitalOcean, Azure and Google Cloud",
   "CI/CD automation",
+  "Linux server hardening",
+  "Monitoring and observability",
+  "Cloud migration",
+  "Nginx",
+  "PM2",
   "Docker",
   "Kubernetes",
   "Terraform",
@@ -21,9 +20,10 @@ const knowsAbout = [
   "DevSecOps",
 ];
 const areaServed = globalMarkets.map((market) => ({
-  "@type": "Place",
+  "@type": "Country",
   name: market,
 }));
+const founder = { "@type": "Person", name: siteConfig.founder, jobTitle: "Founder and DevOps Engineer" };
 const contactPoint = [
   {
     "@type": "ContactPoint",
@@ -54,7 +54,6 @@ export const defaultMetadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: [...globalSeoKeywords],
   alternates: {
     canonical: siteConfig.url,
     languages: {
@@ -118,14 +117,16 @@ export const jsonLd = [
     logo: `${siteConfig.url}${siteConfig.logo}`,
     email: siteConfig.email,
     contactPoint,
+    founder,
     areaServed,
     knowsAbout,
-    sameAs: socialProfiles,
+    ...(socialProfiles.length ? { sameAs: socialProfiles } : {}),
   },
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: siteConfig.name,
+    founder,
     url: siteConfig.url,
     image: `${siteConfig.url}${siteConfig.logo}`,
     description: siteConfig.description,

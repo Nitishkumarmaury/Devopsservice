@@ -1,49 +1,36 @@
 import type { ReactNode } from "react";
 import { GoogleAnalytics } from "@/components/layout/google-analytics";
 import { RouteTransition } from "@/components/layout/route-transition";
-import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { StickyActions } from "@/components/ui/sticky-actions";
-import { ClickSpark } from "@/components/ui/click-spark";
-import { CursorGlow } from "@/components/ui/cursor-glow";
-import { OrbitField } from "@/components/visuals/orbit-field";
 import { defaultMetadata, jsonLd } from "@/lib/metadata";
-import "lenis/dist/lenis.css";
+import localFont from "next/font/local";
 import "./globals.css";
 
 export const metadata = defaultMetadata;
 
+// Same type system as app.cloudopsync.com, kept in the repository so builds need no network access
+// (Geist and Bricolage Grotesque: SIL OFL 1.1, see app/fonts/).
+const geistSans = localFont({ src: "./fonts/Geist-Variable.woff2", variable: "--font-geist-sans", display: "swap", weight: "100 900" });
+const geistMono = localFont({ src: "./fonts/GeistMono-Variable.woff2", variable: "--font-geist-mono", display: "swap", weight: "100 900" });
+const bricolage = localFont({ src: "./fonts/bricolage-grotesque-600-latin.woff2", variable: "--font-bricolage", display: "swap", weight: "600" });
+
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable}`}>
       <head>
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <GoogleAnalytics />
       </head>
-      <body className="command-shell min-h-screen bg-[var(--background)] font-sans text-[var(--text-primary)] antialiased">
-        <SmoothScroll />
+      <body className="command-shell min-h-screen bg-[var(--night)] font-sans text-[var(--text-primary)] antialiased">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <ClickSpark
-          sparkColor="#4da3ff"
-          sparkSize={9}
-          sparkRadius={18}
-          sparkCount={8}
-          duration={420}
-          extraScale={1.05}
-          className="min-h-screen"
-        >
-          <div className="relative isolate min-h-screen overflow-hidden">
-            <CursorGlow />
-            <OrbitField />
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(6,17,31,0.42),rgba(6,17,31,0.72)),linear-gradient(rgba(77,163,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(77,163,255,0.032)_1px,transparent_1px)] bg-[size:auto,72px_72px,72px_72px] opacity-95" />
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#4da3ff]/60 to-transparent" />
-            <RouteTransition>{children}</RouteTransition>
-            <StickyActions />
-          </div>
-        </ClickSpark>
+        <div className="relative isolate min-h-screen overflow-x-clip">
+          <RouteTransition>{children}</RouteTransition>
+          <StickyActions />
+        </div>
         <script
           type="application/ld+json"
           suppressHydrationWarning

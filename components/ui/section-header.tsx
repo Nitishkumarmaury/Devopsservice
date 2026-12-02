@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Eyebrow } from "@/components/cos/bits";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +12,7 @@ type SectionHeaderProps = {
   className?: string;
 };
 
+/** Section heading in the CloudOpsync style: hex eyebrow, display headline, muted lead. */
 export function SectionHeader({
   eyebrow,
   title,
@@ -21,28 +23,17 @@ export function SectionHeader({
 }: Readonly<SectionHeaderProps>) {
   return (
     <ScrollReveal className={cn("min-w-0 max-w-3xl [overflow-wrap:anywhere]", align === "center" && "mx-auto text-center", className)}>
-      {eyebrow ? (
-        <p
-          className={cn(
-            "inline-flex rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold uppercase leading-5 tracking-normal shadow-[0_14px_34px_rgba(77,163,255,0.08)]",
-            dark
-              ? "border-[#4da3ff]/18 bg-[#4da3ff]/8 text-[#b9ddff]"
-              : "border-[#4da3ff]/18 bg-[#4da3ff]/8 text-[var(--rose-dark)]",
-          )}
-        >
-          {eyebrow}
-        </p>
-      ) : null}
+      {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
       <h2
         className={cn(
-          "mt-5 text-4xl font-semibold leading-[1.04] tracking-normal sm:text-5xl",
+          "text-balance font-display text-[32px] font-semibold leading-9 tracking-[-0.5px] md:text-[52px] md:leading-[56px] md:tracking-[-1.2px]",
           dark ? "text-white" : "text-[var(--text-primary)]",
         )}
       >
         {title}
       </h2>
       {children ? (
-        <div className={cn("mt-5 text-base leading-8 sm:text-lg", dark ? "text-[#c7d5e6]" : "text-[var(--text-secondary)]")}>
+        <div className={cn("mt-4 text-base leading-7 md:text-lg md:leading-7", dark ? "text-night-muted" : "text-[var(--text-muted)]")}>
           {children}
         </div>
       ) : null}

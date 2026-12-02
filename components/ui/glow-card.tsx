@@ -5,7 +5,7 @@ export function GlowCard({ className, children, ...props }: Readonly<HTMLAttribu
   return (
     <article
       className={cn(
-        "aurora-panel group relative overflow-hidden rounded-[22px] p-5 transition duration-200 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-[0_26px_70px_rgba(0,0,0,0.28),0_0_34px_rgba(53,214,237,0.08)] sm:p-6",
+        "aurora-panel group relative overflow-hidden rounded-card p-5 transition duration-200 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-[0_26px_70px_rgba(0,0,0,0.28),0_0_34px_rgba(53,214,237,0.08)] sm:p-6",
         className,
       )}
       {...props}

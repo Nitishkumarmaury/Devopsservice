@@ -44,13 +44,13 @@ export function PricingSection() {
           ))}
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-[22px] border border-[var(--border)] bg-[#0d2338]/82 shadow-[var(--shadow-soft)]">
+        <div className="mt-10 overflow-hidden rounded-card border border-[var(--border)] bg-[#13161f]/[0.82] shadow-[var(--shadow-soft)]">
           <div className="border-b border-[var(--border)] px-5 py-4">
             <p className="font-mono text-xs uppercase tracking-normal text-[var(--rose-dark)]">Detailed comparison</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] border-collapse text-left text-sm">
-              <thead className="border-b border-[var(--border)] bg-[#06111f]/60 text-[var(--text-secondary)]">
+              <thead className="border-b border-[var(--border)] bg-[#0b0d12]/60 text-[var(--text-secondary)]">
                 <tr>
                   <th className="px-5 py-4 font-medium">Service</th>
                   <th className="px-5 py-4 font-medium">Typical deliverables</th>
@@ -81,10 +81,10 @@ export function PricingSection() {
 
         <div className="mt-8 grid gap-5 lg:grid-cols-[1fr_0.8fr]">
           <FadeIn as="article">
-            <div className="aurora-panel rounded-[22px] p-6">
+            <div className="aurora-panel rounded-card p-6">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-rose-700">How projects are scoped</p>
               <div className="mt-4 space-y-4 text-sm leading-7 text-slate-300">
-                <p className="rounded-2xl border border-[#4da3ff]/20 bg-[#4da3ff]/10 px-4 py-3 font-semibold text-[#b9ddff]">
+                <p className="rounded-2xl border border-[#635bff]/20 bg-[#635bff]/10 px-4 py-3 font-semibold text-[#c9c5ff]">
                   Launch pricing assumes one application, one cloud account, and one production environment.
                 </p>
                 <p>Production issue fixes start at $199 when the scope is clear and access is ready.</p>
@@ -107,11 +107,11 @@ export function PricingSection() {
           </FadeIn>
 
           <FadeIn as="article" delay={0.08}>
-            <div className="aurora-panel rounded-[22px] p-6">
+            <div className="aurora-panel rounded-card p-6">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-rose-700">Scope protections</p>
               <ul className="mt-4 space-y-3 text-sm leading-7 text-slate-300">
                 {pricingRules.map((rule) => (
-                  <li key={rule} className="rounded-xl border border-[#d6ebff]/12 bg-[#06111f]/56 px-4 py-3">
+                  <li key={rule} className="rounded-xl border border-[#ffffff]/[0.12] bg-[#0b0d12]/[0.56] px-4 py-3">
                     {rule}
                   </li>
                 ))}

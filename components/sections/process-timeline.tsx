@@ -47,7 +47,7 @@ export function ProcessTimeline({
       className={cn(
         "relative overflow-hidden py-16 sm:py-24 lg:py-32",
         dark
-          ? "bg-[linear-gradient(135deg,#06111f_0%,#0d2338_100%)] text-white"
+          ? "bg-[linear-gradient(135deg,#0b0d12_0%,#13161f_100%)] text-white"
           : "bg-[var(--background-soft)]",
       )}
     >
@@ -55,8 +55,8 @@ export function ProcessTimeline({
         className={cn(
           "pointer-events-none absolute inset-0",
           dark
-            ? "bg-[radial-gradient(circle_at_18%_10%,rgba(77,163,255,0.14),transparent_32%),radial-gradient(circle_at_84%_18%,rgba(125,211,252,0.08),transparent_30%)]"
-            : "bg-[radial-gradient(circle_at_18%_10%,rgba(77,163,255,0.08),transparent_32%),radial-gradient(circle_at_84%_22%,rgba(125,211,252,0.06),transparent_30%)]",
+            ? "bg-[radial-gradient(circle_at_18%_10%,rgba(99,91,255,0.14),transparent_32%),radial-gradient(circle_at_84%_18%,rgba(143,136,255,0.08),transparent_30%)]"
+            : "bg-[radial-gradient(circle_at_18%_10%,rgba(99,91,255,0.08),transparent_32%),radial-gradient(circle_at_84%_22%,rgba(143,136,255,0.06),transparent_30%)]",
         )}
       />
       <Container className="relative">
@@ -65,15 +65,16 @@ export function ProcessTimeline({
         </SectionHeader>
 
         <ol ref={timelineRef} className={cn("relative mt-12 grid gap-5", detailed ? "lg:gap-6" : "lg:grid-cols-6")}>
-          <div
+          <li
+            aria-hidden="true"
             className={cn(
-              "pointer-events-none hidden overflow-hidden bg-[#4da3ff]/12 lg:block",
+              "pointer-events-none hidden overflow-hidden bg-[#635bff]/[0.12] lg:block",
               detailed ? "absolute left-6 top-8 h-[calc(100%-4rem)] w-px" : "absolute left-[8.33%] right-[8.33%] top-10 h-px",
             )}
           >
             <motion.div
               className={cn(
-                "h-full w-full bg-gradient-to-r from-[#4da3ff] via-[#7dd3fc] to-[#ff8a7a]",
+                "h-full w-full bg-gradient-to-r from-[#635bff] via-[#8f88ff] to-[#ff8a7a]",
                 detailed && "bg-gradient-to-b",
               )}
               style={
@@ -82,7 +83,7 @@ export function ProcessTimeline({
                   : { scaleX: reduceMotion ? 1 : scrollYProgress, transformOrigin: "left" }
               }
             />
-          </div>
+          </li>
           {steps.map((step, index) => (
             <ScrollReveal key={step.title} as="li" delay={index * 0.07} className="relative min-w-0">
               <article
@@ -99,20 +100,20 @@ export function ProcessTimeline({
                     className={cn(
                       "grid h-12 w-12 place-items-center rounded-xl border font-mono text-sm font-semibold",
                       dark
-                        ? "border-[#4da3ff]/24 bg-[#4da3ff]/10 text-[#b9ddff]"
-                        : "border-[#4da3ff]/24 bg-[#4da3ff]/10 text-[var(--rose-dark)]",
+                        ? "border-[#635bff]/[0.24] bg-[#635bff]/10 text-[#c9c5ff]"
+                        : "border-[#635bff]/[0.24] bg-[#635bff]/10 text-[var(--rose-dark)]",
                     )}
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <FileCheck2
-                    className={cn("absolute right-5 top-5 h-5 w-5", dark ? "text-white/32" : "text-[var(--text-muted)]")}
+                    className={cn("absolute right-5 top-5 h-5 w-5", dark ? "text-white/[0.32]" : "text-[var(--text-muted)]")}
                     aria-hidden="true"
                   />
                   <h3 className={cn("mt-5 text-xl font-semibold leading-7 tracking-normal", dark ? "text-white" : "text-[var(--text-primary)]")}>
                     {step.title}
                   </h3>
-                  <p className={cn("mt-3 text-sm leading-6", dark ? "text-white/66" : "text-[var(--text-secondary)]")}>
+                  <p className={cn("mt-3 text-sm leading-6", dark ? "text-white/[0.66]" : "text-[var(--text-secondary)]")}>
                     {step.deliverable}
                   </p>
                 </div>
@@ -142,7 +143,7 @@ function TimelineDetail({ title, text, dark }: Readonly<{ title: string; text?: 
       <p className={cn("text-xs font-semibold uppercase leading-5 tracking-normal", dark ? "text-cyan-100" : "text-[var(--rose-dark)]")}>
         {title}
       </p>
-      <p className={cn("mt-2 text-sm leading-6", dark ? "text-white/64" : "text-[var(--text-secondary)]")}>{text}</p>
+      <p className={cn("mt-2 text-sm leading-6", dark ? "text-white/[0.64]" : "text-[var(--text-secondary)]")}>{text}</p>
     </ScrollReveal>
   );
 }

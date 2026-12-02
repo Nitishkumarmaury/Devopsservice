@@ -13,7 +13,7 @@ export function SolutionsSection() {
   const solution = solutions[active];
 
   return (
-    <section id="solutions" className="border-y border-white/10 bg-[#090d14]/62 py-14 sm:py-20 lg:py-24">
+    <section id="solutions" className="border-y border-white/10 bg-[#090d14]/[0.62] py-14 sm:py-20 lg:py-24">
       <Container>
         <SectionHeading title="Infrastructure support for the stage you are in." eyebrow="Solutions">
           <p>
@@ -48,8 +48,8 @@ export function SolutionsSection() {
                 key={solution.name}
                 id="solution-panel"
                 role="tabpanel"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ y: 12 }}
+                animate={{ y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.22, ease: "easeOut" }}
               >
@@ -58,7 +58,7 @@ export function SolutionsSection() {
                 <p className="mt-4 max-w-2xl text-base leading-8 text-slate-300">{solution.summary}</p>
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">
                   {solution.bullets.map((bullet) => (
-                    <div key={bullet} className="flex gap-3 rounded-lg border border-white/10 bg-[#05070b]/62 p-4 text-sm text-slate-300">
+                    <div key={bullet} className="flex gap-3 rounded-lg border border-white/10 bg-[#05070b]/[0.62] p-4 text-sm text-slate-300">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-200" aria-hidden="true" />
                       {bullet}
                     </div>

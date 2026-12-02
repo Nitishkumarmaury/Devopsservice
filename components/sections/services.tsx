@@ -30,7 +30,7 @@ const accents = ["rose", "blue", "violet", "emerald"] as const;
 
 export function ServicesSection() {
   return (
-    <section id="services" className="aurora-section border-y border-rose-100 bg-white/64 section-rhythm">
+    <section id="services" className="aurora-section border-y border-rose-100 bg-white/[0.64] section-rhythm">
       <SectionGlow />
       <Container className="relative z-10">
         <FadeIn>

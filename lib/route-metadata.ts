@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { globalSeoKeywords } from "@/data/seo-strategy";
 import { siteConfig } from "@/lib/constants";
 
 export function createPageMetadata({
@@ -26,18 +25,16 @@ export function createPageMetadata({
   tags?: string[];
 }): Metadata {
   const url = `${siteConfig.url}${path}`;
+  // Keep the visible search title within ~60 characters: add the brand only when it still fits.
+  const branded = title.includes(siteConfig.name) ? title : `${title} | ${siteConfig.name}`;
+  const fullTitle = branded.length <= 60 ? branded : title;
   const isArticle = openGraphType === "article";
 
   return {
     metadataBase: new URL(siteConfig.url),
-    title,
+    title: { absolute: fullTitle },
     description,
-    keywords: Array.from(
-      new Set([
-        ...globalSeoKeywords,
-        ...keywords,
-      ]),
-    ),
+    ...(keywords.length ? { keywords: Array.from(new Set(keywords)).slice(0, 10) } : {}),
     alternates: {
       canonical: url,
       languages: {
@@ -46,7 +43,7 @@ export function createPageMetadata({
       },
     },
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       url,
       siteName: siteConfig.name,
@@ -70,7 +67,7 @@ export function createPageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: fullTitle,
       description,
       images: ["/opengraph-image"],
     },

@@ -33,8 +33,8 @@ const proofItems = [
 
 export function ProofStrip() {
   return (
-    <section className="relative overflow-hidden border-y border-[#d6ebff]/10 bg-[linear-gradient(135deg,#06111f_0%,#0d2338_100%)] py-16 text-white sm:py-24 lg:py-32">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_14%_18%,rgba(77,163,255,0.14),transparent_32%),radial-gradient(circle_at_86%_24%,rgba(125,211,252,0.08),transparent_30%),radial-gradient(circle_at_64%_90%,rgba(255,138,122,0.08),transparent_34%)]" />
+    <section className="relative overflow-hidden border-y border-[#ffffff]/10 bg-[linear-gradient(135deg,#0b0d12_0%,#13161f_100%)] py-16 text-white sm:py-24 lg:py-32">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_14%_18%,rgba(99,91,255,0.14),transparent_32%),radial-gradient(circle_at_86%_24%,rgba(143,136,255,0.08),transparent_30%),radial-gradient(circle_at_64%_90%,rgba(255,138,122,0.08),transparent_34%)]" />
       <div className="pointer-events-none absolute inset-0 soft-grid opacity-20" />
       <Container className="relative">
         <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">

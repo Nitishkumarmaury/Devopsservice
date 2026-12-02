@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       />
       <section className="mx-auto max-w-3xl px-5 py-32 sm:px-6 lg:px-8">
         <FadeIn>
-        <Link href="/" className="text-sm font-semibold text-rose-700 transition hover:text-rose-900">Back to home</Link>
+        <Link href="/" className="text-sm font-semibold text-brand-glow transition hover:text-white">Back to home</Link>
         <h1 className="mt-8 text-4xl font-semibold tracking-tight text-[var(--text-primary)]">Privacy Policy</h1>
         <div className="mt-6 space-y-5 text-base leading-8 text-[var(--text-secondary)]">
           <p>

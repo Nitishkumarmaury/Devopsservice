@@ -135,7 +135,7 @@ export const solutionPages: SolutionPage[] = [
     slug: "for-saas",
     name: "Growing SaaS Companies",
     title: "DevOps for Growing SaaS Companies",
-    metaDescription: "DevOps for growing SaaS: staging and production parity, safer releases and rollbacks, observability, scaling prep, incident response, and cost control as usage grows.",
+    metaDescription: "DevOps for growing SaaS: staging/production parity, safer releases and rollbacks, observability, scaling, incident response and cost control.",
     eyebrow: "Solution for Growing SaaS Companies",
     intro: "As SaaS usage, features, and support demands grow, the small-team habits that got you here start to break. Success in a growing SaaS requires making releases safer, infrastructure more visible, and costs predictable, without slowing down the engineering velocity that made the product work.",
     challenges: [
@@ -224,7 +224,7 @@ export const solutionPages: SolutionPage[] = [
     slug: "for-agencies",
     name: "Software Agencies",
     title: "DevOps for Software Agencies",
-    metaDescription: "DevOps for software agencies: repeatable deployments and monitoring across many client apps, environment separation, troubleshooting, handover, and white-label support.",
+    metaDescription: "DevOps for software agencies: repeatable deployments and monitoring across client apps, environment separation, handover and white-label support.",
     eyebrow: "Solution for Software Agencies",
     intro: "Agencies run dozens of client applications, each with its own quirks, credentials, and expectations. The challenge is not deploying a single product well but making deployment, monitoring, and maintenance repeatable and reliable across many different projects, without assembling an in-house DevOps team for every client.",
     challenges: [
