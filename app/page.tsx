@@ -250,7 +250,7 @@ function AdvisorSection() {
     <section aria-labelledby="advisor-title" data-surface="night" className="relative overflow-hidden bg-night px-6 py-20 text-white md:py-36">
       <img
         aria-hidden="true"
-        src="/landing/aurora.webp"
+        src="/landing/aurora-1920.webp"
         alt=""
         width={2560}
         height={1707}
@@ -310,7 +310,7 @@ function FinalCta() {
       <div className="hairline-card relative mx-auto flex min-h-[380px] max-w-[1200px] md:min-h-[460px] items-center justify-center overflow-hidden rounded-card p-8 text-center">
         <img
           aria-hidden="true"
-          src="/landing/dawn.webp"
+          src="/landing/dawn-1920.webp"
           alt=""
           width={2880}
           height={1831}

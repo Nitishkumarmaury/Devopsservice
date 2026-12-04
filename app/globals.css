@@ -2133,25 +2133,6 @@ body::before {
    Performance pass: motion is CSS-only. Content is never hidden behind JS.
    --------------------------------------------------------------------------- */
 
-/* Scroll-driven reveal: runs on the compositor, needs no JavaScript, and content is fully visible where
-   scroll timelines are unsupported. */
-@keyframes cos-reveal {
-  from {
-    opacity: 0.001;
-    translate: 0 28px;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: cos-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-  }
-}
-
 /* Hero intro: one-shot CSS keyframes (clouds part, the cloud sea rises, the headline rises word by word). */
 @keyframes cos-sky-settle {
   from {
@@ -2499,9 +2480,6 @@ body::before {
     flex: 0 0 84%;
     min-width: 0;
     scroll-snap-align: start;
-  }
-  .snap-row > .reveal {
-    animation: none;
   }
 }
 

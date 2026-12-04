@@ -47,6 +47,7 @@ export function CaseStudyCard({ study, featured = false }: Readonly<{ study: Cas
           className="mt-auto inline-flex w-fit items-center gap-1.5 text-sm font-medium text-brand-glow transition-colors hover:text-white"
         >
           Read case study
+          <span className="sr-only">: {study.problem}</span>
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-[3px]" aria-hidden="true" />
         </Link>
       </div>

@@ -1,6 +1,6 @@
 # Landing images
 
-Files ending in `-1200`/`-1440` are smaller copies for phones. All photos are from Unsplash (Unsplash License: free for commercial use, no attribution required), edited for this project.
+Files ending in a width (`-640`, `-1920`, …) are the compressed copies the site serves; the files without one are the originals. All photos are from Unsplash (Unsplash License: free for commercial use, no attribution required), edited for this project.
 
 | File | Source | Edit |
 | --- | --- | --- |

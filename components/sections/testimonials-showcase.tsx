@@ -254,7 +254,7 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
 
           {/* Navigation */}
           <div className="mt-6 flex items-center justify-between">
-            <div className="flex gap-2 overflow-x-auto max-w-[200px] sm:max-w-none">
+            <div className="flex overflow-x-auto max-w-[200px] sm:max-w-none">
               {activeList.map((_, index) => (
                 <button
                   key={index}
@@ -264,13 +264,18 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
                     resetInterval();
                   }}
                   aria-label={`Show testimonial ${index + 1}`}
-                  className={[
-                    "h-2 rounded-full transition-all duration-300",
-                    activeIndex === index
-                      ? "w-8 bg-[#635bff] shadow-[0_0_12px_rgba(99,91,255,0.4)]"
-                      : "w-2 bg-[#ffffff]/20 hover:bg-[#ffffff]/40",
-                  ].join(" ")}
-                />
+                  className="group grid h-6 min-w-6 shrink-0 place-items-center"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={[
+                      "h-2 rounded-full transition-all duration-300",
+                      activeIndex === index
+                        ? "w-8 bg-[#635bff] shadow-[0_0_12px_rgba(99,91,255,0.4)]"
+                        : "w-2 bg-[#ffffff]/20 group-hover:bg-[#ffffff]/40",
+                    ].join(" ")}
+                  />
+                </button>
               ))}
             </div>
             <div className="flex gap-2">

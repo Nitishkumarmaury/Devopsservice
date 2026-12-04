@@ -50,9 +50,11 @@ export function LandingHero() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[min(1180px,125vh)] overflow-hidden">
         <div className="hero-par-sky absolute inset-0">
           <picture className="hero-sky block size-full">
-            <source media="(max-width: 767px)" srcSet="/landing/hero-sky-portrait.webp" width={1400} height={2000} />
+            <source media="(max-width: 767px)" srcSet="/landing/hero-sky-portrait-980.webp" width={980} height={1400} />
             <img
-              src="/landing/hero-sky.webp"
+              src="/landing/hero-sky-1920.webp"
+              srcSet="/landing/hero-sky-1920.webp 1920w, /landing/hero-sky-2880.webp 2880w"
+              sizes="max(100vw, 1770px)"
               alt=""
               width={3000}
               height={2000}
@@ -65,40 +67,49 @@ export function LandingHero() {
         <div className="absolute inset-0 bg-gradient-to-b from-night/85 via-night/20 to-transparent" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_48%_38%_at_50%_42%,rgb(11_13_18/0.55),transparent_75%)]" />
         <div className="hero-par-left absolute -left-[22%] -top-[4%] w-[80%] md:-left-[12%] md:w-[46%]">
-          <img
-            src="/landing/hero-cloud-left.webp"
-            srcSet="/landing/hero-cloud-left-1200.webp 1200w, /landing/hero-cloud-left.webp 1800w"
-            sizes="(max-width: 767px) 80vw, 46vw"
-            alt=""
-            width={1800}
-            height={1309}
-            decoding="async"
-            className="hero-cloud-left w-full"
-          />
+          <picture>
+            <source type="image/avif" srcSet="/landing/hero-cloud-left-640.avif 640w, /landing/hero-cloud-left-1200.avif 1200w, /landing/hero-cloud-left-1800.avif 1800w" sizes="(max-width: 767px) 80vw, 46vw" />
+            <img
+              src="/landing/hero-cloud-left.webp"
+              srcSet="/landing/hero-cloud-left-1200.webp 1200w, /landing/hero-cloud-left.webp 1800w"
+              sizes="(max-width: 767px) 80vw, 46vw"
+              alt=""
+              width={1800}
+              height={1309}
+              decoding="async"
+              className="hero-cloud-left w-full"
+            />
+          </picture>
         </div>
         <div className="hero-par-right absolute -right-[22%] -top-[4%] w-[80%] md:-right-[12%] md:w-[46%]">
-          <img
-            src="/landing/hero-cloud-right.webp"
-            srcSet="/landing/hero-cloud-right-1200.webp 1200w, /landing/hero-cloud-right.webp 1800w"
-            sizes="(max-width: 767px) 80vw, 46vw"
-            alt=""
-            width={1800}
-            height={1309}
-            decoding="async"
-            className="hero-cloud-right w-full"
-          />
+          <picture>
+            <source type="image/avif" srcSet="/landing/hero-cloud-right-640.avif 640w, /landing/hero-cloud-right-1200.avif 1200w, /landing/hero-cloud-right-1800.avif 1800w" sizes="(max-width: 767px) 80vw, 46vw" />
+            <img
+              src="/landing/hero-cloud-right.webp"
+              srcSet="/landing/hero-cloud-right-1200.webp 1200w, /landing/hero-cloud-right.webp 1800w"
+              sizes="(max-width: 767px) 80vw, 46vw"
+              alt=""
+              width={1800}
+              height={1309}
+              decoding="async"
+              className="hero-cloud-right w-full"
+            />
+          </picture>
         </div>
         <div className="hero-par-floor absolute -bottom-[16%] -left-[6%] w-[112%] md:-bottom-[18%]">
-          <img
-            src="/landing/hero-cloud-floor.webp"
-            srcSet="/landing/hero-cloud-floor-1440.webp 1440w, /landing/hero-cloud-floor.webp 2880w"
-            sizes="112vw"
-            alt=""
-            width={2880}
-            height={1152}
-            decoding="async"
-            className="hero-cloud-floor w-full"
-          />
+          <picture>
+            <source type="image/avif" srcSet="/landing/hero-cloud-floor-828.avif 828w, /landing/hero-cloud-floor-1440.avif 1440w, /landing/hero-cloud-floor-2880.avif 2880w" sizes="112vw" />
+            <img
+              src="/landing/hero-cloud-floor.webp"
+              srcSet="/landing/hero-cloud-floor-1440.webp 1440w, /landing/hero-cloud-floor.webp 2880w"
+              sizes="112vw"
+              alt=""
+              width={2880}
+              height={1152}
+              decoding="async"
+              className="hero-cloud-floor w-full"
+            />
+          </picture>
         </div>
         <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent to-night" />
       </div>

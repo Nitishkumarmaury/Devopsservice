@@ -218,18 +218,20 @@ export function Fade({ to, className = "" }: Readonly<{ to: "light" | "night"; c
       aria-hidden="true"
       className={cn("pointer-events-none relative h-56 w-full overflow-hidden md:h-[32rem]", DUSK_DOWN, className)}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/landing/cloud-passage.webp"
-        srcSet="/landing/cloud-passage-1440.webp 1440w, /landing/cloud-passage.webp 2880w"
-        sizes="120vw"
-        alt=""
-        width={2880}
-        height={1152}
-        loading="lazy"
-        decoding="async"
-        className="cloud-passage absolute -bottom-[4%] -left-[10%] w-[120%] max-w-none md:-bottom-[8%]"
-      />
+      <picture>
+        <source type="image/avif" srcSet="/landing/cloud-passage-828.avif 828w, /landing/cloud-passage-1440.avif 1440w, /landing/cloud-passage-2880.avif 2880w" sizes="120vw" />
+        <img
+          src="/landing/cloud-passage.webp"
+          srcSet="/landing/cloud-passage-1440.webp 1440w, /landing/cloud-passage.webp 2880w"
+          sizes="120vw"
+          alt=""
+          width={2880}
+          height={1152}
+          loading="lazy"
+          decoding="async"
+          className="cloud-passage absolute -bottom-[4%] -left-[10%] w-[120%] max-w-none md:-bottom-[8%]"
+        />
+      </picture>
       <div className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-night to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-b from-transparent to-mist" />
     </div>

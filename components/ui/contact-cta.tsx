@@ -18,7 +18,7 @@ export function ContactCta({
       <div className="hairline-card relative mx-auto flex min-h-[400px] max-w-[1200px] items-center justify-center overflow-hidden rounded-card p-8 text-center">
         <img
           aria-hidden="true"
-          src="/landing/dawn.webp"
+          src="/landing/dawn-1920.webp"
           alt=""
           width={2880}
           height={1831}
