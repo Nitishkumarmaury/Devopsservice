@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- decorative layers moved by LandingMotion need plain <img>/<picture> */
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/ui/intent-link";
 import { Activity, ArrowRight, Boxes, CheckCircle2, CloudCog, Code2, GitBranch, LockKeyhole, MonitorCheck, ShieldCheck } from "lucide-react";
 import { Breathe, ctaGlass, ctaPrimary, Stars, Word } from "@/components/cos/bits";
 import { consultationHref } from "@/lib/constants";
@@ -50,6 +50,8 @@ export function LandingHero() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[min(1180px,125vh)] overflow-hidden">
         <div className="hero-par-sky absolute inset-0">
           <picture className="hero-sky block size-full">
+            <source media="(max-width: 767px)" type="image/avif" srcSet="/landing/hero-sky-portrait-840.avif" width={840} height={1200} />
+            <source type="image/avif" media="(min-width: 768px)" srcSet="/landing/hero-sky-1920.avif 1920w, /landing/hero-sky-2880.avif 2880w" sizes="max(100vw, 1770px)" />
             <source media="(max-width: 767px)" srcSet="/landing/hero-sky-portrait-980.webp" width={980} height={1400} />
             <img
               src="/landing/hero-sky-1920.webp"
@@ -63,7 +65,7 @@ export function LandingHero() {
             />
           </picture>
         </div>
-        <Stars />
+        <Stars field="hero" />
         <div className="absolute inset-0 bg-gradient-to-b from-night/85 via-night/20 to-transparent" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_48%_38%_at_50%_42%,rgb(11_13_18/0.55),transparent_75%)]" />
         <div className="hero-par-left absolute -left-[22%] -top-[4%] w-[80%] md:-left-[12%] md:w-[46%]">
@@ -126,7 +128,7 @@ export function LandingHero() {
         >
           <Word>DevOps</Word> <Word>and</Word> <Word>cloud</Word>{" "}
           <span data-pop className="relative mx-1 inline-flex size-12 items-center justify-center align-middle md:mx-2 md:size-[96px]">
-            <span aria-hidden="true" className="absolute -inset-10 rounded-full bg-brand/35 blur-[100px]" />
+            <span aria-hidden="true" className="absolute -inset-24 rounded-full bg-[radial-gradient(closest-side,rgb(99_91_255/0.3),transparent)]" />
             <span aria-hidden="true" className="anim-shield-pulse absolute inset-0 rounded-[16px] border-2 border-brand md:rounded-card" />
             <img
               src="/landing/shield-tile.webp"
@@ -147,7 +149,7 @@ export function LandingHero() {
         </p>
 
         <div className="relative mb-6 flex w-full flex-col items-stretch justify-center gap-4 sm:w-auto sm:flex-row sm:items-center">
-          <div aria-hidden="true" className="pointer-events-none absolute -inset-4 rounded-full bg-brand/30 blur-2xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -inset-12 bg-[radial-gradient(closest-side,rgb(99_91_255/0.35),transparent)]" />
           <Link href={consultationHref} className={`${ctaPrimary} relative`}>
             Book a 15-Minute Scoping Call
             <ArrowBubble />

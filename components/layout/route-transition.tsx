@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
 /**
@@ -38,9 +38,13 @@ function revealOnScroll() {
 /** Resets the scroll position on navigation. The page itself is never hidden, so it paints before hydration. */
 export function RouteTransition({ children }: Readonly<{ children: ReactNode }>) {
   const pathname = usePathname();
+  const previousPathname = useRef(pathname);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if (previousPathname.current !== pathname) {
+      previousPathname.current = pathname;
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
     return revealOnScroll();
   }, [pathname]);
 

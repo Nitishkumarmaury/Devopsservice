@@ -10,8 +10,8 @@ export const metadata = defaultMetadata;
 
 // Same type system as app.cloudopsync.com, kept in the repository so builds need no network access
 // (Geist and Bricolage Grotesque: SIL OFL 1.1, see app/fonts/).
-const geistSans = localFont({ src: "./fonts/Geist-Variable.woff2", variable: "--font-geist-sans", display: "swap", weight: "100 900" });
-const geistMono = localFont({ src: "./fonts/GeistMono-Variable.woff2", variable: "--font-geist-mono", display: "swap", weight: "100 900" });
+const geistSans = localFont({ src: "./fonts/Geist-Variable-latin.woff2", variable: "--font-geist-sans", display: "swap", weight: "100 900" });
+const geistMono = localFont({ src: "./fonts/GeistMono-Variable-latin.woff2", variable: "--font-geist-mono", display: "swap", preload: false, weight: "100 900" });
 const bricolage = localFont({ src: "./fonts/bricolage-grotesque-600-latin.woff2", variable: "--font-bricolage", display: "swap", weight: "600" });
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
@@ -20,7 +20,6 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <head>
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <GoogleAnalytics />
       </head>
       <body className="command-shell min-h-screen bg-[var(--night)] font-sans text-[var(--text-primary)] antialiased">

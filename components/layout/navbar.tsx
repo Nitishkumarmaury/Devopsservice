@@ -1,31 +1,30 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/ui/intent-link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CalendarCheck, ChevronDown, Menu, X } from "lucide-react";
 import { LogoutButton } from "@/components/auth/logout-button";
 import { Logo } from "@/components/cos/bits";
 import { ServiceIcon } from "@/components/services/service-icon";
-import { services } from "@/data/services";
+import type { Service } from "@/data/services";
+import { SIGNED_IN_HINT_COOKIE } from "@/lib/auth/signed-in-hint";
 import { consultationHref, navItems } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import { useIsTouchDevice, usePrefersReducedMotion } from "@/lib/hooks/use-interaction-capabilities";
+import { useIsTouchDevice } from "@/lib/hooks/use-interaction-capabilities";
 
-const serviceLinks = services.map((service) => ({
-  title: service.shortTitle,
-  description: service.description,
-  href: `/services/${service.slug}`,
-  icon: service.icon,
-}));
+type ServiceLink = { title: string; description: string; href: string; icon: Service["icon"] };
+
+const subscribeToNothing = () => () => {};
+const hasSignedInHint = () => document.cookie.split("; ").includes(`${SIGNED_IN_HINT_COOKIE}=1`);
 
 function isActivePath(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?: boolean }>) {
+export function Navbar({ serviceLinks }: Readonly<{ serviceLinks: readonly ServiceLink[] }>) {
+  const isAuthenticated = useSyncExternalStore(subscribeToNothing, hasSignedInHint, () => false);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -35,7 +34,6 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
   const scrolledRef = useRef(false);
   const scrollLockRef = useRef<number | null>(null);
   const isTouchDevice = useIsTouchDevice();
-  const reduceMotion = usePrefersReducedMotion();
   const servicesActive = isActivePath(pathname, "/services") || serviceLinks.some((service) => isActivePath(pathname, service.href));
   const closeMobileMenu = useCallback(() => {
     setOpen(false);
@@ -44,15 +42,11 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
 
   useEffect(() => {
     let frame = 0;
-    let maxScroll = 1;
-
-    const calculateMaxScroll = () => {
-      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    };
-
     const update = () => {
       frame = 0;
       const nextScrolled = window.scrollY > 12;
+      // Read per frame: sections get their real height as they come near the screen.
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
 
       if (scrolledRef.current !== nextScrolled) {
@@ -70,20 +64,14 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
       frame = window.requestAnimationFrame(update);
     };
 
-    const handleResize = () => {
-      calculateMaxScroll();
-      scheduleUpdate();
-    };
-
-    calculateMaxScroll();
-    update();
+    scheduleUpdate();
 
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("resize", scheduleUpdate);
 
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("resize", scheduleUpdate);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
@@ -186,58 +174,52 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
                   Services
                   <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", servicesOpen ? "rotate-180" : "")} aria-hidden="true" />
                 </button>
-                <AnimatePresence>
-                  {servicesOpen ? (
-                    <motion.div
-                      role="menu"
-                      onMouseEnter={() => {
-                        if (!isTouchDevice) setServicesOpen(true);
-                      }}
-                      onMouseLeave={() => {
-                        if (!isTouchDevice) setServicesOpen(false);
-                      }}
-                      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                      animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-                      exit={reduceMotion ? undefined : { opacity: 0, y: 8 }}
-                      transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
-                      className="absolute left-1/2 top-[calc(100%+0.9rem)] z-[80] flex h-[calc(100dvh-7.5rem)] max-h-[44rem] w-[640px] max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col overflow-hidden rounded-card border border-white/[0.14] bg-night-1 p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.1),0_34px_90px_-20px_rgb(0_0_0/0.7)]"
-                    >
-                      <p className="flex items-center gap-2 px-2 pb-2 pt-1 font-mono text-xs uppercase tracking-[0.04em] text-night-muted">
-                        <span aria-hidden="true" className="anim-breathe inline-block size-2 rounded-full bg-ok" />{" "}
-                        Services
-                      </p>
-                      <div className="min-h-0 flex-1 overflow-y-scroll overscroll-contain pr-1 [scrollbar-gutter:stable]">
-                        <div className="grid gap-2 sm:grid-cols-2">
-                          {serviceLinks.map((service) => (
-                            <Link
-                              key={service.href}
-                              role="menuitem"
-                              href={service.href}
-                              onClick={() => setServicesOpen(false)}
-                              className="spotlight group grid min-w-0 grid-cols-[2.25rem_1fr] gap-3 rounded-chip border border-night-line bg-night-2/60 px-3 py-2.5 transition hover:border-[#635bff]/40 hover:bg-night-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a5a0ff]"
-                            >
-                              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-chip bg-gradient-to-br from-[#b9b4ff] via-[#8f88ff] to-[#6c63ff] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.5)]">
-                                <ServiceIcon icon={service.icon} />
-                              </span>
-                              <span className="min-w-0">
-                                <span className="block truncate text-sm font-semibold text-white">{service.title}</span>
-                                <span className="mt-0.5 block truncate text-xs leading-5 text-night-muted">{service.description}</span>
-                              </span>
-                            </Link>
-                          ))}
-                        </div>
+                {servicesOpen ? (
+                  <div
+                    role="menu"
+                    onMouseEnter={() => {
+                      if (!isTouchDevice) setServicesOpen(true);
+                    }}
+                    onMouseLeave={() => {
+                      if (!isTouchDevice) setServicesOpen(false);
+                    }}
+                    className="menu-enter absolute left-1/2 top-[calc(100%+0.9rem)] z-[80] flex h-[calc(100dvh-7.5rem)] max-h-[44rem] w-[640px] max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col overflow-hidden rounded-card border border-white/[0.14] bg-night-1 p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.1),0_34px_90px_-20px_rgb(0_0_0/0.7)]"
+                  >
+                    <p className="flex items-center gap-2 px-2 pb-2 pt-1 font-mono text-xs uppercase tracking-[0.04em] text-night-muted">
+                      <span aria-hidden="true" className="anim-breathe inline-block size-2 rounded-full bg-ok" />{" "}
+                      Services
+                    </p>
+                    <div className="min-h-0 flex-1 overflow-y-scroll overscroll-contain pr-1 [scrollbar-gutter:stable]">
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {serviceLinks.map((service) => (
+                          <Link
+                            key={service.href}
+                            role="menuitem"
+                            href={service.href}
+                            onClick={() => setServicesOpen(false)}
+                            className="spotlight group grid min-w-0 grid-cols-[2.25rem_1fr] gap-3 rounded-chip border border-night-line bg-night-2/60 px-3 py-2.5 transition hover:border-[#635bff]/40 hover:bg-night-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a5a0ff]"
+                          >
+                            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-chip bg-gradient-to-br from-[#b9b4ff] via-[#8f88ff] to-[#6c63ff] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.5)]">
+                              <ServiceIcon icon={service.icon} />
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block truncate text-sm font-semibold text-white">{service.title}</span>
+                              <span className="mt-0.5 block truncate text-xs leading-5 text-night-muted">{service.description}</span>
+                            </span>
+                          </Link>
+                        ))}
                       </div>
-                      <Link
-                        href="/services"
-                        role="menuitem"
-                        onClick={() => setServicesOpen(false)}
-                        className="btn-sheen mt-2 flex shrink-0 items-center justify-center rounded-full bg-brand px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a5a0ff]"
-                      >
-                        View all services
-                      </Link>
-                    </motion.div>
-                  ) : null}
-                </AnimatePresence>
+                    </div>
+                    <Link
+                      href="/services"
+                      role="menuitem"
+                      onClick={() => setServicesOpen(false)}
+                      className="btn-sheen mt-2 flex shrink-0 items-center justify-center rounded-full bg-brand px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a5a0ff]"
+                    >
+                      View all services
+                    </Link>
+                  </div>
+                ) : null}
               </div>
             ) : (
               <Link
@@ -283,91 +265,79 @@ export function Navbar({ isAuthenticated = false }: Readonly<{ isAuthenticated?:
         </button>
       </div>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.nav
-            id="mobile-navigation"
-            aria-label="Mobile primary"
-            initial={reduceMotion ? false : { opacity: 0, y: -12 }}
-            animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-            exit={reduceMotion ? undefined : { opacity: 0, y: -12 }}
-            transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
-            className="mobile-navigation-panel glass-dark mx-auto mt-3 max-w-[1120px] overflow-y-auto overscroll-contain touch-pan-y rounded-card px-4 py-4 xl:hidden"
-          >
-            <div className="flex flex-col gap-1.5">
-              {navItems.map((item) =>
-                item.label === "Services" ? (
-                  <div key={item.href} className="rounded-chip border border-night-line bg-night-2/60">
-                    <button
-                      type="button"
-                      aria-expanded={mobileServicesOpen}
-                      onClick={() => setMobileServicesOpen((value) => !value)}
-                      className="flex min-h-11 w-full items-center justify-between px-3 py-3 text-left text-base font-medium text-white"
-                    >
-                      Services
-                      <ChevronDown className={cn("h-4 w-4 transition", mobileServicesOpen ? "rotate-180" : "")} aria-hidden="true" />
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {mobileServicesOpen ? (
-                        <motion.div
-                          initial={reduceMotion ? false : { height: 0, opacity: 0 }}
-                          animate={reduceMotion ? undefined : { height: "auto", opacity: 1 }}
-                          exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
-                          transition={{ duration: 0.26, ease: [0.2, 0, 0, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <div className="max-h-[50dvh] overflow-y-auto overscroll-contain touch-pan-y px-2 pb-2">
-                            <div className="grid gap-1">
-                              <Link
-                                href="/services"
-                                onClick={closeMobileMenu}
-                                className="flex min-h-11 items-center rounded-chip px-3 py-2 text-sm font-semibold text-[#a5a0ff] hover:bg-white/[0.06]"
-                              >
-                                View all services
-                              </Link>
-                              {serviceLinks.map((service) => (
-                                <Link
-                                  key={service.href}
-                                  href={service.href}
-                                  onClick={closeMobileMenu}
-                                  className="flex min-h-11 items-center rounded-chip px-3 py-2 text-sm text-night-muted hover:bg-white/[0.06] hover:text-white"
-                                >
-                                  {service.title}
-                                </Link>
-                              ))}
-                            </div>
-                          </div>
-                        </motion.div>
-                      ) : null}
-                    </AnimatePresence>
-                  </div>
-                ) : (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeMobileMenu}
-                    className={cn(
-                      "flex min-h-11 items-center rounded-chip px-3 py-3 text-base font-medium transition hover:bg-white/[0.06] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a5a0ff]",
-                      isActivePath(pathname, item.href) ? "bg-white/[0.08] text-white" : "text-night-muted",
-                    )}
+      {open ? (
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile primary"
+          className="menu-enter mobile-navigation-panel glass-dark mx-auto mt-3 max-w-[1120px] overflow-y-auto overscroll-contain touch-pan-y rounded-card px-4 py-4 xl:hidden"
+        >
+          <div className="flex flex-col gap-1.5">
+            {navItems.map((item) =>
+              item.label === "Services" ? (
+                <div key={item.href} className="rounded-chip border border-night-line bg-night-2/60">
+                  <button
+                    type="button"
+                    aria-expanded={mobileServicesOpen}
+                    onClick={() => setMobileServicesOpen((value) => !value)}
+                    className="flex min-h-11 w-full items-center justify-between px-3 py-3 text-left text-base font-medium text-white"
                   >
-                    {item.label}
-                  </Link>
-                ),
-              )}
-              <Link
-                href={consultationHref}
-                onClick={closeMobileMenu}
-                className="btn-sheen mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand text-[15px] font-medium text-white shadow-[0_8px_24px_rgb(99_91_255/0.45)] hover:bg-brand-hover"
-              >
-                <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-                Book a Consultation
-              </Link>
-              {isAuthenticated && <LogoutButton className="mt-2 w-full" />}
-            </div>
-          </motion.nav>
-        ) : null}
-      </AnimatePresence>
+                    Services
+                    <ChevronDown className={cn("h-4 w-4 transition", mobileServicesOpen ? "rotate-180" : "")} aria-hidden="true" />
+                  </button>
+                  {mobileServicesOpen ? (
+                    <div
+                      className="overflow-hidden"
+                    >
+                      <div className="max-h-[50dvh] overflow-y-auto overscroll-contain touch-pan-y px-2 pb-2">
+                        <div className="grid gap-1">
+                          <Link
+                            href="/services"
+                            onClick={closeMobileMenu}
+                            className="flex min-h-11 items-center rounded-chip px-3 py-2 text-sm font-semibold text-[#a5a0ff] hover:bg-white/[0.06]"
+                          >
+                            View all services
+                          </Link>
+                          {serviceLinks.map((service) => (
+                            <Link
+                              key={service.href}
+                              href={service.href}
+                              onClick={closeMobileMenu}
+                              className="flex min-h-11 items-center rounded-chip px-3 py-2 text-sm text-night-muted hover:bg-white/[0.06] hover:text-white"
+                            >
+                              {service.title}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeMobileMenu}
+                  className={cn(
+                    "flex min-h-11 items-center rounded-chip px-3 py-3 text-base font-medium transition hover:bg-white/[0.06] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a5a0ff]",
+                    isActivePath(pathname, item.href) ? "bg-white/[0.08] text-white" : "text-night-muted",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
+            <Link
+              href={consultationHref}
+              onClick={closeMobileMenu}
+              className="btn-sheen mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand text-[15px] font-medium text-white shadow-[0_8px_24px_rgb(99_91_255/0.45)] hover:bg-brand-hover"
+            >
+              <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+              Book a Consultation
+            </Link>
+            {isAuthenticated && <LogoutButton className="mt-2 w-full" />}
+          </div>
+        </nav>
+      ) : null}
     </header>
   );
 }

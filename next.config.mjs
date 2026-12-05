@@ -27,6 +27,29 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains; preload" },
 ];
 
+/**
+ * Tells V8 to compile the React/Next.js runtime on a background thread while it downloads, instead of on the main
+ * thread at startup. Browsers without support see an ordinary comment.
+ * https://v8.dev/blog/explicit-compile-hints
+ */
+class CompileHintPlugin {
+  apply(compiler) {
+    const { Compilation, sources } = compiler.webpack;
+    compiler.hooks.thisCompilation.tap("CompileHintPlugin", (compilation) => {
+      compilation.hooks.processAssets.tap(
+        // After minification, which would strip the comment; before file names are hashed.
+        { name: "CompileHintPlugin", stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 1 },
+        () => {
+          for (const file of compilation.entrypoints.get("main-app")?.getFiles() ?? []) {
+            if (!file.endsWith(".js")) continue;
+            compilation.updateAsset(file, (source) => new sources.ConcatSource("//# allFunctionsCalledOnLoad\n", source));
+          }
+        },
+      );
+    });
+  }
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
@@ -39,6 +62,10 @@ const nextConfig = {
     ],
   },
   allowedDevOrigins: ["127.0.0.1", "localhost", "*.trycloudflare.com"],
+  webpack(config, { dev, isServer }) {
+    if (!dev && !isServer) config.plugins.push(new CompileHintPlugin());
+    return config;
+  },
   async headers() {
     return [
       {

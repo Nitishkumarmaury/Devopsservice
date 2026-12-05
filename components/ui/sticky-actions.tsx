@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/ui/intent-link";
 import { useEffect, useState } from "react";
 import { CalendarCheck, MessageCircle, Users } from "lucide-react";
 import { consultationHref, siteConfig } from "@/lib/constants";
@@ -23,7 +23,7 @@ export function StickyActions() {
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
-    update();
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);

@@ -137,49 +137,15 @@ export function Word({ children, className = "" }: Readonly<{ children: string; 
   );
 }
 
-// Fixed, evenly spread positions (a simple LCG), so server and client render the same stars.
-export function makeStars(count: number, start: number, band: number) {
-  let seed = start;
-  const r = () => {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647;
-  };
-  const sizeOf = (v: number) => {
-    if (v < 0.15) return 3;
-    if (v < 0.5) return 2;
-    return 1.5;
-  };
-  return Array.from({ length: count }, () => ({
-    left: `${(r() * 100).toFixed(2)}%`,
-    top: `${(r() * band).toFixed(2)}%`,
-    size: sizeOf(r()),
-    delay: `${(r() * 6).toFixed(2)}s`,
-    duration: `${(3 + r() * 4).toFixed(2)}s`,
-  }));
-}
-
-export const HERO_STARS = makeStars(48, 7, 62);
-export const NIGHT_STARS = makeStars(60, 13, 100);
-
-type StarList = ReturnType<typeof makeStars>;
-
-/** Builds one background-image of radial-gradient dots: the whole starfield paints once, with no DOM per star. */
-function starLayer(stars: StarList) {
-  return stars
-    .map((st) => `radial-gradient(${st.size}px ${st.size}px at ${st.left} ${st.top}, rgb(255 255 255 / 0.95), transparent)`)
-    .join(",");
-}
-
 /**
- * Crisp stars as two painted layers: a static one and a twinkling one that only animates opacity
- * (compositor-only, off under reduced motion). Replaces one animated element per star.
+ * Crisp stars as two painted layers (public/landing/stars-*.svg): a static one and a twinkling one that only animates
+ * opacity (compositor-only, off under reduced motion). "hero" keeps to the upper sky; "night" fills the section.
  */
-export function Stars({ stars = HERO_STARS }: Readonly<{ stars?: StarList }>) {
-  const half = Math.ceil(stars.length / 2);
+export function Stars({ field = "night" }: Readonly<{ field?: "hero" | "night" }>) {
   return (
     <div aria-hidden="true" className="absolute inset-0">
-      <div className="starfield" style={{ backgroundImage: starLayer(stars.slice(0, half)) }} />
-      <div className="starfield starfield--twinkle" style={{ backgroundImage: starLayer(stars.slice(half)) }} />
+      <div className="starfield" style={{ backgroundImage: `url(/landing/stars-${field}-1.svg)` }} />
+      <div className="starfield starfield--twinkle" style={{ backgroundImage: `url(/landing/stars-${field}-2.svg)` }} />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { NIGHT_STARS, Stars } from "@/components/cos/bits";
+import { Stars } from "@/components/cos/bits";
 import { Container } from "@/components/ui/container";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { cn } from "@/lib/utils";
@@ -34,7 +34,7 @@ export function PageHero({ eyebrow, title, highlight, children, actions, visual 
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgb(63_53_127/0.55),transparent_70%)]"
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-full [mask-image:linear-gradient(to_bottom,black,transparent)]">
-        <Stars stars={NIGHT_STARS} />
+        <Stars />
       </div>
       <div
         aria-hidden="true"

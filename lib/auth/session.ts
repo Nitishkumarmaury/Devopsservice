@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { SIGNED_IN_HINT_COOKIE } from "@/lib/auth/signed-in-hint";
 
 export const AUTH_COOKIE_NAME = "devops_session";
 
@@ -109,6 +110,12 @@ export function setSessionCookie(response: NextResponse, user: SessionUser) {
     path: "/",
     maxAge: getMaxAgeSeconds(),
   });
+  response.cookies.set(SIGNED_IN_HINT_COOKIE, "1", {
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: getMaxAgeSeconds(),
+  });
 }
 
 export function clearSessionCookie(response: NextResponse) {
@@ -119,4 +126,5 @@ export function clearSessionCookie(response: NextResponse) {
     path: "/",
     maxAge: 0,
   });
+  response.cookies.set(SIGNED_IN_HINT_COOKIE, "", { path: "/", maxAge: 0 });
 }

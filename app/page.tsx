@@ -20,7 +20,8 @@ import { DeliveryMethod } from "@/components/cos/delivery-method";
 import { PortfolioFrames } from "@/components/cos/portfolio-frames";
 import { ServicesBento } from "@/components/cos/services-bento";
 import { StackEcosystem } from "@/components/cos/stack-ecosystem";
-import { Breathe, ctaGlass, ctaPrimary, Eyebrow, Fade, Headline, NIGHT_STARS, Stars } from "@/components/cos/bits";
+import { Breathe, ctaGlass, ctaPrimary, Eyebrow, Fade, Headline, Stars } from "@/components/cos/bits";
+import { BelowFold } from "@/components/ui/below-fold";
 import { LandingHero } from "@/components/sections/landing-hero";
 import { TechnologyStrip } from "@/components/sections/technology-strip";
 import { CaseStudyShowcase } from "@/components/sections/case-study-showcase";
@@ -87,144 +88,166 @@ export default function Page() {
       <LandingHero />
 
       {/* 01 — Services: a clean night sky with twinkling stars, under the hero's product frame. */}
-      <section aria-labelledby="services-title" data-surface="night" className="relative overflow-hidden bg-night pt-20 text-white md:pt-64">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_30%,rgb(63_53_127/0.45),transparent_70%)]"
-        />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[80%]">
-          <Stars stars={NIGHT_STARS} />
-        </div>
-        <div className="relative z-10 mx-auto max-w-[1200px] px-6">
-          <div aria-hidden="true" className="mb-20 h-px w-full bg-gradient-to-r from-transparent via-brand/40 to-transparent" />
-          <div className="reveal mx-auto mb-12 max-w-3xl text-center">
-            <Eyebrow n="01">Core services</Eyebrow>
-            <Headline id="services-title" className="mb-4">
-              The highest-impact DevOps work for production teams
-            </Headline>
-            <p className="text-pretty text-night-muted md:text-lg md:leading-7">
-              Start with the interventions that usually reduce the most operational risk: reliability review, controlled
-              releases, production deployment, container readiness, monitoring, and managed support.
-            </p>
+      <BelowFold>
+        <section aria-labelledby="services-title" data-surface="night" className="relative overflow-hidden bg-night pt-20 text-white md:pt-64">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_30%,rgb(63_53_127/0.45),transparent_70%)]"
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[80%]">
+            <Stars />
           </div>
-          <ServicesBento services={services} />
-          <div className="mt-10 flex justify-center">
-            <Link href="/services" className={ctaGlass}>
-              View all services
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-[3px]" aria-hidden="true" />
-            </Link>
+          <div className="relative z-10 mx-auto max-w-[1200px] px-6">
+            <div aria-hidden="true" className="mb-20 h-px w-full bg-gradient-to-r from-transparent via-brand/40 to-transparent" />
+            <div className="reveal mx-auto mb-12 max-w-3xl text-center">
+              <Eyebrow n="01">Core services</Eyebrow>
+              <Headline id="services-title" className="mb-4">
+                The highest-impact DevOps work for production teams
+              </Headline>
+              <p className="text-pretty text-night-muted md:text-lg md:leading-7">
+                Start with the interventions that usually reduce the most operational risk: reliability review, controlled
+                releases, production deployment, container readiness, monitoring, and managed support.
+              </p>
+            </div>
+            <ServicesBento services={services} />
+            <div className="mt-10 flex justify-center">
+              <Link href="/services" className={ctaGlass}>
+                View all services
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-[3px]" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-        </div>
-        <div className="relative z-10 mt-20">
-          <TechnologyStrip />
-        </div>
-        <Fade to="light" />
-      </section>
+          <div className="relative z-10 mt-20">
+            <BelowFold strip>
+              <TechnologyStrip />
+            </BelowFold>
+          </div>
+          <Fade to="light" />
+        </section>
+      </BelowFold>
 
       {/* 02 — Outcomes: light bento on the lavender mist. */}
-      <section aria-labelledby="outcomes-title" data-surface="light" className="bg-mist px-6 py-20 md:py-36">
-        <div className="mx-auto max-w-[1200px]">
-          <div className="reveal mb-12 max-w-2xl md:mb-20">
-            <Eyebrow n="02" night={false}>
-              Why hire CloudOpsync
-            </Eyebrow>
-            <Headline id="outcomes-title" night={false} className="mb-4">
-              Turn uncertain infrastructure into visible control
-            </Headline>
-            <p className="text-ink-muted md:text-lg md:leading-7">
-              CloudOpsync is built for teams that need production work completed carefully: clear scope, practical
-              implementation, validation evidence, and a handover your team can keep using.
-            </p>
+      <BelowFold>
+        <section aria-labelledby="outcomes-title" data-surface="light" className="bg-mist px-6 py-20 md:py-36">
+          <div className="mx-auto max-w-[1200px]">
+            <div className="reveal mb-12 max-w-2xl md:mb-20">
+              <Eyebrow n="02" night={false}>
+                Why hire CloudOpsync
+              </Eyebrow>
+              <Headline id="outcomes-title" night={false} className="mb-4">
+                Turn uncertain infrastructure into visible control
+              </Headline>
+              <p className="text-ink-muted md:text-lg md:leading-7">
+                CloudOpsync is built for teams that need production work completed carefully: clear scope, practical
+                implementation, validation evidence, and a handover your team can keep using.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 md:gap-y-20 lg:grid-cols-4">
+              {outcomes.map(({ title, text, Icon }, i) => (
+                <article
+                  key={title}
+                  className="reveal spotlight relative flex flex-col justify-between md:min-h-[280px] rounded-card border border-line bg-white p-6 shadow-[0_18px_40px_-24px_rgb(29_29_29/0.18)] sm:p-8"
+                >
+                  <GlassIcon icon={Icon} tilt={i % 2 ? "-rotate-6" : "rotate-6"} className="-top-7 right-5 md:-top-12" />
+                  <div className="pt-6 md:pt-16">
+                    <h3 className="mb-2 text-[22px] font-semibold leading-7 tracking-[-0.2px] text-ink">{title}</h3>
+                    <p className="text-[15px] leading-[22px] text-ink-muted">{text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-          <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 md:gap-y-20 lg:grid-cols-4">
-            {outcomes.map(({ title, text, Icon }, i) => (
-              <article
-                key={title}
-                className="reveal spotlight relative flex flex-col justify-between md:min-h-[280px] rounded-card border border-line bg-white p-6 shadow-[0_18px_40px_-24px_rgb(29_29_29/0.18)] sm:p-8"
-              >
-                <GlassIcon icon={Icon} tilt={i % 2 ? "-rotate-6" : "rotate-6"} className="-top-7 right-5 md:-top-12" />
-                <div className="pt-6 md:pt-16">
-                  <h3 className="mb-2 text-[22px] font-semibold leading-7 tracking-[-0.2px] text-ink">{title}</h3>
-                  <p className="text-[15px] leading-[22px] text-ink-muted">{text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      </BelowFold>
 
       {/* 03 — Process: numbered steps joined by a connector that draws itself. */}
-      <section aria-labelledby="process-title" data-surface="light" className="bg-mist-2 px-6 py-20 md:py-36">
-        <div className="mx-auto max-w-[1200px]">
-          <div className="reveal mx-auto mb-12 max-w-2xl text-center md:mb-20">
-            <Eyebrow n="03" night={false}>
-              Process preview
-            </Eyebrow>
-            <Headline id="process-title" night={false} className="mb-4">
-              A clear path from audit to support
-            </Headline>
-            <p className="text-ink-muted md:text-lg md:leading-7">
-              A simplified view of the engagement rhythm. The full workflow page explains objectives, client inputs,
-              validation checks, deliverables, and next steps.
-            </p>
+      <BelowFold>
+        <section aria-labelledby="process-title" data-surface="light" className="bg-mist-2 px-6 py-20 md:py-36">
+          <div className="mx-auto max-w-[1200px]">
+            <div className="reveal mx-auto mb-12 max-w-2xl text-center md:mb-20">
+              <Eyebrow n="03" night={false}>
+                Process preview
+              </Eyebrow>
+              <Headline id="process-title" night={false} className="mb-4">
+                A clear path from audit to support
+              </Headline>
+              <p className="text-ink-muted md:text-lg md:leading-7">
+                A simplified view of the engagement rhythm. The full workflow page explains objectives, client inputs,
+                validation checks, deliverables, and next steps.
+              </p>
+            </div>
+            <div className="relative">
+              <svg
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[16%] top-10 hidden h-8 w-[68%] lg:block"
+                viewBox="0 0 800 32"
+                fill="none"
+                preserveAspectRatio="none"
+              >
+                <path d="M0 16 H800" stroke="#635BFF" strokeWidth="2" />
+              </svg>
+              <ol className="relative z-10 grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-2 md:gap-y-16 lg:grid-cols-3">
+                {processFlow.map((s, i) => (
+                  <li
+                    key={s.title}
+                    className="reveal relative flex items-start gap-4 rounded-card border border-line bg-white p-5 shadow-[0_18px_40px_-24px_rgb(29_29_29/0.18)] sm:p-8"
+                  >
+                    <GlassIcon icon={s.Icon} tilt={s.tilt} className="-top-11 right-5 hidden md:grid" />
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-brand/25 bg-brand-50 font-mono text-base text-brand-ink shadow-[0_6px_16px_-6px_rgb(99_91_255/0.35)] md:size-12 md:text-lg">
+                      {i + 1}
+                    </span>
+                    <div className="min-w-0 md:pr-16">
+                      <h3 className="mb-1.5 text-lg font-semibold leading-7 text-ink md:text-[22px]">{s.title}</h3>
+                      <p className="text-[15px] leading-[22px] text-ink-muted">{s.deliverable}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="mt-14 flex justify-center">
+              <Link
+                href="/process"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-ink-muted"
+              >
+                See the full workflow
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          <div className="relative">
-            <svg
-              aria-hidden="true"
-              className="pointer-events-none absolute left-[16%] top-10 hidden h-8 w-[68%] lg:block"
-              viewBox="0 0 800 32"
-              fill="none"
-              preserveAspectRatio="none"
-            >
-              <path d="M0 16 H800" stroke="#635BFF" strokeWidth="2" />
-            </svg>
-            <ol className="relative z-10 grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-2 md:gap-y-16 lg:grid-cols-3">
-              {processFlow.map((s, i) => (
-                <li
-                  key={s.title}
-                  className="reveal relative flex items-start gap-4 rounded-card border border-line bg-white p-5 shadow-[0_18px_40px_-24px_rgb(29_29_29/0.18)] sm:p-8"
-                >
-                  <GlassIcon icon={s.Icon} tilt={s.tilt} className="-top-11 right-5 hidden md:grid" />
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-brand/25 bg-brand-50 font-mono text-base text-brand-ink shadow-[0_6px_16px_-6px_rgb(99_91_255/0.35)] md:size-12 md:text-lg">
-                    {i + 1}
-                  </span>
-                  <div className="min-w-0 md:pr-16">
-                    <h3 className="mb-1.5 text-lg font-semibold leading-7 text-ink md:text-[22px]">{s.title}</h3>
-                    <p className="text-[15px] leading-[22px] text-ink-muted">{s.deliverable}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="mt-14 flex justify-center">
-            <Link
-              href="/process"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-ink-muted"
-            >
-              See the full workflow
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
+      </BelowFold>
 
-      <StackEcosystem />
+      <BelowFold>
+        <StackEcosystem />
+      </BelowFold>
 
       <div data-surface="night" className="bg-night">
         <Fade to="night" />
       </div>
 
-      <PortfolioFrames projects={portfolioProjects} />
+      <BelowFold>
+        <PortfolioFrames projects={portfolioProjects} />
+      </BelowFold>
 
-      <DeliveryMethod />
+      <BelowFold>
+        <DeliveryMethod />
+      </BelowFold>
 
-      <TestimonialsShowcase testimonials={testimonials} />
+      <BelowFold>
+        <TestimonialsShowcase testimonials={testimonials} />
+      </BelowFold>
 
-      <CaseStudyShowcase studies={caseStudies.slice(0, 4)} />
+      <BelowFold>
+        <CaseStudyShowcase studies={caseStudies.slice(0, 4)} />
+      </BelowFold>
 
-      <AdvisorSection />
+      <BelowFold>
+        <AdvisorSection />
+      </BelowFold>
 
-      <FinalCta />
+      <BelowFold>
+        <FinalCta />
+      </BelowFold>
     </SiteFrame>
   );
 }

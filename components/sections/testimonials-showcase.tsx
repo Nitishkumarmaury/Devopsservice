@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { CheckCircle2, ChevronLeft, ChevronRight, Cloud, Cpu, Eye, Layers, MessageSquarePlus, Quote, Star } from "lucide-react";
+import dynamic from "next/dynamic";
+import { CheckCircle2, ChevronLeft, ChevronRight, Cloud, Cpu, Eye, Layers, MessageSquarePlus, Quote } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { WriteReviewModal } from "@/components/sections/write-review-modal";
-import { ViewReviewModal } from "@/components/sections/view-review-modal";
 import type { Testimonial } from "@/data/testimonials";
 import { Eyebrow, Headline } from "@/components/cos/bits";
+
+// Downloaded when first opened.
+const WriteReviewModal = dynamic(() => import("@/components/sections/write-review-modal").then((m) => m.WriteReviewModal), { ssr: false });
+const ViewReviewModal = dynamic(() => import("@/components/sections/view-review-modal").then((m) => m.ViewReviewModal), { ssr: false });
 
 type TestimonialsShowcaseProps = {
   testimonials: Testimonial[];
@@ -15,17 +17,8 @@ type TestimonialsShowcaseProps = {
 
 function StarRating({ rating }: { rating: number }) {
   return (
-    <div className="flex gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star
-          key={i}
-          className={[
-            "h-4 w-4",
-            i < rating ? "fill-[#ffcf72] text-[#ffcf72]" : "fill-[#13161f] text-[#94a3b8]/40",
-          ].join(" ")}
-          aria-hidden="true"
-        />
-      ))}
+    <div className="star-rating" role="img" aria-label={`${rating} out of 5 stars`}>
+      <div style={{ width: rating * 18 }} />
     </div>
   );
 }
@@ -76,10 +69,23 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
   // View Full Review Modal
   const [viewingReviewIndex, setViewingReviewIndex] = useState<number | null>(null);
 
+  // Modals mount on first use and stay mounted, so their closing animation can play.
+  const [writeModalUsed, setWriteModalUsed] = useState(false);
+  const [viewModalUsed, setViewModalUsed] = useState(false);
+  const openWriteModal = () => {
+    setWriteModalUsed(true);
+    setIsWriteModalOpen(true);
+  };
+  const openReview = (index: number) => {
+    setViewModalUsed(true);
+    setViewingReviewIndex(index);
+  };
+
+  const sectionRef = useRef<HTMLElement>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const listLengthRef = useRef(0);
 
-  // Fetch live stored reviews from API / MongoDB
+  // Fetch live stored reviews from API / MongoDB once the section is near the screen
   useEffect(() => {
     async function loadReviews() {
       try {
@@ -92,7 +98,18 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
         console.error("Failed to load live reviews:", err);
       }
     }
-    void loadReviews();
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        void loadReviews();
+      },
+      { rootMargin: "800px" },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
   const filteredItems = filterCategory === "All"
@@ -135,6 +152,7 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
 
   return (
     <section
+      ref={sectionRef}
       id="testimonials"
       aria-labelledby="testimonials-title"
       data-surface="night"
@@ -182,7 +200,7 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
 
             <button
               type="button"
-              onClick={() => setIsWriteModalOpen(true)}
+              onClick={openWriteModal}
               className="btn-sheen ml-2 hidden shrink-0 items-center gap-2 rounded-full bg-brand px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-hover sm:inline-flex"
             >
               <MessageSquarePlus className="h-3.5 w-3.5" aria-hidden="true" />
@@ -193,64 +211,58 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
 
         {/* Featured Testimonial Card */}
         <div className="mx-auto mt-10 max-w-4xl">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${current.name}-${activeIndex}`}
-              initial={{ x: 40 }}
-              animate={{ x: 0 }}
-              exit={{ opacity: 0, x: -40 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="hairline-card rounded-card p-5 sm:p-8"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ffffff]/10 pb-4 mb-5">
-                <div className="flex items-center gap-3">
-                  <StarRating rating={current.rating} />
-                  <CategoryBadge category={current.serviceCategory} />
-                </div>
-                {current.verified ? (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
-                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    Verified client
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-semibold text-night-muted">
-                    Client-submitted
-                  </span>
-                )}
+          <div
+            key={`${current.name}-${activeIndex}`}
+            className="card-enter hairline-card rounded-card p-5 sm:p-8"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ffffff]/10 pb-4 mb-5">
+              <div className="flex items-center gap-3">
+                <StarRating rating={current.rating} />
+                <CategoryBadge category={current.serviceCategory} />
               </div>
+              {current.verified ? (
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
+                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  Verified client
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-semibold text-night-muted">
+                  Client-submitted
+                </span>
+              )}
+            </div>
 
-              <div className="flex items-start gap-4">
-                <Quote className="mt-1 hidden h-8 w-8 shrink-0 sm:block text-[#a5a0ff]/40" aria-hidden="true" />
-                <div className="min-w-0 flex-1">
-                  <blockquote className="line-clamp-5 text-base leading-7 text-[var(--text-primary)] sm:text-lg sm:leading-8">
-                    &ldquo;{current.quote}&rdquo;
-                  </blockquote>
+            <div className="flex items-start gap-4">
+              <Quote className="mt-1 hidden h-8 w-8 shrink-0 sm:block text-[#a5a0ff]/40" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <blockquote className="line-clamp-5 text-base leading-7 text-[var(--text-primary)] sm:text-lg sm:leading-8">
+                  &ldquo;{current.quote}&rdquo;
+                </blockquote>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#ffffff]/10 pt-5">
-                    <div className="flex items-center gap-4">
-                      <AvatarCircle initials={current.avatar} index={activeIndex} />
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[var(--text-primary)]">{current.name}</p>
-                        <p className="mt-0.5 text-sm text-[var(--text-muted)]">
-                          {current.position}, <span className="text-white font-medium">{current.company}</span>
-                        </p>
-                        <p className="mt-0.5 text-xs text-[#a5a0ff] font-mono">{current.project}</p>
-                      </div>
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#ffffff]/10 pt-5">
+                  <div className="flex items-center gap-4">
+                    <AvatarCircle initials={current.avatar} index={activeIndex} />
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[var(--text-primary)]">{current.name}</p>
+                      <p className="mt-0.5 text-sm text-[var(--text-muted)]">
+                        {current.position}, <span className="text-white font-medium">{current.company}</span>
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#a5a0ff] font-mono">{current.project}</p>
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setViewingReviewIndex(activeIndex)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#635bff]/30 bg-[#635bff]/10 px-3.5 py-2 text-xs font-semibold text-[#c9c5ff] hover:bg-[#635bff]/20 transition"
-                    >
-                      <Eye className="h-3.5 w-3.5" />
-                      Read Full Review
-                    </button>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => openReview(activeIndex)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#635bff]/30 bg-[#635bff]/10 px-3.5 py-2 text-xs font-semibold text-[#c9c5ff] hover:bg-[#635bff]/20 transition"
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    Read Full Review
+                  </button>
                 </div>
               </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
+          </div>
 
           {/* Navigation */}
           <div className="mt-6 flex items-center justify-between">
@@ -309,7 +321,7 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
         <div className="mx-auto mt-8 max-w-4xl sm:hidden">
           <button
             type="button"
-            onClick={() => setIsWriteModalOpen(true)}
+            onClick={openWriteModal}
             className="glass-dark inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15px] font-medium text-white transition-colors hover:bg-night-2"
           >
             <MessageSquarePlus className="size-4 text-brand-glow" aria-hidden="true" />
@@ -331,7 +343,7 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
               ].join(" ")}
               onClick={() => {
                 setActiveIndex(index);
-                setViewingReviewIndex(index);
+                openReview(index);
                 resetInterval();
               }}
             >
@@ -364,30 +376,34 @@ export function TestimonialsShowcase({ testimonials: initialTestimonials }: Read
       </Container>
 
       {/* Review Submission Modal */}
-      <WriteReviewModal
-        isOpen={isWriteModalOpen}
-        onClose={() => setIsWriteModalOpen(false)}
-        onSuccess={handleReviewAdded}
-      />
+      {writeModalUsed && (
+        <WriteReviewModal
+          isOpen={isWriteModalOpen}
+          onClose={() => setIsWriteModalOpen(false)}
+          onSuccess={handleReviewAdded}
+        />
+      )}
 
       {/* View Full Review Details Modal */}
-      <ViewReviewModal
-        review={selectedFullReview}
-        isOpen={viewingReviewIndex !== null}
-        onClose={() => setViewingReviewIndex(null)}
-        currentIndex={viewingReviewIndex ?? undefined}
-        totalCount={activeList.length}
-        onPrev={() => {
-          setViewingReviewIndex((prev) => (prev === null ? null : (prev - 1 + activeList.length) % activeList.length));
-          setActiveIndex(viewingReviewIndex === null ? 0 : (viewingReviewIndex - 1 + activeList.length) % activeList.length);
-          resetInterval();
-        }}
-        onNext={() => {
-          setViewingReviewIndex((prev) => (prev === null ? null : (prev + 1) % activeList.length));
-          setActiveIndex(viewingReviewIndex === null ? 0 : (viewingReviewIndex + 1) % activeList.length);
-          resetInterval();
-        }}
-      />
+      {viewModalUsed && (
+        <ViewReviewModal
+          review={selectedFullReview}
+          isOpen={viewingReviewIndex !== null}
+          onClose={() => setViewingReviewIndex(null)}
+          currentIndex={viewingReviewIndex ?? undefined}
+          totalCount={activeList.length}
+          onPrev={() => {
+            setViewingReviewIndex((prev) => (prev === null ? null : (prev - 1 + activeList.length) % activeList.length));
+            setActiveIndex(viewingReviewIndex === null ? 0 : (viewingReviewIndex - 1 + activeList.length) % activeList.length);
+            resetInterval();
+          }}
+          onNext={() => {
+            setViewingReviewIndex((prev) => (prev === null ? null : (prev + 1) % activeList.length));
+            setActiveIndex(viewingReviewIndex === null ? 0 : (viewingReviewIndex + 1) % activeList.length);
+            resetInterval();
+          }}
+        />
+      )}
     </section>
   );
 }

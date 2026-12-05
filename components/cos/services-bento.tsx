@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/ui/intent-link";
 import { ArrowUpRight } from "lucide-react";
 import { ServiceIcon } from "@/components/services/service-icon";
 import type { Service } from "@/data/services";
