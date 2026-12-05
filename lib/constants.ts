@@ -39,7 +39,7 @@ export const siteConfig = {
   description:
     "Cloud consulting, DevOps, CI/CD, Kubernetes, monitoring, and managed cloud support for startups, SaaS teams, SMBs, and agencies.",
   social: {
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/company/cloudopsync-devops/",
     github: "",
     instagram: "https://www.instagram.com/cloudopsync",
   },

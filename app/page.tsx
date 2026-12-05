@@ -34,7 +34,7 @@ import { consultationHref } from "@/lib/constants";
 import { createPageMetadata } from "@/lib/route-metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "DevOps & Cloud Consulting for Production Teams | CloudOpsync",
+  title: "DevOps Consulting & Cloud Infrastructure Services | CloudOpsync",
   description:
     "Remote DevOps and cloud engineering for startups, SaaS teams and agencies worldwide: AWS setup, CI/CD, Docker, Linux hardening, monitoring and production support.",
   path: "/",
