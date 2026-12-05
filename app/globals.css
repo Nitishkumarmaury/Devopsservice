@@ -1065,16 +1065,22 @@ body::before {
   animation: cos-breathe 2s ease-in-out infinite;
 }
 
+/* Plays as the page opens, then rests (both end invisible). */
 .anim-scan-beam {
-  animation: cos-scan-beam 3s linear infinite;
+  animation: cos-scan-beam 3s linear 2 forwards;
 }
 
 .anim-shield-pulse {
-  animation: cos-shield-pulse 4s ease-out infinite;
+  animation: cos-shield-pulse 4s ease-out 2 forwards;
 }
 
 .anim-float {
   animation: cos-float 6s ease-in-out infinite;
+}
+
+/* The hero tile floats once, so the opening view settles. */
+#hero .anim-float {
+  animation-iteration-count: 1;
 }
 
 .anim-orbit {
@@ -1255,8 +1261,9 @@ body::before {
   }
 }
 
+/* Twinkle below the first screen only: a page's opening view settles once it has loaded. */
 @media (prefers-reduced-motion: no-preference) {
-  .starfield--twinkle {
+  .below-fold .starfield--twinkle {
     animation: cos-twinkle-layer 5s ease-in-out infinite;
   }
 }
@@ -1543,43 +1550,14 @@ body::before {
 }
 
 /* ── Hero sky motion (CSS only, after the CloudOpsync landing) ────────────────────────────────────────────────
-   The images carry the opening (translate/scale) and a slow idle drift (transform); their wrappers carry the scroll
-   depth (scroll-driven animation), so the three never fight over one property. Nothing runs under reduced motion. */
-@keyframes sky-breathe {
-  to { transform: scale(1.07); }
-}
-@keyframes cloud-idle-left {
-  to { transform: translate(26px, 14px) rotate(0.6deg); }
-}
-@keyframes cloud-idle-right {
-  to { transform: translate(-26px, 18px) rotate(-0.6deg); }
-}
-@keyframes cloud-idle-floor {
-  to { transform: translateX(-70px); }
-}
+   The images carry the opening (translate/scale); their wrappers carry the scroll depth (scroll-driven animation), so
+   the two never fight over one property. Once open, the hero is still: an endless drift of the full-screen sky never
+   lets the page settle (it reads as a page that keeps loading). Nothing runs under reduced motion. */
 @keyframes passage-drift {
   to { transform: translateX(-60px); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-sky img {
-    animation: sky-breathe 26s ease-in-out 2.4s infinite alternate;
-  }
-  .hero-cloud-left {
-    animation:
-      cos-cloud-left 0.8s cubic-bezier(0.16, 1, 0.3, 1) both,
-      cloud-idle-left 11s ease-in-out 2.2s infinite alternate;
-  }
-  .hero-cloud-right {
-    animation:
-      cos-cloud-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) both,
-      cloud-idle-right 13s ease-in-out 2.2s infinite alternate;
-  }
-  .hero-cloud-floor {
-    animation:
-      cos-cloud-floor 0.8s cubic-bezier(0.16, 1, 0.3, 1) both,
-      cloud-idle-floor 24s ease-in-out 2.6s infinite alternate;
-  }
   .cloud-passage {
     animation: passage-drift 22s ease-in-out infinite alternate;
   }
@@ -1666,7 +1644,6 @@ body::before {
 
 /* Phones: the hero background is still. Endless drift of full-screen layers costs frames and battery. */
 @media (max-width: 767px) {
-  .hero-sky img,
   .hero-par-sky,
   .hero-par-left,
   .hero-par-right,

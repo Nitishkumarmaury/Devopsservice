@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /*
@@ -170,7 +171,10 @@ export function SwipeHint({ night = true }: Readonly<{ night?: boolean }>) {
         night ? "text-night-muted" : "text-ink-muted",
       )}
     >
-      Swipe for more <span className="anim-swipe">→</span>
+      Swipe for more
+      <span className="anim-swipe">
+        <ArrowRight className="size-3.5" />
+      </span>
     </p>
   );
 }

@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- decorative layers moved by LandingMotion need plain <img>/<picture> */
 import { IntentLink as Link } from "@/components/ui/intent-link";
-import { Activity, ArrowRight, Boxes, CheckCircle2, CloudCog, Code2, GitBranch, LockKeyhole, MonitorCheck, ShieldCheck } from "lucide-react";
+import { Activity, ArrowRight, Boxes, Check, CheckCircle2, CloudCog, Code2, GitBranch, LockKeyhole, MonitorCheck, ShieldCheck } from "lucide-react";
 import { Breathe, ctaGlass, ctaPrimary, Stars, Word } from "@/components/cos/bits";
 import { consultationHref } from "@/lib/constants";
 
@@ -22,6 +22,14 @@ const statusCards = [
 ] as const;
 
 const trustStack = ["AWS", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "Prometheus", "Grafana"] as const;
+
+/*
+ * Arrow and check drawn as icons, not as "→"/"✓" text: neither glyph is in common fallback fonts, and looking one up
+ * before the web fonts arrive stalls the first layout (a synchronous system font search on Linux).
+ */
+function PipeArrow() {
+  return <ArrowRight className="mx-[0.6ch] inline size-3 align-[-0.15em]" aria-label="to" />;
+}
 
 function ArrowBubble({ light = true }: Readonly<{ light?: boolean }>) {
   return (
@@ -183,9 +191,11 @@ export function LandingHero() {
               <span className="font-mono text-xs uppercase text-night-muted">Example flow</span>
             </div>
             <div className="flex flex-col gap-1 font-mono text-xs leading-relaxed text-night-muted">
-              <div>pipeline: code → ci/cd → docker → cloud → monitor</div>
+              <div>
+                pipeline: code<PipeArrow />ci/cd<PipeArrow />docker<PipeArrow />cloud<PipeArrow />monitor
+              </div>
               <div className="hidden sm:block">&nbsp;&nbsp;checks: build, tests, image scan, health probe</div>
-              <div className="text-ok-glow">&nbsp;&nbsp;✓ deployment healthy · routes and SSL verified</div>
+              <div className="text-ok-glow">&nbsp;&nbsp;<Check className="mr-[1ch] inline size-3 align-[-0.15em]" aria-label="passed" />deployment healthy · routes and SSL verified</div>
               <div className="hidden sm:block">&nbsp;&nbsp;rollback: previous release kept warm, runbook linked</div>
               <div>stack: {trustStack.join(" · ")}</div>
             </div>
