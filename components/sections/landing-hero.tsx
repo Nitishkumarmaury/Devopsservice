@@ -108,7 +108,7 @@ export function LandingHero() {
         </div>
         <div className="hero-par-floor absolute -bottom-[16%] -left-[6%] w-[112%] md:-bottom-[18%]">
           <picture>
-            <source type="image/avif" srcSet="/landing/hero-cloud-floor-828.avif 828w, /landing/hero-cloud-floor-1440.avif 1440w, /landing/hero-cloud-floor-2880.avif 2880w" sizes="112vw" />
+            <source type="image/avif" srcSet="/landing/hero-cloud-floor-828.avif 828w, /landing/hero-cloud-floor-1440.avif 1440w, /landing/hero-cloud-floor-1800.avif 1800w, /landing/hero-cloud-floor-2880.avif 2880w" sizes="112vw" />
             <img
               src="/landing/hero-cloud-floor.webp"
               srcSet="/landing/hero-cloud-floor-1440.webp 1440w, /landing/hero-cloud-floor.webp 2880w"
@@ -139,10 +139,10 @@ export function LandingHero() {
             <span aria-hidden="true" className="absolute -inset-24 rounded-full bg-[radial-gradient(closest-side,rgb(99_91_255/0.3),transparent)]" />
             <span aria-hidden="true" className="anim-shield-pulse absolute inset-0 rounded-[16px] border-2 border-brand md:rounded-card" />
             <img
-              src="/landing/shield-tile.webp"
+              src="/landing/shield-tile-192.webp"
               alt=""
-              width={232}
-              height={232}
+              width={192}
+              height={192}
               className="anim-float relative size-12 -rotate-6 rounded-[16px] border-2 border-brand/80 object-cover shadow-[0_0_40px_rgb(99_91_255/0.65)] md:size-[96px] md:rounded-card"
             />
           </span>{" "}

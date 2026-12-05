@@ -10,9 +10,13 @@ export const metadata = defaultMetadata;
 
 // Same type system as app.cloudopsync.com, kept in the repository so builds need no network access
 // (Geist and Bricolage Grotesque: SIL OFL 1.1, see app/fonts/).
-const geistSans = localFont({ src: "./fonts/Geist-Variable-latin.woff2", variable: "--font-geist-sans", display: "swap", weight: "100 900" });
+// Body and display faces are preloaded with font-display: optional. Chrome holds the first paint briefly for a
+// preloaded optional font and never swaps afterwards, so the hero cannot reflow when fonts arrive (with "swap", the
+// headline jumped by a whole line wherever the system fallback font was wider than Arial). Mono stays "swap": it is not
+// preloaded and only sets short labels.
+const geistSans = localFont({ src: "./fonts/Geist-Variable-latin.woff2", variable: "--font-geist-sans", display: "optional", weight: "100 900" });
 const geistMono = localFont({ src: "./fonts/GeistMono-Variable-latin.woff2", variable: "--font-geist-mono", display: "swap", preload: false, weight: "100 900" });
-const bricolage = localFont({ src: "./fonts/bricolage-grotesque-600-latin.woff2", variable: "--font-bricolage", display: "swap", weight: "600" });
+const bricolage = localFont({ src: "./fonts/bricolage-grotesque-600-latin.woff2", variable: "--font-bricolage", display: "optional", weight: "600" });
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (

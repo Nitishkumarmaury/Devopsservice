@@ -189,7 +189,7 @@ export function Fade({ to, className = "" }: Readonly<{ to: "light" | "night"; c
       className={cn("pointer-events-none relative h-56 w-full overflow-hidden md:h-[32rem]", DUSK_DOWN, className)}
     >
       <picture>
-        <source type="image/avif" srcSet="/landing/cloud-passage-828.avif 828w, /landing/cloud-passage-1440.avif 1440w, /landing/cloud-passage-2880.avif 2880w" sizes="120vw" />
+        <source type="image/avif" srcSet="/landing/cloud-passage-828.avif 828w, /landing/cloud-passage-1440.avif 1440w, /landing/cloud-passage-1800.avif 1800w, /landing/cloud-passage-2880.avif 2880w" sizes="120vw" />
         <img
           src="/landing/cloud-passage.webp"
           srcSet="/landing/cloud-passage-1440.webp 1440w, /landing/cloud-passage.webp 2880w"

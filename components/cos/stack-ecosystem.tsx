@@ -44,7 +44,7 @@ export function StackEcosystem() {
             <div className="absolute inset-14 rounded-full border border-dashed border-[#c9c5ff]" />
             <div className="absolute inset-28 rounded-full bg-[radial-gradient(closest-side,rgb(99_91_255/0.18),transparent)]" />
             <img
-              src="/landing/shield-tile.webp"
+              src="/landing/shield-tile-192.webp"
               alt=""
               width={192}
               height={192}
