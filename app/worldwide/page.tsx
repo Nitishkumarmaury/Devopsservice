@@ -106,7 +106,7 @@ export default function WorldwidePage() {
     name: "Remote DevOps and cloud engineering",
     serviceType: "DevOps consulting",
     url: `${siteConfig.url}/worldwide`,
-    provider: { "@type": "ProfessionalService", name: siteConfig.name, url: siteConfig.url },
+    provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
     areaServed: globalMarkets.map((name) => ({ "@type": "Country", name })),
   };
 
