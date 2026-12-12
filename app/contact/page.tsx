@@ -5,12 +5,22 @@ import { BreadcrumbJsonLd } from "@/components/ui/breadcrumb-json-ld";
 import { PageHero } from "@/components/ui/page-hero";
 import { createPageMetadata } from "@/lib/route-metadata";
 
-export const metadata: Metadata = createPageMetadata({
-  title: "Contact CloudOpsync",
-  description:
-    "Tell CloudOpsync about your infrastructure challenge, current stack, delivery goal, and production risk to request a practical consultation.",
-  path: "/contact",
-});
+type ContactPageProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export async function generateMetadata({ searchParams }: ContactPageProps): Promise<Metadata> {
+  const hasPrefillParameters = Object.keys(await searchParams).length > 0;
+  const metadata = createPageMetadata({
+    title: "Contact CloudOpsync",
+    description:
+      "Tell CloudOpsync about your infrastructure challenge, current stack, delivery goal, and production risk to request a practical consultation.",
+    path: "/contact",
+  });
+
+  // Keep form-prefill links fully functional, but consolidate every query-string variant under /contact for search.
+  return hasPrefillParameters ? { ...metadata, robots: { index: false, follow: true } } : metadata;
+}
 
 export default function ContactPage() {
   return (

@@ -15,7 +15,7 @@ export function buildServiceJsonLd(input: ServiceJsonLdInput) {
     name: input.name,
     description: input.description,
     provider: {
-      "@type": "ProfessionalService" as const,
+      "@type": "Organization" as const,
       name: siteConfig.name,
       url: siteConfig.url,
       email: siteConfig.email,

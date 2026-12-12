@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { services } from "@/data/services";
 import { globalMarkets } from "@/data/seo-strategy";
 import { siteConfig } from "./constants";
 
@@ -56,10 +55,6 @@ export const defaultMetadata: Metadata = {
   description: siteConfig.description,
   alternates: {
     canonical: siteConfig.url,
-    languages: {
-      en: siteConfig.url,
-      "x-default": siteConfig.url,
-    },
   },
   openGraph: {
     title: `${siteConfig.name} | DevOps and Cloud Engineering Services`,
@@ -121,33 +116,5 @@ export const jsonLd = [
     areaServed,
     knowsAbout,
     ...(socialProfiles.length ? { sameAs: socialProfiles } : {}),
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: siteConfig.name,
-    founder,
-    url: siteConfig.url,
-    image: `${siteConfig.url}${siteConfig.logo}`,
-    description: siteConfig.description,
-    email: siteConfig.email,
-    telephone: siteConfig.phone,
-    areaServed,
-    serviceType: services.map((service) => service.title),
-    knowsAbout,
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Cloud and DevOps Services",
-      itemListElement: services.map((service) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: service.title,
-          description: service.description,
-          url: `${siteConfig.url}/services/${service.slug}`,
-        },
-      })),
-    },
-    priceRange: "$$",
   },
 ];

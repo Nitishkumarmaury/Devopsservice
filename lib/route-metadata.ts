@@ -37,10 +37,6 @@ export function createPageMetadata({
     ...(keywords.length ? { keywords: Array.from(new Set(keywords)).slice(0, 10) } : {}),
     alternates: {
       canonical: url,
-      languages: {
-        en: url,
-        "x-default": url,
-      },
     },
     openGraph: {
       title: fullTitle,
